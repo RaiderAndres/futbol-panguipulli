@@ -1,0 +1,371 @@
+{
+ "v": 2,
+ "repo": "RaiderAndres/futbol-panguipulli",
+ "site": {
+  "name": "Fútbol Panguipulli",
+  "tagline": "Resultados, tablas y goleadores del fútbol de Panguipulli",
+  "note": "Sitio independiente, no oficial de ninguna liga ni asociación. Información recopilada por aficionados.",
+  "url": "www.futbolpanguipulli.cl"
+ },
+ "leagues": [
+  {
+   "id": "afucamp",
+   "name": "AFUCAMP",
+   "short": "AFUCAMP",
+   "full": "Asociación de Fútbol Campesino de Panguipulli",
+   "series": [
+    "Honor",
+    "Reserva",
+    "Senior",
+    "Damas"
+   ],
+   "badge": "ligas/liga-campesina.webp",
+   "teams": [
+    "Alianza",
+    "Aneley",
+    "Atlético",
+    "Ayelen",
+    "Cahuincul",
+    "Deportes Ñancul",
+    "Flor del Lago",
+    "Huerquehue",
+    "Independiente",
+    "Juventud America",
+    "Juventud Cayunapu",
+    "Juventud Chauquen",
+    "Juventud Pitrén",
+    "Llongahue",
+    "Mailen",
+    "Manzano",
+    "Nacional",
+    "Oriente",
+    "Peñarol",
+    "Porvenir",
+    "Puyehue",
+    "Renacer",
+    "Rinimapu",
+    "Sol",
+    "Suyai",
+    "Union Bellavista",
+    "Union Colo-Colo"
+   ],
+   "current": "regional2627"
+  },
+  {
+   "id": "anfa",
+   "name": "ANFA",
+   "short": "ANFA",
+   "full": "Asociación de Fútbol Amateur Panguipulli",
+   "series": [
+    "Honor",
+    "Reserva",
+    "Senior",
+    "Damas"
+   ],
+   "badge": "ligas/anfa.webp",
+   "teams": [
+    "ASODEN",
+    "Lolquellen",
+    "Talentos Panguipulli",
+    "Campero",
+    "Cóndor",
+    "Naval",
+    "Club Deportivo Panguipulli"
+   ]
+  }
+ ],
+ "comps": [
+  {
+   "id": "regional2627",
+   "name": "Regional ANFUR Los Ríos 2026-2027",
+   "league": "afucamp"
+  },
+  {
+   "id": "regular2026",
+   "name": "Campeonato Regular 2026 (comunal)",
+   "league": "afucamp"
+  }
+ ],
+ "series": [
+  "Honor",
+  "Reserva",
+  "Senior",
+  "Damas"
+ ],
+ "teams": [
+  "Alianza",
+  "Aneley",
+  "Atlético",
+  "Ayelen",
+  "Cahuincul",
+  "Deportes Ñancul",
+  "Flor del Lago",
+  "Huerquehue",
+  "Independiente",
+  "Juventud America",
+  "Juventud Cayunapu",
+  "Juventud Chauquen",
+  "Juventud Pitrén",
+  "Llongahue",
+  "Mailen",
+  "Manzano",
+  "Nacional",
+  "Oriente",
+  "Peñarol",
+  "Porvenir",
+  "Puyehue",
+  "Renacer",
+  "Rinimapu",
+  "Sol",
+  "Suyai",
+  "Union Bellavista",
+  "Union Colo-Colo",
+  "ASODEN",
+  "Lolquellen",
+  "Talentos Panguipulli",
+  "Campero",
+  "Cóndor",
+  "Naval",
+  "Club Deportivo Panguipulli"
+ ],
+ "crests": {
+  "Renacer": "escudos/renacer.webp",
+  "Porvenir": "escudos/porvenir.webp",
+  "Juventud Pitrén": "escudos/juventud-pitren.webp",
+  "Rinimapu": "escudos/rinimapu.webp",
+  "Independiente": "escudos/independiente.webp",
+  "Huerquehue": "escudos/huerquehue.webp",
+  "Suyai": "escudos/suyai.webp",
+  "Flor del Lago": "escudos/flor-del-lago.webp",
+  "Juventud Cayunapu": "escudos/juventud-cayunapu.webp",
+  "Aneley": "escudos/aneley.webp",
+  "Puyehue": "escudos/puyehue.webp",
+  "Sol": "escudos/sol.webp",
+  "Mailen": "escudos/mailen.webp",
+  "Peñarol": "escudos/penarol.webp",
+  "Deportes Ñancul": "escudos/deportes-nancul.webp",
+  "Llongahue": "escudos/llongahue.webp",
+  "Nacional": "escudos/nacional.webp",
+  "Atlético": "escudos/atletico.webp",
+  "Oriente": "escudos/oriente.webp",
+  "Cahuincul": "escudos/cahuincul.webp",
+  "Juventud Chauquen": "escudos/juventud-chauquen.webp",
+  "Manzano": "escudos/manzano.webp",
+  "Ayelen": "escudos/ayelen.webp",
+  "Union Bellavista": "escudos/union-bellavista.webp",
+  "Union Colo-Colo": "escudos/union-colo-colo.webp",
+  "Alianza": "escudos/alianza.webp",
+  "Juventud America": "escudos/juventud-america.webp",
+  "ASODEN": "escudos/asoden.webp",
+  "Lolquellen": "escudos/lolquellen.webp",
+  "Talentos Panguipulli": "escudos/talentos-panguipulli.webp",
+  "Campero": "escudos/campero.webp",
+  "Cóndor": "escudos/condor.webp",
+  "Naval": "escudos/naval.webp",
+  "Club Deportivo Panguipulli": "escudos/club-deportivo-panguipulli.webp"
+ },
+ "aliases": {
+  "Atlético de Coz Coz": "Atlético"
+ },
+ "fechas": [
+  {
+   "id": "f1",
+   "comp": "regional2627",
+   "name": "Programa regional",
+   "date": "",
+   "matches": [
+    {
+     "id": "m1",
+     "serie": "Senior",
+     "home": "Alianza",
+     "away": "Unión Juvenil Pellinada",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "13:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m2",
+     "serie": "Senior",
+     "home": "Juventud Chauquen",
+     "away": "Independiente de Pancul",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "15:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m3",
+     "serie": "Reserva",
+     "home": "Alianza",
+     "away": "Independiente de Pancul",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "16:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m4",
+     "serie": "Honor",
+     "home": "Peñarol",
+     "away": "Pufudi",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "18:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m5",
+     "serie": "Reserva",
+     "home": "Peñarol",
+     "away": "Tábano",
+     "venue": "Cancha Panguilelfún de Panguipulli",
+     "time": "13:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m6",
+     "serie": "Damas",
+     "home": "Suyai",
+     "away": "Renca",
+     "venue": "Cancha Panguilelfún de Panguipulli",
+     "time": "15:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m7",
+     "serie": "Reserva",
+     "home": "Juventud Pitrén",
+     "away": "Independiente",
+     "venue": "Cancha Panguilelfún de Panguipulli",
+     "time": "16:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m8",
+     "serie": "Honor",
+     "home": "Union Bellavista",
+     "away": "Sausalito",
+     "venue": "Cancha Panguilelfún de Panguipulli",
+     "time": "18:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m9",
+     "serie": "Senior",
+     "home": "Puyehue",
+     "away": "Equil",
+     "venue": "Estadio Municipal Los Lagos",
+     "time": "14:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m10",
+     "serie": "Reserva",
+     "home": "Rinimapu",
+     "away": "Pedro Montt",
+     "venue": "Estadio Municipal Los Lagos",
+     "time": "17:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m11",
+     "serie": "Honor",
+     "home": "Juventud America",
+     "away": "Unión Juvenil Pellinada",
+     "venue": "Estadio Municipal Los Lagos",
+     "time": "18:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m12",
+     "serie": "Damas",
+     "home": "Union Colo-Colo",
+     "away": "América del Salto",
+     "venue": "Cancha El Salito, Los Lagos",
+     "time": "16:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m13",
+     "serie": "Damas",
+     "home": "Rinimapu",
+     "away": "Villarreal",
+     "venue": "Estadio Municipal San José de Mariquina",
+     "time": "12:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "m14",
+     "serie": "Honor",
+     "home": "Atlético de Coz Coz",
+     "away": "Mehuín",
+     "venue": "Cancha de Puringe Rico",
+     "time": "18:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ]
+  }
+ ],
+ "news": [
+  {
+   "id": "n-regional-anfur-2026",
+   "title": "Comenzó el Regional ANFUR 2026: 11 clubes de AFUCAMP representan a Panguipulli",
+   "date": "2026-12-15",
+   "body": "Este domingo 13 de diciembre comenzó el Campeonato Regional ANFUR 2026, y la Asociación de Fútbol Campesino de Panguipulli (AFUCAMP) dijo presente con 11 clubes y 14 series en competencia.\n\nLos clubes que representan a la comuna son Alianza, Juventud Chauquén, Peñarol, Suyai, Juventud Pitrén, Bellavista, Puyehue, Riñimapu, Juventud América, Colo Colo y Atlético de Coz-Coz, que se ganaron su lugar en el torneo regional tras el campeonato comunal.\n\nLos equipos compiten en las series Honor, Reserva, Senior y Damas, frente a clubes de otras comunas de la Región de Los Ríos. La primera fecha se jugó en canchas de Panguipulli, Los Lagos y Mariquina, incluida la cancha de Panguilelfún.\n\nEn Fútbol Panguipulli iremos publicando los resultados, las tablas de posiciones y los goleadores de cada serie a medida que avance el campeonato. Puedes revisar el programa completo en la sección AFUCAMP, en Fixture y resultados.",
+   "img": "fotos/regional-anfur-2026-afiche.jpg",
+   "league": "afucamp"
+  }
+ ],
+ "venues": {
+  "Cancha Panguilelfún de Panguipulli": {
+   "address": "Panguilelfún, Panguipulli",
+   "maps": "https://maps.app.goo.gl/HH2eieQMb5uw8Tgr7",
+   "notes": ""
+  },
+  "Cancha Cayumapu": {
+   "address": "",
+   "maps": "https://maps.app.goo.gl/17Ep1cgvw4WViFBq9",
+   "notes": ""
+  },
+  "Cancha Flor del Lago": {
+   "address": "",
+   "maps": "https://maps.app.goo.gl/YcjrKjThhiu53MHq9",
+   "notes": ""
+  },
+  "Cancha Aneley": {
+   "address": "",
+   "maps": "https://maps.app.goo.gl/nQjctGBaRV1Kj1558",
+   "notes": ""
+  },
+  "Cancha Porvenir": {
+   "address": "",
+   "maps": "https://maps.app.goo.gl/B3pQModkC5jtkERb8",
+   "notes": ""
+  }
+ }
+}
