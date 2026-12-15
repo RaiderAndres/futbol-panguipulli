@@ -184,8 +184,8 @@
      "away": "Unión Juvenil Pellinada",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "13:30",
-     "hg": null,
-     "ag": null,
+     "hg": 1,
+     "ag": 0,
      "goals": []
     },
     {
@@ -195,8 +195,8 @@
      "away": "Independiente de Pancul",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "15:00",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 2,
      "goals": []
     },
     {
@@ -206,19 +206,19 @@
      "away": "Independiente de Pancul",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "16:30",
-     "hg": null,
-     "ag": null,
+     "hg": 1,
+     "ag": 4,
      "goals": []
     },
     {
      "id": "m4",
      "serie": "Honor",
      "home": "Peñarol",
-     "away": "Pufudi",
+     "away": "Pufudí",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "18:00",
-     "hg": null,
-     "ag": null,
+     "hg": 0,
+     "ag": 0,
      "goals": []
     },
     {
@@ -228,8 +228,8 @@
      "away": "Tábano",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "13:30",
-     "hg": null,
-     "ag": null,
+     "hg": 1,
+     "ag": 2,
      "goals": []
     },
     {
@@ -239,8 +239,8 @@
      "away": "Renca",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "15:00",
-     "hg": null,
-     "ag": null,
+     "hg": 1,
+     "ag": 0,
      "goals": []
     },
     {
@@ -250,8 +250,8 @@
      "away": "Independiente",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "16:30",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 0,
      "goals": []
     },
     {
@@ -261,8 +261,8 @@
      "away": "Sausalito",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "18:00",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 4,
      "goals": []
     },
     {
@@ -272,8 +272,8 @@
      "away": "Equil",
      "venue": "Estadio Municipal Los Lagos",
      "time": "14:00",
-     "hg": null,
-     "ag": null,
+     "hg": 5,
+     "ag": 2,
      "goals": []
     },
     {
@@ -283,8 +283,8 @@
      "away": "Pedro Montt",
      "venue": "Estadio Municipal Los Lagos",
      "time": "17:00",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 2,
      "goals": []
     },
     {
@@ -294,8 +294,8 @@
      "away": "Unión Juvenil Pellinada",
      "venue": "Estadio Municipal Los Lagos",
      "time": "18:30",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 1,
      "goals": []
     },
     {
@@ -305,8 +305,8 @@
      "away": "América del Salto",
      "venue": "Cancha El Salito, Los Lagos",
      "time": "16:30",
-     "hg": null,
-     "ag": null,
+     "hg": 6,
+     "ag": 0,
      "goals": []
     },
     {
@@ -316,8 +316,8 @@
      "away": "Villarreal",
      "venue": "Estadio Municipal San José de Mariquina",
      "time": "12:30",
-     "hg": null,
-     "ag": null,
+     "hg": 0,
+     "ag": 0,
      "goals": []
     },
     {
@@ -327,8 +327,8 @@
      "away": "Mehuín",
      "venue": "Cancha de Puringe Rico",
      "time": "18:00",
-     "hg": null,
-     "ag": null,
+     "hg": 0,
+     "ag": 3,
      "goals": []
     }
    ]
