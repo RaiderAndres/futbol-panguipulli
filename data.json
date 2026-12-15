@@ -5,7 +5,9 @@
   "name": "Fútbol Panguipulli",
   "tagline": "Resultados, tablas y goleadores del fútbol de Panguipulli",
   "note": "Sitio independiente, no oficial de ninguna liga ni asociación. Información recopilada por aficionados.",
-  "url": "www.futbolpanguipulli.cl"
+  "url": "www.futbolpanguipulli.cl",
+  "email": "contacto@futbolpanguipulli.cl",
+  "contact": "Escríbenos a contacto@futbolpanguipulli.cl para publicitar tu marca en el sitio. También puedes escribirnos para enviarnos resultados, fotos o noticias de tu club."
  },
  "leagues": [
   {

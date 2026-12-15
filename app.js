@@ -127,7 +127,7 @@ function render(){
   const v=v0==='liga'?(lsub()==='resumen'?'lresumen':lsub()):v0==='inicio'?'home':v0,sv=serie==='Todas'?SER()[0]:serie;
   if(!comp&&['lresumen','fixture','posiciones','goleadores'].includes(v)){$('#main').innerHTML=noComp()}else
   $('#main').innerHTML=v==='posiciones'?rTabla(sv):v==='goleadores'?rGoles(sv):v==='clubes'?rClubes():v==='club'?rClub(arg):v==='noticias'?rNoticias():v==='canchas'?rCanchas():v==='fotos'?rFotos():v==='album'?rAlbum(arg):v==='auspicia'?rAuspicia():v==='noticia'?rNoticia(arg):v==='fixture'?rFixture():v==='lresumen'?rInicio():rHome();
-  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p><p><a href="#auspicia">Auspicia aquí</a></p>`;
+  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<p><a href="#auspicia">Auspicia aquí</a></p>`;
   renderBar();
 }
 function card(f,m){
@@ -297,7 +297,7 @@ ${ed?'<p><button class="btn pri" type="button" data-act="newsponsor">+ Agregar a
 ${S.sponsors.length?`<ul class="spg">${S.sponsors.map(x=>{const u=safeUrl(x.url);const inner=`${x.logo?`<img src="${img(x.logo)}" alt="">`:''}<b>${esc(x.name)}</b>`;return `<li>${ed?`<button type="button" class="cb ed" data-act="editsponsor" data-id="${esc(x.id)}">${inner}</button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'<p class="empty">Aún no hay auspiciadores. ¡Puedes ser el primero!</p>'}</article>`;
 }
 function linkify(t){
-  return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/(^|\s)@([\w.]{2,30})/g,'$1<a href="https://instagram.com/$2" target="_blank" rel="noopener">@$2</a>');
+  return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g,'<a href="mailto:$1">$1</a>').replace(/(^|\s)@([\w.]{2,30})/g,'$1<a href="https://instagram.com/$2" target="_blank" rel="noopener">@$2</a>');
 }
 function venueList(){
   const V={};
