@@ -139,7 +139,7 @@ function card(f,m){
 <div class="meta"><span class="tag s${S.series.indexOf(m.serie)}">${esc(m.serie)}</span><span>${esc(m.time||'')}${m.time&&m.venue?' · ':''}${m.venue&&!ed?`<a class="vl" href="#canchas" data-act="venue" data-v="${esc(m.venue)}">${esc(m.venue)}</a>`:esc(m.venue||'')}</span></div>
 <div class="tr${w==='h'?' win':''}"><span class="tn">${tlink(m.home,crest(m.home)+esc(m.home))}</span><b class="sc">${p?m.hg:'–'}</b></div>${gh?`<div class="gl">${gh}</div>`:''}
 <div class="tr${w==='a'?' win':''}"><span class="tn">${tlink(m.away,crest(m.away)+esc(m.away))}</span><b class="sc">${p?m.ag:'–'}</b></div>${ga?`<div class="gl">${ga}</div>`:''}
-${p?'':`<div class="pend">Por jugar${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
+${p?'':`<div class="pend${pendM(f,m)?' pendr':''}">${pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
 }
 function fechaBlock(f,filter){
   const ms=f.matches.filter(m=>!filter||filter(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||(a.venue||'').localeCompare(b.venue||''));
@@ -149,6 +149,7 @@ function fechaBlock(f,filter){
   if(ed)h+=`<button class="btn add" type="button" data-act="newmatch" data-f="${esc(f.id)}">+ Agregar partido a ${esc(f.name)}</button>`;
   return h+'</section>';
 }
+const pastF=f=>!!f.date&&f.date<TODAY,pendM=(f,m)=>!played(m)&&pastF(f),upM=(f,m)=>!played(m)&&!pastF(f),doneM=(f,m)=>played(m)||pastF(f);
 const pending=f=>!f.matches.length||f.matches.some(m=>!played(m));
 const byDateAsc=(a,b)=>!a.date&&!b.date?0:!a.date?1:!b.date?-1:a.date.localeCompare(b.date);
 function rFixture(){
@@ -177,11 +178,11 @@ function rHome(){
   let h='<div class="lgsecs">';
   for(const l of S.leagues){
     const cid=compFor(l),fs=S.fechas.filter(f=>f.comp===cid);
-    const last=fs.filter(f=>f.matches.some(played)).sort(sortFechasDesc)[0];
-    const next=fs.filter(f=>f.matches.some(m=>!played(m))&&(!f.date||f.date>=TODAY)).sort(byDateAsc)[0];
+    const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
+    const next=fs.filter(f=>f.matches.some(m=>upM(f,m))).sort(byDateAsc)[0];
     const useLast=last&&(!next||(last.date&&(Date.parse(TODAY)-Date.parse(last.date))/864e5<=4));
     const f=useLast?last:next||last;
-    const ms=f?f.matches.filter(m=>useLast?played(m):!played(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).slice(0,4):[];
+    const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).slice(0,4):[];
     h+=`<section class="lgsec"><div class="lgsh">${badge(l,'lgx')}<div><h2>${esc(l.short||l.name)}</h2><p class="sub">${cid?esc(compName(cid)):'Sin campeonatos cargados aún'}</p></div><a class="btn pri" href="${LH('resumen',l.id)}">Ver liga</a></div>
 <nav class="lgq">${Object.entries(LSUB).filter(([k])=>k!=='resumen').map(([k,t])=>`<a href="${LH(k,l.id)}">${t}</a>`).join('')}</nav>
 ${f&&ms.length?`<p class="spt">${useLast?'Últimos resultados':'Próximos partidos'} · ${esc(f.name)}${f.date?' · '+esc(fdate(f.date,true)):''}</p><div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:'<p class="empty">Pronto publicaremos aquí sus partidos.</p>'}</section>`;
@@ -194,13 +195,12 @@ function rInicioExtra(){
 }
 function rInicio(){
   const fs=S.fechas.filter(f=>f.comp===comp);
-  const last=fs.filter(f=>f.matches.some(played)).sort(sortFechasDesc)[0];
-  const next=fs.filter(f=>f.matches.some(m=>!played(m))&&f!==last&&(!f.date||f.date>=TODAY)).sort(byDateAsc)[0]
-    ||(last&&last.matches.some(m=>!played(m))?null:fs.filter(f=>f.matches.some(m=>!played(m))).sort(byDateAsc)[0]);
+  const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
+  const next=fs.filter(f=>f.matches.some(m=>upM(f,m))&&f!==last).sort(byDateAsc)[0];
   const sf=m=>serie==='Todas'||m.serie===serie;
   const blk=(f,filter)=>{const ms=f.matches.filter(m=>filter(m)&&sf(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));return `<p class="sub" style="margin:-4px 0 10px">${esc(f.name)} · ${esc(fdate(f.date))}</p>${presented(f)}${ms.length?`<div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:`<p class="empty">Sin partidos de serie ${esc(serie)} en esta fecha.</p>`}`};
-  let main=`<section><div class="sh"><h2>Últimos resultados</h2><a href="${LH('fixture')}">Ver todo</a></div>${last?blk(last,played):'<p class="empty">Aún no hay resultados cargados en esta competencia.</p>'}</section>`;
-  main+=`<section><div class="sh"><h2>Próximos partidos</h2><a href="${LH('fixture')}">Fixture completo</a></div>${next?blk(next,m=>!played(m)):'<p class="empty">No hay partidos programados por ahora.</p>'}</section>`;
+  let main=`<section><div class="sh"><h2>Últimos resultados</h2><a href="${LH('fixture')}">Ver todo</a></div>${last?blk(last,m=>doneM(last,m)):'<p class="empty">Aún no hay resultados cargados en esta competencia.</p>'}</section>`;
+  main+=`<section><div class="sh"><h2>Próximos partidos</h2><a href="${LH('fixture')}">Fixture completo</a></div>${next?blk(next,m=>upM(next,m)):'<p class="empty">No hay partidos programados por ahora.</p>'}</section>`;
   const ns=newsSorted().filter(n=>!n.league||n.league===lg).slice(0,3);
   main+=`<section><div class="sh"><h2>Noticias</h2><a href="#noticias">Todas</a></div>${editing()?'<p><button class="btn pri" type="button" data-act="newnews">+ Nueva noticia</button></p>':''}${ns.length?`<div class="news">${ns.map(newsCard).join('')}</div>`:'<p class="empty">Todavía no hay noticias publicadas.</p>'}</section>`;
   const al=albumsSorted().slice(0,2);
@@ -243,7 +243,7 @@ function rClub(n){
   const pj=rows.filter(r=>played(r.m));
   let w=0,d=0,l=0,gf=0;
   for(const {m} of pj){const h=names.has(m.home),a=h?m.hg:m.ag,b=h?m.ag:m.hg;gf+=a;if(a>b)w++;else if(a<b)l++;else d++}
-  const up=rows.filter(r=>!played(r.m)).sort((x,y)=>byDateAsc(x.f,y.f));
+  const up=rows.filter(r=>upM(r.f,r.m)).sort((x,y)=>byDateAsc(x.f,y.f));
   const last=pj.sort((x,y)=>sortFechasDesc(x.f,y.f));
   const pos=[];
   for(const c of S.comps)for(const s of SER(c.id)){const t=tabla(s,c.id);const i=t.findIndex(x=>names.has(x.n));if(i>=0&&t[i].pj)pos.push(`<span class="stat"><b>${i+1}º</b>Serie ${esc(s)} · ${esc(c.name)} (${t[i].pts} pts)</span>`)}
@@ -301,7 +301,7 @@ function linkify(t){
 }
 function venueList(){
   const V={};
-  for(const f of S.fechas)for(const m of f.matches)if(m.venue){(V[m.venue]??={n:m.venue,up:[],pj:0});if(played(m))V[m.venue].pj++;else V[m.venue].up.push({f,m})}
+  for(const f of S.fechas)for(const m of f.matches)if(m.venue){(V[m.venue]??={n:m.venue,up:[],pj:0});if(played(m))V[m.venue].pj++;else if(upM(f,m))V[m.venue].up.push({f,m})}
   for(const n of Object.keys(S.venues))V[n]??={n,up:[],pj:0};
   return Object.values(V).sort((a,b)=>a.n.localeCompare(b.n,'es'));
 }
