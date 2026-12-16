@@ -5,9 +5,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const ADMIN=document.documentElement.dataset.admin==='1';
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const DK='fcp-draft',PK='fcp-pref',GK='fcp-gh';
-const VIEWS={inicio:'Inicio',noticias:'Noticias',fotos:'Fotos',canchas:'Canchas'};
+const VIEWS={inicio:'Inicio',noticias:'Noticias',fotos:'Fotos',canchas:'Canchas',auspicia:'Auspiciadores'};
 const LSUB={resumen:'Resumen',fixture:'Fixture y resultados',posiciones:'Posiciones',goleadores:'Goleadores',clubes:'Clubes'};
-const EXTRA={auspicia:'Auspicia aquí'};
+const EXTRA={};
 
 let lg='',S=null,ORIG=null,SHA=null,GH=null,comp=null,serie='Todas',dirty=false,cur=null,restore=null,BASE='';
 const PREVIEW={};
@@ -212,7 +212,7 @@ function rInicio(){
     side+=`<section><div class="sh"><h2 style="font-size:24px">Serie ${esc(s)}</h2><a href="${LH('posiciones')}" data-act="serie" data-s="${esc(s)}">Tabla completa</a></div><table class="mini"><thead><tr><th>#</th><th class="tm">Equipo</th><th>PJ</th><th>Pts</th></tr></thead><tbody>${t.map((x,i)=>`<tr${i===0?' class="lead"':''}><td>${i+1}</td><td class="tm"><span class="tw">${tlink(x.n,crest(x.n)+esc(x.n))}</span></td><td>${x.pj}</td><td class="pts">${x.pts}</td></tr>`).join('')}</tbody></table>${g?`<p class="note">Goleador: <b>${esc(g.p)}</b> (${esc(g.t)}), ${g.n} ${g.n===1?'gol':'goles'}</p>`:''}</section>`;
   }
   if(!side)side='<section><div class="sh"><h2 style="font-size:24px">Posiciones</h2></div><p class="empty">Las tablas aparecen solas cuando se cargan los primeros marcadores.</p></section>';
-  return `${sponsorStrip('Auspician')}<div class="home"><div>${main}</div><aside class="side">${side}</aside></div>`;
+  return `<div class="home"><div>${main}</div><aside class="side">${side}</aside></div>`;
 }
 function rTabla(sv){
   const r=tabla(sv);
@@ -290,12 +290,13 @@ function presented(f){
 function rAuspicia(){
   const ed=editing(),c=S.site.contact;
   const paras=String(c||'').split(/\n\s*\n/).filter(Boolean).map(p=>`<p>${linkify(p.trim())}</p>`).join('');
-  return `<article class="art"><h2>Auspicia aquí</h2>
-<p>Este sitio reúne cada semana los resultados, tablas y goleadores del fútbol de Panguipulli, y lo visitan jugadores, familias e hinchas de todos los clubes. Tu marca puede aparecer en la portada, al pie de cada página y como presentadora de una fecha.</p>
-${paras||'<p class="empty">Pronto publicaremos aquí cómo contactarnos.</p>'}${ed?'<p><button class="btn" type="button" data-act="editcontact">Editar texto de contacto</button></p>':''}
-<div class="sh" style="margin-top:24px"><h2>Auspiciadores actuales</h2></div>
+  const grid=S.sponsors.length?`<ul class="spg">${S.sponsors.map(x=>{const u=safeUrl(x.url);const inner=`${x.logo?`<img src="${img(x.logo)}" alt="">`:''}<b>${esc(x.name)}</b>${spInfo(x)}`;return `<li>${ed?`<button type="button" class="cb ed" data-act="editsponsor" data-id="${esc(x.id)}">${inner}</button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'<p class="empty">Aún no hay auspiciadores. ¡Puedes ser el primero!</p>';
+  return `<article class="art"><h2>Auspiciadores</h2><p class="sub">Gracias a quienes apoyan el fútbol de Panguipulli.</p>
 ${ed?'<p><button class="btn pri" type="button" data-act="newsponsor">+ Agregar auspiciador</button></p>':''}
-${S.sponsors.length?`<ul class="spg">${S.sponsors.map(x=>{const u=safeUrl(x.url);const inner=`${x.logo?`<img src="${img(x.logo)}" alt="">`:''}<b>${esc(x.name)}</b>${spInfo(x)}`;return `<li>${ed?`<button type="button" class="cb ed" data-act="editsponsor" data-id="${esc(x.id)}">${inner}</button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'<p class="empty">Aún no hay auspiciadores. ¡Puedes ser el primero!</p>'}</article>`;
+${grid}
+<div class="sh" style="margin-top:28px"><h2>Auspicia aquí</h2></div>
+<p>Este sitio reúne cada semana los resultados, tablas y goleadores del fútbol de Panguipulli, y lo visitan jugadores, familias e hinchas de todos los clubes. Tu marca puede aparecer en esta sección y al pie de cada página.</p>
+${paras||'<p class="empty">Pronto publicaremos aquí cómo contactarnos.</p>'}${ed?'<p><button class="btn" type="button" data-act="editcontact">Editar texto de contacto</button></p>':''}</article>`;
 }
 function linkify(t){
   return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g,'<a href="mailto:$1">$1</a>').replace(/(^|\s)@([\w.]{2,30})/g,'$1<a href="https://instagram.com/$2" target="_blank" rel="noopener">@$2</a>');

@@ -240,3 +240,5 @@ a.lgb{text-decoration:none}
 .pend.pendr{color:#9a6b00;font-weight:600}
 .spinf{display:block;margin-top:6px;font-size:.78rem;font-weight:600;line-height:1.35;color:#333;text-align:center}
 .spg .spinf{font-size:.9rem;color:inherit;opacity:.85}
+@media (max-width:520px){.tabs .wrap{gap:0;justify-content:space-between}.tabs a{font-size:16px;padding:12px 6px 9px}}
+@media (max-width:360px){.tabs a{font-size:14.5px;padding:12px 4px 9px}}
