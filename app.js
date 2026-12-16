@@ -28,6 +28,9 @@ const fullComp=id=>[leagueOf(id)?.short||leagueOf(id)?.name,compName(id)].filter
 const savePref=()=>ls.set(PK,{comp,serie,lg});
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
 const img=p=>esc(PREVIEW[p]||p);
+{const mm=location.pathname.match(/\/noticia\/([^/]+)\/?$/);if(mm&&!location.hash)history.replaceState(null,'',location.pathname+'#noticia/'+mm[1])}
+const LIVE=/futbolpanguipulli\.cl$|github\.io$/.test(location.hostname)&&!ADMIN;
+const NH=id=>LIVE?'/noticia/'+encodeURIComponent(id)+'/':'#noticia/'+encodeURIComponent(id);
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const i=h.indexOf('/');return i<0?[h||'inicio','']:[h.slice(0,i),h.slice(i+1)]};
 const view=()=>{const v=route()[0];return VIEWS[v]||EXTRA[v]||v==='club'||v==='noticia'||v==='album'||v==='liga'?v:'inicio'};
 const lsub=()=>{const x=route()[1].split('/')[1];return LSUB[x]?x:'resumen'};
@@ -165,7 +168,7 @@ function rFixture(){
 const nlg=n=>{const l=n.league&&S.leagues.find(x=>x.id===n.league);return l?`<span class="nlg">${esc(l.short||l.name)}</span> `:''};
 function newsCard(n){
   const ex=String(n.body||'').replace(/\s+/g,' ').slice(0,140);
-  return `<a class="nc" href="#noticia/${esc(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy">`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time><h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
+  return `<a class="nc" href="${NH(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy">`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time><h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
 }
 const newsSorted=()=>[...S.news].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function compFor(l){
@@ -261,9 +264,7 @@ function rNoticias(){
   return `<h2>Noticias</h2>${editing()?'<p><button class="btn pri" type="button" data-act="newnews">+ Nueva noticia</button></p>':''}<div style="margin-top:12px">${ns.length?`<div class="news">${ns.map(newsCard).join('')}</div>`:'<p class="empty">Todavía no hay noticias publicadas.</p>'}</div>`;
 }
 function newsUrl(n){
-  const h=location.hostname,live=/futbolpanguipulli\.cl$|github\.io$/.test(h);
-  const base=live?location.origin+location.pathname.replace(/admin\.html$/,''):'https://'+siteHost()+'/';
-  return base+'#noticia/'+encodeURIComponent(n.id);
+  return 'https://'+siteHost()+'/noticia/'+encodeURIComponent(n.id)+'/';
 }
 function newsShare(n){
   const u=newsUrl(n),tx=n.title,eu=encodeURIComponent(u);
@@ -630,11 +631,52 @@ async function upload(file,dir,base,max,type){
   return path;
 }
 function ghErr(e){return e.status===401?'La clave no es válida o venció. Desconecta y vuelve a conectar.':e.status===403||e.status===404?'La clave no tiene permiso sobre este sitio.':e.status===409||e.status===422?'conflict':'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'}
+function newsPage(n){
+  const u='https://'+siteHost(),ex=String(n.body||'').replace(/\s+/g,' ').slice(0,180);
+  const im=n.img?u+'/'+n.img:u+'/og.jpg';
+  const v=(document.querySelector('script[src*="app.js"]')?.getAttribute('src')||'').split('?')[1]||'';
+  return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(n.title)} · ${esc(S.site.name)}</title>
+<meta name="description" content="${esc(ex)}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(n.title)}">
+<meta property="og:description" content="${esc(ex)}">
+<meta property="og:image" content="${esc(im)}">
+<meta property="og:url" content="${esc(u+'/noticia/'+n.id+'/')}">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css${v?'?'+v:''}">
+<script src="/app.js${v?'?'+v:''}" defer></script>
+</head>
+<body>
+<noscript>Este sitio necesita JavaScript activado.</noscript>
+</body>
+</html>
+`;
+}
+async function syncNewsPages(){
+  const old=new Map((ORIG?.news||[]).map(n=>[n.id,JSON.stringify([n.title,n.body,n.img])]));
+  for(const n of S.news){
+    if(old.get(n.id)===JSON.stringify([n.title,n.body,n.img]))continue;
+    const path=`noticia/${encodeURIComponent(n.id)}/index.html`;let sha;
+    try{sha=(await gh(`/repos/${GH.repo}/contents/${path}`)).sha}catch(_){}
+    try{await putFile(path,bytesB64(new TextEncoder().encode(newsPage(n))),`Página de noticia: ${n.title}`,sha)}catch(_){}
+  }
+}
 async function publish(){
   const b=$('#pub');if(b){b.disabled=true;b.textContent='Publicando…'}
   try{
     const txt=JSON.stringify(S,null,1)+'\n';
     const r=await putFile('data.json',bytesB64(new TextEncoder().encode(txt)),'Actualización desde el panel',SHA);
+    try{await syncNewsPages()}catch(_){}
     SHA=r.content.sha;ORIG=structuredClone(S);BASE=hash(JSON.stringify(ORIG));ls.del(DK);dirty=false;render();
     toast('Publicado. Se verá en el sitio en 1 a 2 minutos.');
   }catch(e){
