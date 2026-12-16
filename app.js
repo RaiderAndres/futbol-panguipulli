@@ -277,9 +277,10 @@ function rNoticia(id){
 }
 
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const spInfo=x=>x.info?`<small class="spinf">${String(x.info).split(/\n/).map(l=>esc(l.trim())).filter(Boolean).join('<br>')}</small>`:'';
 function sponsorStrip(title){
   if(!S.sponsors.length)return '';
-  return `<section class="spons"><p class="spt">${esc(title)}</p><div class="spl">${S.sponsors.map(x=>{const inner=x.logo?`<img src="${img(x.logo)}" alt="${esc(x.name)}" loading="lazy">`:`<span>${esc(x.name)}</span>`;const u=safeUrl(x.url);return u&&!editing()?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored" title="${esc(x.name)}">${inner}</a>`:`<span class="spi" title="${esc(x.name)}">${inner}</span>`}).join('')}</div></section>`;
+  return `<section class="spons"><p class="spt">${esc(title)}</p><div class="spl">${S.sponsors.map(x=>{const inner=(x.logo?`<img src="${img(x.logo)}" alt="${esc(x.name)}" loading="lazy">`:`<span>${esc(x.name)}</span>`)+spInfo(x);const u=safeUrl(x.url);return u&&!editing()?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored" title="${esc(x.name)}">${inner}</a>`:`<span class="spi" title="${esc(x.name)}">${inner}</span>`}).join('')}</div></section>`;
 }
 function presented(f){
   const x=f.sponsor&&S.sponsors.find(y=>y.id===f.sponsor);if(!x)return '';
@@ -294,7 +295,7 @@ function rAuspicia(){
 ${paras||'<p class="empty">Pronto publicaremos aquí cómo contactarnos.</p>'}${ed?'<p><button class="btn" type="button" data-act="editcontact">Editar texto de contacto</button></p>':''}
 <div class="sh" style="margin-top:24px"><h2>Auspiciadores actuales</h2></div>
 ${ed?'<p><button class="btn pri" type="button" data-act="newsponsor">+ Agregar auspiciador</button></p>':''}
-${S.sponsors.length?`<ul class="spg">${S.sponsors.map(x=>{const u=safeUrl(x.url);const inner=`${x.logo?`<img src="${img(x.logo)}" alt="">`:''}<b>${esc(x.name)}</b>`;return `<li>${ed?`<button type="button" class="cb ed" data-act="editsponsor" data-id="${esc(x.id)}">${inner}</button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'<p class="empty">Aún no hay auspiciadores. ¡Puedes ser el primero!</p>'}</article>`;
+${S.sponsors.length?`<ul class="spg">${S.sponsors.map(x=>{const u=safeUrl(x.url);const inner=`${x.logo?`<img src="${img(x.logo)}" alt="">`:''}<b>${esc(x.name)}</b>${spInfo(x)}`;return `<li>${ed?`<button type="button" class="cb ed" data-act="editsponsor" data-id="${esc(x.id)}">${inner}</button>`:u?`<a href="${esc(u)}" target="_blank" rel="noopener sponsored">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'<p class="empty">Aún no hay auspiciadores. ¡Puedes ser el primero!</p>'}</article>`;
 }
 function linkify(t){
   return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g,'<a href="mailto:$1">$1</a>').replace(/(^|\s)@([\w.]{2,30})/g,'$1<a href="https://instagram.com/$2" target="_blank" rel="noopener">@$2</a>');
@@ -549,6 +550,7 @@ function drawSponsor(x,isNew){
   openOv(`<form class="sheet" id="spf"><h2>${isNew?'Nuevo auspiciador':'Editar auspiciador'}</h2>
 <label>Nombre<input name="name" value="${esc(x.name)}" autocomplete="off"></label>
 <label>Enlace (sitio web, Instagram o WhatsApp, opcional)<input name="url" value="${esc(x.url)}" placeholder="https://instagram.com/…" autocomplete="off" autocapitalize="off"></label>
+<label>Datos de contacto bajo el logo (opcional, una línea cada uno)<textarea name="info" rows="2" placeholder="correo@ejemplo.cl&#10;Cel: +56 9 …">${esc(x.info||'')}</textarea></label>
 <label>Logo<input name="file" type="file" accept="image/*"></label>
 <div id="slogo">${x.logo?`<img class="imgp sl" src="${img(x.logo)}" alt=""><button type="button" class="btn" data-act="nologo">Quitar logo</button>`:''}</div>
 <p class="hint" id="err" role="alert"></p>
@@ -736,7 +738,7 @@ document.addEventListener('submit',async e=>{
     const c={id:uid('c'),name:n,...(lg?{league:lg}:{})};S.comps.push(c);comp=c.id;savePref();closeOv();markDirty()}
   else if(F.id==='tf'){const n=F.elements.t.value.trim();if(n&&!S.teams.includes(n)){S.teams.push(n);markDirty()}}
   else if(F.id==='nf'){const E=F.elements,n=cur.news;n.title=E.title.value.trim();n.date=E.date.value||TODAY;n.body=E.body.value.trim();n.league=E.league.value;if(!n.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.news.findIndex(x=>x.id===n.id);if(i<0)S.news.push(n);else S.news[i]=n;closeOv();location.hash='#noticia/'+n.id;markDirty()}
-  else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
+  else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();x.info=E.info.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
   else if(F.id==='gf'){const E=F.elements,x=cur.album;x.title=E.title.value.trim();x.date=E.date.value||TODAY;x.club=E.club.value;x.fecha=E.fecha.value;if(!x.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.gallery.findIndex(y=>y.id===x.id);if(i<0)S.gallery.push(x);else S.gallery[i]={...S.gallery[i],...x,photos:S.gallery[i].photos};closeOv();location.hash='#album/'+x.id;markDirty()}
   else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
