@@ -78,7 +78,7 @@ function ties(sv,cid=comp){
     const t=T.get(k)||{stage:st,a:m.home,b:m.away,legs:[],leg:m.leg??f.leg};t.legs.push({f,m});T.set(k,t);
   }
   for(const t of T.values()){
-    let ga=0,gb=0,pa=null,pb=null;const two=t.legs.length>1||t.legs.some(x=>(x.m.leg??x.f.leg)==='ida'||(!x.m.leg&&!x.f.leg&&/\bida\b/i.test(x.f.name)));
+    let ga=0,gb=0,pa=null,pb=null;const lg0=t.legs.map(x=>x.m.leg??x.f.leg).find(Boolean);const two=t.legs.length>1||(lg0?lg0!=='unico':(/\bida\b/i.test(t.legs[0].f.name)||/octav|cuart/i.test(t.stage)));
     for(const {m} of t.legs)if(played(m)){const h=m.home===t.a;ga+=h?m.hg:m.ag;gb+=h?m.ag:m.hg;if(isInt(m.hp)&&isInt(m.ap)){pa=h?m.hp:m.ap;pb=h?m.ap:m.hp}}
     const allPlayed=t.legs.every(x=>played(x.m))&&(!two||t.legs.length>1);
     t.ga=ga;t.gb=gb;t.pa=pa;t.pb=pb;t.two=two;t.done=allPlayed;t.any=t.legs.some(x=>played(x.m));
