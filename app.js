@@ -115,14 +115,14 @@ function renderTop(){
   $('#sname').alt=S.site.name;$('#tag').textContent=S.site.tagline||'';
   document.title=(ADMIN?'Administrar · ':'')+(S.site.title||S.site.name);
   const tv=v==='noticia'?'noticias':v==='album'?'fotos':v;const sub=v==='liga'?lsub():'';
-  $('#tabs').innerHTML=Object.entries(VIEWS).map(([k,l])=>`<a href="#${k}"${k===tv?' aria-current="page"':''}>${l}</a>`).join('');
+  $('#tabs').innerHTML=Object.entries(VIEWS).filter(([k])=>k!=='fotos'||editing()||albumsSorted().length||tv==='fotos').map(([k,l])=>`<a href="#${k}"${k===tv?' aria-current="page"':''}>${l}</a>`).join('');
   const showComp=v==='liga'&&['resumen','fixture','posiciones','goleadores'].includes(sub);
   $('#cbar').hidden=!showComp||(!editing()&&lgComps().length<2);
   const showLg=v==='liga'||v==='inicio'||v==='club';
   $('#lgbar').parentElement.hidden=!showLg;
   $('#lgbar').innerHTML=`<span class="lgl">Ligas</span>`+S.leagues.map(l=>`<a class="lgb" href="${LH('resumen',l.id)}"${v==='liga'&&l.id===lg?' aria-current="page"':''}>${badge(l,'lgi')}${esc(l.short||l.name)}</a>`).join('');
   const L=curLg();
-  $('#lghead').innerHTML=v==='liga'&&L?`${editing()?`<div class="lgh">${badge(L,'lgx')}<div><h2>${esc(L.short||L.name)}</h2>${L.full&&L.full!==L.short?`<p class="sub">${esc(L.full)}</p>`:''}</div>${editing()?`<button class="btn" type="button" data-act="editlg">Editar liga</button>`:''}</div>`:''}<nav class="ltabs scroll" aria-label="Secciones de la liga">${Object.entries(LSUB).map(([k,t])=>`<a href="${LH(k)}"${k===sub?' aria-current="page"':''}>${k==='posiciones'&&isKO()?'Llaves':t}</a>`).join('')}</nav>`:'';
+  $('#lghead').innerHTML=v==='liga'&&L?`${editing()?`<div class="lgh">${badge(L,'lgx')}<div><h2>${esc(L.short||L.name)}</h2>${L.full&&L.full!==L.short?`<p class="sub">${esc(L.full)}</p>`:''}</div>${editing()?`<button class="btn" type="button" data-act="editlg">Editar liga</button>`:''}</div>`:''}<nav class="ltabs scroll" aria-label="Secciones de la liga">${Object.entries(LSUB).filter(([k])=>showTab(k,comp)||k===sub).map(([k,t])=>`<a href="${LH(k)}"${k===sub?' aria-current="page"':''}>${k==='posiciones'&&isKO()?'Llaves':t}</a>`).join('')}</nav>`:'';
   $('#cbar').querySelector('label').textContent=lg?'Competencia':'Liga y competencia';$('#cbar').querySelector('label').className=editing()?'':'sr-only';
   const copt=c=>`<option value="${esc(c.id)}"${c.id===comp?' selected':''}>${esc(lg?compName(c.id):fullComp(c.id))}</option>`;
   const groups=lg?[[L?.short||'',lgComps()]]:[...S.leagues.map(l=>[l.short||l.name,S.comps.filter(c=>c.league===l.id)]),['Otras competencias',S.comps.filter(c=>!S.leagues.some(l=>l.id===c.league))]].filter(g=>g[1].length);
@@ -231,7 +231,7 @@ function rHome(){
     const f=useLast?last:next||last;
     const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).slice(0,4):[];
     h+=`<section class="lgsec"><div class="lgsh">${badge(l,'lgx')}<div><h2>${esc(l.short||l.name)}</h2><p class="sub">${cid?esc(compName(cid)):'Sin campeonatos cargados aún'}</p></div><a class="btn pri" href="${LH('resumen',l.id)}">Ver liga</a></div>
-<nav class="lgq">${Object.entries(LSUB).filter(([k])=>k!=='resumen').map(([k,t])=>`<a href="${LH(k,l.id)}">${k==='posiciones'&&isKO(cid)?'Llaves':t}</a>`).join('')}</nav>
+<nav class="lgq">${Object.entries(LSUB).filter(([k])=>k!=='resumen'&&showTab(k,cid)).map(([k,t])=>`<a href="${LH(k,l.id)}">${k==='posiciones'&&isKO(cid)?'Llaves':t}</a>`).join('')}</nav>
 ${f&&ms.length?`<p class="spt">${useLast?'Últimos resultados':'Próximos partidos'} · ${esc(f.name)}${f.date?' · '+esc(fdate(f.date,true)):''}</p><div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:'<p class="empty">Pronto publicaremos aquí sus partidos.</p>'}</section>`;
   }
   return h+'</div>'+rInicioExtra();
@@ -399,6 +399,8 @@ function renderHero(){
 }
 
 /* ---------- galería ---------- */
+const hasGoals=cid=>!!cid&&S.fechas.some(f=>f.comp===cid&&f.matches.some(m=>(m.goals||[]).some(g=>g.player)));
+const showTab=(k,cid)=>editing()||k!=='goleadores'||hasGoals(cid);
 const albumsSorted=()=>[...S.gallery].filter(a=>a.photos.length||editing()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function albumCard(a){
   const meta=[fdate(a.date,true),a.club,a.fecha&&getF(a.fecha)?.name].filter(Boolean).map(esc).join(' · ');
