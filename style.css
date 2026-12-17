@@ -211,7 +211,7 @@ span.lgx{font-size:18px}
 .top .wrap.hero{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding-block:20px}
 .hero .brand{justify-self:start}
 .ht{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.place{margin:0;font:600 clamp(34px,5.2vw,64px)/1 Oswald,Impact,sans-serif;color:#fff;letter-spacing:.01em}
+.place{margin:0;text-wrap:balance;font:600 clamp(30px,4.4vw,56px)/1.05 Oswald,Impact,sans-serif;color:#fff;letter-spacing:.01em}
 .region{margin:4px 0 0;font:600 clamp(18px,2.4vw,28px)/1.1 Oswald,Impact,sans-serif;color:#7cc242}
 .top .kick{margin-top:10px;color:#d6e2f2;font-size:15px;max-width:none}
 @media(max-width:700px){.top .wrap.hero{grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;padding-block:16px 18px}.hero .brand{justify-self:center}.hsp{display:none}.mark img{height:88px}}
@@ -272,3 +272,5 @@ body.inner #chips .chip{min-height:40px;padding-block:6px}
 .qres a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px}
 .qres a:hover,.qres a:focus{background:var(--bg)}
 .qno{padding:10px;color:var(--mute)}
+.nviews{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:600;opacity:.75}
+.nviews:empty{display:none}

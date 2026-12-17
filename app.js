@@ -99,7 +99,7 @@ function goles(sv,cid=comp){
 /* ---------- vistas ---------- */
 function shell(){
   document.body.innerHTML=`${ADMIN?'<div class="adm" id="adm"></div>':''}
-<header class="top"><div class="wrap hero"><h1 class="brand"><a class="mark" href="#inicio"><img id="sname" src="logo.webp" width="900" height="647" alt="Fútbol Panguipulli"></a></h1><span class="cname" aria-hidden="true">Fútbol Panguipulli</span><div class="ht"><p class="place">Comuna de Panguipulli</p><p class="region">Región de Los Ríos</p><p class="kick" id="tag"></p></div><span class="hsp" aria-hidden="true"></span></div></header>
+<header class="top"><div class="wrap hero"><h1 class="brand"><a class="mark" href="#inicio"><img id="sname" src="logo.webp" width="900" height="647" alt="Fútbol Panguipulli"></a></h1><span class="cname" aria-hidden="true">Fútbol Panguipulli</span><div class="ht"><p class="place"><span class="pf">Fútbol en la </span>Comuna de Panguipulli</p><p class="region">Región de Los Ríos</p><p class="kick" id="tag"></p></div><span class="hsp" aria-hidden="true"></span></div></header>
 <nav class="tabs" aria-label="Secciones"><div class="wrap scroll" id="tabs"></div></nav>
 <div class="lgbar"><div class="wrap scroll" id="lgbar" role="group" aria-label="Liga"></div></div>
 <div class="wrap" id="lghead"></div>
@@ -113,7 +113,7 @@ function shell(){
 function renderTop(){
   const v=view();
   $('#sname').alt=S.site.name;$('#tag').textContent=S.site.tagline||'';
-  document.title=(ADMIN?'Administrar · ':'')+S.site.name;
+  document.title=(ADMIN?'Administrar · ':'')+(S.site.title||S.site.name);
   const tv=v==='noticia'?'noticias':v==='album'?'fotos':v;const sub=v==='liga'?lsub():'';
   $('#tabs').innerHTML=Object.entries(VIEWS).map(([k,l])=>`<a href="#${k}"${k===tv?' aria-current="page"':''}>${l}</a>`).join('');
   const showComp=v==='liga'&&['resumen','fixture','posiciones','goleadores'].includes(sub);
@@ -152,6 +152,7 @@ function render(){
   const v=v0==='liga'?(lsub()==='resumen'?'lresumen':lsub()):v0==='inicio'?'home':v0,sv=serie==='Todas'?SER()[0]:serie;
   if(!comp&&['lresumen','fixture','posiciones','goleadores'].includes(v)){$('#main').innerHTML=noComp()}else
   $('#main').innerHTML=v==='posiciones'?rTabla(sv):v==='goleadores'?rGoles(sv):v==='clubes'?rClubes():v==='club'?rClub(arg):v==='noticias'?rNoticias():v==='canchas'?rCanchas():v==='fotos'?rFotos():v==='album'?rAlbum(arg):v==='auspicia'?rAuspicia():v==='noticia'?rNoticia(arg):v==='fixture'?rFixture():v==='lresumen'?rInicio():rHome();
+  loadViews();
   $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<p><a href="#auspicia">Auspicia aquí</a></p>`;
   renderBar();
 }
@@ -188,9 +189,24 @@ function rFixture(){
   return h;
 }
 const nlg=n=>{const l=n.league&&S.leagues.find(x=>x.id===n.league);return l?`<span class="nlg">${esc(l.short||l.name)}</span> `:''};
+/* contador público de lecturas (abacus.jasoncameron.dev, gratis, sin clave) */
+const VC={},NVNS='futbolpanguipulli-cl';
+const nvTxt=n=>`👁 ${n.toLocaleString('es-CL')} ${n===1?'lectura':'lecturas'}`;
+const nvSpan=(id,art)=>`<span class="nviews" data-nv="${esc(id)}"${art?' data-art="1"':''}>${VC[id]!=null?nvTxt(VC[id]):''}</span>`;
+async function loadViews(){
+  if(!/futbolpanguipulli\.cl$|github\.io$/.test(location.hostname))return;
+  for(const el of document.querySelectorAll('[data-nv]')){
+    const id=el.dataset.nv,k=slug(id).slice(0,60);
+    let mode='get';
+    if(el.dataset.art&&!ADMIN){const sk='nv-'+id;try{if(!sessionStorage.getItem(sk)){sessionStorage.setItem(sk,'1');mode='hit'}}catch(_){}}
+    if(mode==='get'&&VC[id]!=null){el.textContent=nvTxt(VC[id]);continue}
+    try{const r=await fetch(`https://abacus.jasoncameron.dev/${mode}/${NVNS}/${k}`,{cache:'no-store'});
+      if(r.ok){const j=await r.json();if(Number.isInteger(j.value)){VC[id]=j.value;document.querySelectorAll(`[data-nv="${CSS.escape(id)}"]`).forEach(e=>e.textContent=nvTxt(j.value))}}}catch(_){}
+  }
+}
 function newsCard(n){
   const ex=String(n.body||'').replace(/\s+/g,' ').slice(0,140);
-  return `<a class="nc" href="${NH(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy">`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time><h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
+  return `<a class="nc" href="${NH(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy">`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time>${nvSpan(n.id)}<h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
 }
 const newsSorted=()=>[...S.news].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function compFor(l){
@@ -319,7 +335,7 @@ function rNoticia(id){
   const n=S.news.find(x=>x.id===id);
   if(!n)return '<p class="empty">Esta noticia no existe o fue eliminada.</p><a class="back" href="#noticias">← Noticias</a>';
   const paras=String(n.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');
-  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time><h2>${esc(n.title)}</h2>${n.img?`<img src="${img(n.img)}" alt="">`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
+  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<img src="${img(n.img)}" alt="">`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
 }
 
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
