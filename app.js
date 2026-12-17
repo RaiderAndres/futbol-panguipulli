@@ -73,18 +73,19 @@ function ties(sv,cid=comp){
   const T=new Map();
   const fs=S.fechas.filter(f=>f.comp===cid).sort((a,b)=>byDateAsc(a,b)||a.name.localeCompare(b.name,'es'));
   for(const f of fs)for(const m of f.matches)if(m.serie===sv){
-    const st=f.stage||f.name.replace(/\s*[·\-–]\s*(ida|vuelta)\s*$/i,'').trim()||f.name;
+    const st=m.stage||f.stage||f.name.replace(/\s*[·\-–]\s*(ida|vuelta)\s*$/i,'').trim()||f.name;
     const k=st+'|'+[m.home,m.away].sort().join('|');
-    const t=T.get(k)||{stage:st,a:m.home,b:m.away,legs:[]};t.legs.push({f,m});T.set(k,t);
+    const t=T.get(k)||{stage:st,a:m.home,b:m.away,legs:[],leg:m.leg??f.leg};t.legs.push({f,m});T.set(k,t);
   }
   for(const t of T.values()){
-    let ga=0,gb=0,pa=null,pb=null;const two=t.legs.length>1||t.legs.some(x=>/ida/i.test(x.f.leg||x.f.name));
+    let ga=0,gb=0,pa=null,pb=null;const two=t.legs.length>1||t.legs.some(x=>(x.m.leg??x.f.leg)==='ida'||(!x.m.leg&&!x.f.leg&&/\bida\b/i.test(x.f.name)));
     for(const {m} of t.legs)if(played(m)){const h=m.home===t.a;ga+=h?m.hg:m.ag;gb+=h?m.ag:m.hg;if(isInt(m.hp)&&isInt(m.ap)){pa=h?m.hp:m.ap;pb=h?m.ap:m.hp}}
     const allPlayed=t.legs.every(x=>played(x.m))&&(!two||t.legs.length>1);
     t.ga=ga;t.gb=gb;t.pa=pa;t.pb=pb;t.two=two;t.done=allPlayed;t.any=t.legs.some(x=>played(x.m));
     t.win=!allPlayed?null:ga>gb?t.a:gb>ga?t.b:(pa!==null&&pa!==pb?(pa>pb?t.a:t.b):null);
   }
-  return [...T.values()];
+  const O=s=>/octav/i.test(s)?1:/cuart/i.test(s)?2:/semi/i.test(s)?3:/final/i.test(s)?4:0;
+  return [...T.values()].sort((x,y)=>O(x.stage)-O(y.stage));
 }
 function goles(sv,cid=comp){
   const P={};
@@ -243,7 +244,7 @@ function tieRow(t){
   const nm=(n,w)=>`<span class="tw${w?' tw-w':''}">${tlink(n,crest(n)+esc(n))}</span>`;
   const leg=x=>played(x.m)?`${x.m.home===t.a?x.m.hg:x.m.ag}-${x.m.home===t.a?x.m.ag:x.m.hg}`:'–';
   const legs=t.legs.map((x,i)=>`<span class="kl"><small>${t.two?(i?'Vuelta':'Ida'):'Partido'}</small>${leg(x)}</span>`).join('');
-  const st=t.win?`Pasa ${esc(t.win)}`:t.done?'Por definir':t.two&&t.legs.length<2?(t.any?'Se define en la vuelta':'Por jugar'):'Por jugar';
+  const st=t.win?`Pasa ${esc(t.win)}`:t.done?'Empate: falta el resultado de los penales':t.two&&t.legs.length<2?(t.any?'Se define en la vuelta':'Por jugar'):'Por jugar';
   return `<div class="kt${t.win?' kd':''}"><div class="kn">${nm(t.a,t.win===t.a)}${nm(t.b,t.win===t.b)}</div><div class="ks">${legs}${t.two?`<span class="kl kg"><small>Global</small>${t.any?`${t.ga}-${t.gb}`:'–'}</span>`:''}</div><div class="kr">${st}${t.pa!==null?` <small>(penales ${t.pa}-${t.pb})</small>`:''}</div></div>`;
 }
 function rLlaves(sv){
@@ -534,7 +535,7 @@ function drawMatch(){
 <fieldset><legend>Marcador</legend>
 ${['hg','ag'].map(k=>`<div class="sr"><span data-n="${k}">${esc((k==='hg'?m.home:m.away)||(k==='hg'?'Local':'Visita'))}</span><button type="button" class="stp" data-act="dec" data-k="${k}" aria-label="Restar gol">−</button><input name="${k}" inputmode="numeric" value="${m[k]??''}" aria-label="Goles"><button type="button" class="stp" data-act="inc" data-k="${k}" aria-label="Sumar gol">+</button></div>`).join('')}
 <p class="hint">Déjalo vacío si el partido aún no se juega.</p>
-${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Penales local<input name="hp" inputmode="numeric" value="${m.hp??''}"></label><label>Penales visita<input name="ap" inputmode="numeric" value="${m.ap??''}"></label></div><p class="hint">Solo si la llave se definió a penales (en la vuelta o en partido único).</p>`:''}</fieldset>
+${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Fase<input name="mst" value="${esc(m.stage||'')}" placeholder="${esc(getF(cur.fid)?.stage||'Cuartos de final')}"></label><label>Partido<select name="mlg"><option value="">Según la fecha</option><option value="unico"${m.leg==='unico'?' selected':''}>Único</option><option value="ida"${m.leg==='ida'?' selected':''}>Ida</option><option value="vuelta"${m.leg==='vuelta'?' selected':''}>Vuelta</option></select></label></div><div class="g2"><label>Penales local<input name="hp" inputmode="numeric" value="${m.hp??''}"></label><label>Penales visita<input name="ap" inputmode="numeric" value="${m.ap??''}"></label></div><p class="hint">Solo si la llave se definió a penales (en la vuelta o en partido único).</p>`:''}</fieldset>
 <fieldset><legend>Goleadores</legend><div id="gls">${goalRows()}</div><button type="button" class="btn" data-act="addgoal">+ Agregar goleador</button></fieldset>
 <p class="hint" id="err" role="alert"></p>
 <div class="foot">${cur.isNew?'':'<button type="button" class="btn danger" data-act="delmatch">Eliminar partido</button>'}<span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div>
@@ -543,7 +544,7 @@ ${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Penales local<input name="hp
 function syncMatch(){
   const F=$('#mf');if(!F||!cur)return;const E=F.elements,m=cur.m;
   m.serie=E.serie.value;m.time=E.time.value;m.home=E.home.value.trim();m.away=E.away.value.trim();m.venue=E.venue.value.trim();
-  m.hg=num(E.hg.value);m.ag=num(E.ag.value);if(E.hp){m.hp=num(E.hp.value);m.ap=num(E.ap.value);if(m.hp===null||m.ap===null){delete m.hp;delete m.ap}}
+  m.hg=num(E.hg.value);m.ag=num(E.ag.value);if(E.mst){m.stage=E.mst.value.trim()||undefined;m.leg=E.mlg.value||undefined}if(E.hp){m.hp=num(E.hp.value);m.ap=num(E.ap.value);if(m.hp===null||m.ap===null){delete m.hp;delete m.ap}}
   m.goals=[...F.querySelectorAll('.gr')].map(r=>({player:r.querySelector('[name=gp]').value,team:r.querySelector('[name=gt]').value,n:num(r.querySelector('[name=gn]').value)||1}));
 }
 function saveMatch(){

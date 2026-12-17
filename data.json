@@ -175,7 +175,7 @@
   {
    "id": "f1",
    "comp": "regional2627",
-   "name": "Octavos de final · Ida",
+   "name": "Fecha 1",
    "date": "2026-12-13",
    "matches": [
     {
@@ -187,7 +187,9 @@
      "time": "13:30",
      "hg": 1,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m2",
@@ -198,7 +200,9 @@
      "time": "15:00",
      "hg": 2,
      "ag": 2,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m3",
@@ -209,7 +213,9 @@
      "time": "16:30",
      "hg": 1,
      "ag": 4,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m4",
@@ -220,7 +226,9 @@
      "time": "18:00",
      "hg": 0,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m5",
@@ -231,7 +239,9 @@
      "time": "13:30",
      "hg": 1,
      "ag": 2,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m6",
@@ -242,7 +252,9 @@
      "time": "15:00",
      "hg": 1,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m7",
@@ -253,7 +265,9 @@
      "time": "16:30",
      "hg": 3,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m8",
@@ -264,7 +278,9 @@
      "time": "18:00",
      "hg": 3,
      "ag": 4,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m9",
@@ -275,7 +291,9 @@
      "time": "14:00",
      "hg": 5,
      "ag": 2,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m10",
@@ -286,7 +304,9 @@
      "time": "17:00",
      "hg": 3,
      "ag": 2,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m11",
@@ -297,7 +317,9 @@
      "time": "18:30",
      "hg": 2,
      "ag": 1,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     },
     {
      "id": "m12",
@@ -308,7 +330,9 @@
      "time": "16:30",
      "hg": 6,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m13",
@@ -319,7 +343,9 @@
      "time": "12:30",
      "hg": 0,
      "ag": 0,
-     "goals": []
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "unico"
     },
     {
      "id": "m14",
@@ -330,11 +356,11 @@
      "time": "18:00",
      "hg": 0,
      "ag": 3,
-     "goals": []
+     "goals": [],
+     "stage": "Octavos de final",
+     "leg": "ida"
     }
-   ],
-   "stage": "Octavos de final",
-   "leg": "ida"
+   ]
   }
  ],
  "news": [
