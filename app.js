@@ -239,7 +239,7 @@ function rInicio(){
   if(!side)side='<section><div class="sh"><h2 style="font-size:24px">'+(isKO()?'Llaves':'Posiciones')+'</h2></div><p class="empty">Las tablas aparecen solas cuando se cargan los primeros marcadores.</p></section>';
   return `<div class="home"><div>${main}</div><aside class="side">${side}</aside></div>`;
 }
-const koNote='<p class="note">Octavos de final: ida y vuelta, sin puntos. Pasa el equipo con más goles en el global (suma de los dos partidos); si empatan, se define a penales. Desde cuartos de final: partido único, y si hay empate, penales.</p>';
+const koNote='<p class="note">Octavos y cuartos de final: ida y vuelta, sin puntos. Pasa el equipo con más goles en el global (suma de los dos partidos); si empatan, se define a penales. Desde semifinales: partido único, y si hay empate, penales.</p>';
 function tieRow(t){
   const nm=(n,w)=>`<span class="tw${w?' tw-w':''}">${tlink(n,crest(n)+esc(n))}</span>`;
   const leg=x=>played(x.m)?`${x.m.home===t.a?x.m.hg:x.m.ag}-${x.m.home===t.a?x.m.ag:x.m.hg}`:'–';

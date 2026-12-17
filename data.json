@@ -189,7 +189,7 @@
      "ag": 0,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m2",
@@ -202,7 +202,7 @@
      "ag": 2,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m3",
@@ -254,7 +254,7 @@
      "ag": 0,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m7",
@@ -293,7 +293,7 @@
      "ag": 2,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m10",
@@ -332,7 +332,7 @@
      "ag": 0,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m13",
@@ -345,7 +345,7 @@
      "ag": 0,
      "goals": [],
      "stage": "Cuartos de final",
-     "leg": "unico"
+     "leg": "ida"
     },
     {
      "id": "m14",
