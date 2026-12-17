@@ -713,6 +713,7 @@ function newsPage(n){
 <meta property="og:description" content="${esc(ex)}">
 <meta property="og:image" content="${esc(im)}">
 <meta property="og:url" content="${esc(u+'/noticia/'+n.id+'/')}">
+<link rel="canonical" href="${esc(u+'/noticia/'+n.id+'/')}">
 <meta name="theme-color" content="#0b1e3a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -735,6 +736,14 @@ async function syncNewsPages(){
     try{sha=(await gh(`/repos/${GH.repo}/contents/${path}`)).sha}catch(_){}
     try{await putFile(path,bytesB64(new TextEncoder().encode(newsPage(n))),`Página de noticia: ${n.title}`,sha)}catch(_){}
   }
+  const ids=S.news.map(n=>n.id).sort().join(','),oids=(ORIG?.news||[]).map(n=>n.id).sort().join(',');
+  if(ids!==oids||S.news.some(n=>!old.has(n.id)||old.get(n.id)!==JSON.stringify([n.title,n.body,n.img])))try{let sha;try{sha=(await gh(`/repos/${GH.repo}/contents/sitemap.xml`)).sha}catch(_){}
+    await putFile('sitemap.xml',bytesB64(new TextEncoder().encode(sitemapXml())),'Actualiza sitemap',sha)}catch(_){}
+}
+function sitemapXml(){
+  const u='https://'+siteHost(),d=TODAY;
+  const urls=[[u+'/',d,'daily','1.0'],...S.news.map(n=>[u+'/noticia/'+encodeURIComponent(n.id)+'/',n.date||d,'monthly','0.7'])];
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(([l,m,c,pr])=>`  <url><loc>${esc(l)}</loc><lastmod>${m}</lastmod><changefreq>${c}</changefreq><priority>${pr}</priority></url>`).join('\n')+'\n</urlset>\n';
 }
 async function publish(){
   const b=$('#pub');if(b){b.disabled=true;b.textContent='Publicando…'}
