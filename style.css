@@ -242,3 +242,10 @@ a.lgb{text-decoration:none}
 .spg .spinf{font-size:.9rem;color:inherit;opacity:.85}
 @media (max-width:520px){.tabs .wrap{gap:0;justify-content:space-between}.tabs a{font-size:16px;padding:12px 6px 9px}}
 @media (max-width:360px){.tabs a{font-size:14.5px;padding:12px 4px 9px}}
+.ko{margin-top:18px}.ko h3{font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:20px;margin:0 0 8px}
+.kt{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.kn{display:grid;gap:6px}.kn .tw{display:flex;align-items:center;gap:8px}.tw-w{font-weight:700}
+.ks{display:flex;gap:8px}.kl{display:grid;justify-items:center;min-width:46px;font-weight:700;font-variant-numeric:tabular-nums}.kl small{font-weight:500;font-size:.7rem;opacity:.7}.kg{color:var(--g)}
+.kr{grid-column:1/-1;font-size:.85rem;font-weight:600;color:#9a6b00}.kd .kr{color:var(--g)}.kr small{font-weight:500}
+.kmini{display:grid;gap:4px}.km{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:.88rem;padding:6px 0;border-bottom:1px solid var(--line)}.km span:last-child{text-align:right}.km b{font-variant-numeric:tabular-nums}.kw{font-weight:700}
+.pens{font-size:.8rem;font-weight:600;margin-top:4px;opacity:.8}

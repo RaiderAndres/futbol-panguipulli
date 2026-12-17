@@ -81,7 +81,8 @@
   {
    "id": "regional2627",
    "name": "Regional ANFUR Los Ríos 2026-2027",
-   "league": "afucamp"
+   "league": "afucamp",
+   "format": "ko"
   },
   {
    "id": "regular2026",
@@ -174,7 +175,7 @@
   {
    "id": "f1",
    "comp": "regional2627",
-   "name": "Fecha 1",
+   "name": "Octavos de final · Ida",
    "date": "2026-12-13",
    "matches": [
     {
@@ -331,7 +332,9 @@
      "ag": 3,
      "goals": []
     }
-   ]
+   ],
+   "stage": "Octavos de final",
+   "leg": "ida"
   }
  ],
  "news": [
