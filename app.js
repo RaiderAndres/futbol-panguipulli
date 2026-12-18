@@ -268,7 +268,7 @@ function tieRow(t){
   const nm=(n,w)=>`<span class="tw${w?' tw-w':''}">${tlink(n,crest(n)+esc(n))}</span>`;
   const leg=x=>played(x.m)?`${x.m.home===t.a?x.m.hg:x.m.ag}-${x.m.home===t.a?x.m.ag:x.m.hg}`:'–';
   const legs=t.legs.map((x,i)=>`<span class="kl"><small>${t.two?(i?'Vuelta':'Ida'):'Partido'}</small>${leg(x)}</span>`).join('');
-  const st=t.win?`Pasa ${esc(t.win)}`:t.done?'Empate: falta el resultado de los penales':t.two&&t.legs.length<2?(t.any?'Se define en la vuelta':'Por jugar'):'Por jugar';
+  const st=t.win?`Pasa ${esc(t.win)}`:t.done?'Empate: falta el resultado de los penales':t.two&&t.any?'Se define en la vuelta':'Por jugar';
   return `<div class="kt${t.win?' kd':''}"><div class="kn">${nm(t.a,t.win===t.a)}${nm(t.b,t.win===t.b)}</div><div class="ks">${legs}${t.two?`<span class="kl kg"><small>Global</small>${t.any?`${t.ga}-${t.gb}`:'–'}</span>`:''}</div><div class="kr">${st}${t.pa!==null?` <small>(penales ${t.pa}-${t.pb})</small>`:''}</div></div>`;
 }
 function rLlaves(sv){
