@@ -6,7 +6,7 @@ const ADMIN=document.documentElement.dataset.admin==='1';
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const DK='fcp-draft',PK='fcp-pref',GK='fcp-gh';
 const VIEWS={inicio:'Inicio',noticias:'Noticias',fotos:'Fotos',canchas:'Canchas',auspicia:'Auspiciadores'};
-const LSUB={resumen:'Resumen',fixture:'Fixture y resultados',posiciones:'Posiciones',goleadores:'Goleadores',clubes:'Clubes'};
+const LSUB={fixture:'Partidos',posiciones:'Posiciones',goleadores:'Goleadores',clubes:'Clubes'};
 const EXTRA={};
 
 let lg='',S=null,ORIG=null,SHA=null,GH=null,comp=null,serie='Todas',dirty=false,cur=null,restore=null,BASE='';
@@ -33,7 +33,7 @@ const LIVE=/futbolpanguipulli\.cl$|github\.io$/.test(location.hostname)&&!ADMIN;
 const NH=id=>LIVE?'/noticia/'+encodeURIComponent(id)+'/':'#noticia/'+encodeURIComponent(id);
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1));const i=h.indexOf('/');return i<0?[h||'inicio','']:[h.slice(0,i),h.slice(i+1)]};
 const view=()=>{const v=route()[0];return VIEWS[v]||EXTRA[v]||v==='club'||v==='noticia'||v==='album'||v==='liga'?v:'inicio'};
-const lsub=()=>{const x=route()[1].split('/')[1];return LSUB[x]?x:'resumen'};
+const lsub=()=>{const x=route()[1].split('/')[1];return LSUB[x]?x:'fixture'};
 const LH=(sub,id)=>`#liga/${encodeURIComponent(id||lg||S.leagues[0]?.id||'')}/${sub}`;
 const editing=()=>ADMIN&&!!GH&&!!S;
 
@@ -125,14 +125,15 @@ function renderTop(){
   $('#sname').alt=S.site.name;$('#tag').textContent=S.site.tagline||'';
   document.title=(ADMIN?'Administrar · ':'')+(S.site.title||S.site.name);
   const tv=v==='noticia'?'noticias':v==='album'?'fotos':v;const sub=v==='liga'?lsub():'';
-  $('#tabs').innerHTML=Object.entries(VIEWS).filter(([k])=>k!=='fotos'||editing()||albumsSorted().length||tv==='fotos').map(([k,l])=>`<a href="#${k}"${k===tv?' aria-current="page"':''}>${l}</a>`).join('');
+  const cl=v==='club'?S.leagues.find(l=>(l.teams||[]).includes(route()[1])):null;
+  $('#tabs').innerHTML=`<a href="#inicio"${tv==='inicio'?' aria-current="page"':''}>Inicio</a>`+S.leagues.map(l=>`<a href="${LH('fixture',l.id)}"${(v==='liga'&&l.id===lg)||cl===l?' aria-current="page"':''}>${esc(l.short||l.name)}</a>`).join('')+`<a href="#noticias"${tv==='noticias'?' aria-current="page"':''}>Noticias</a>`;
   const showComp=v==='liga'&&['resumen','fixture','posiciones','goleadores'].includes(sub);
   $('#cbar').hidden=!showComp||(!editing()&&lgComps().length<2);
-  const showLg=v==='liga'||v==='inicio'||v==='club';
+  const showLg=false;
   $('#lgbar').parentElement.hidden=!showLg;
-  $('#lgbar').innerHTML=`<span class="lgl">Ligas</span>`+S.leagues.map(l=>`<a class="lgb" href="${LH('resumen',l.id)}"${v==='liga'&&l.id===lg?' aria-current="page"':''}>${badge(l,'lgi')}${esc(l.short||l.name)}</a>`).join('');
+  $('#lgbar').innerHTML=`<span class="lgl">Ligas</span>`+S.leagues.map(l=>`<a class="lgb" href="${LH('fixture',l.id)}"${v==='liga'&&l.id===lg?' aria-current="page"':''}>${badge(l,'lgi')}${esc(l.short||l.name)}</a>`).join('');
   const L=curLg();
-  $('#lghead').innerHTML=v==='liga'&&L?`${editing()?`<div class="lgh">${badge(L,'lgx')}<div><h2>${esc(L.short||L.name)}</h2>${L.full&&L.full!==L.short?`<p class="sub">${esc(L.full)}</p>`:''}</div>${editing()?`<button class="btn" type="button" data-act="editlg">Editar liga</button>`:''}</div>`:''}<nav class="ltabs scroll" aria-label="Secciones de la liga">${Object.entries(LSUB).filter(([k])=>showTab(k,comp)||k===sub).map(([k,t])=>`<a href="${LH(k)}"${k===sub?' aria-current="page"':''}>${k==='posiciones'&&isKO()?'Llaves':t}</a>`).join('')}</nav>`:'';
+  $('#lghead').innerHTML=v==='liga'&&L?`${editing()?`<div class="lgh">${badge(L,'lgx')}<div><h2>${esc(L.short||L.name)}</h2>${L.full&&L.full!==L.short?`<p class="sub">${esc(L.full)}</p>`:''}</div>${editing()?`<button class="btn" type="button" data-act="editlg">Editar liga</button>`:''}</div>`:''}<nav class="ltabs scroll" aria-label="Secciones de la liga">${Object.entries(LSUB).filter(([k])=>k===sub||(showTab(k,comp)&&(k!=='posiciones'||comp||editing())&&(k!=='clubes'||(L.teams||[]).length||editing()))).map(([k,t])=>`<a href="${LH(k)}"${k===sub?' aria-current="page"':''}>${k==='posiciones'&&isKO()?'Llaves':t}</a>`).join('')}</nav>`:'';
   $('#cbar').querySelector('label').textContent=lg?'Competencia':'Liga y competencia';$('#cbar').querySelector('label').className=editing()?'':'sr-only';
   const copt=c=>`<option value="${esc(c.id)}"${c.id===comp?' selected':''}>${esc(lg?compName(c.id):fullComp(c.id))}</option>`;
   const groups=lg?[[L?.short||'',lgComps()]]:[...S.leagues.map(l=>[l.short||l.name,S.comps.filter(c=>c.league===l.id)]),['Otras competencias',S.comps.filter(c=>!S.leagues.some(l=>l.id===c.league))]].filter(g=>g[1].length);
@@ -163,7 +164,7 @@ function render(){
   if(!comp&&['lresumen','fixture','posiciones','goleadores'].includes(v)){$('#main').innerHTML=noComp()}else
   $('#main').innerHTML=v==='posiciones'?rTabla(sv):v==='goleadores'?rGoles(sv):v==='clubes'?rClubes():v==='club'?rClub(arg):v==='noticias'?rNoticias():v==='canchas'?rCanchas():v==='fotos'?rFotos():v==='album'?rAlbum(arg):v==='auspicia'?rAuspicia():v==='noticia'?rNoticia(arg):v==='fixture'?rFixture():v==='lresumen'?rInicio():rHome();
   loadViews();
-  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<p><a href="#auspicia">Auspicia aquí</a></p>`;
+  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<nav class="flinks" aria-label="Más secciones"><a href="#canchas">Canchas</a>${albumsSorted().length||editing()?'<a href="#fotos">Fotos</a>':''}<a href="#auspicia">Auspiciadores · Auspicia aquí</a></nav>`;
   renderBar();
 }
 function card(f,m){
@@ -177,11 +178,17 @@ function card(f,m){
 <div class="tr${w==='a'?' win':''}"><span class="tn">${tlink(m.away,crest(m.away)+esc(m.away))}</span><b class="sc">${p?m.ag:'–'}</b></div>${ga?`<div class="gl">${ga}</div>`:''}
 ${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`:''}${p?'':`<div class="pend${pendM(f,m)?' pendr':''}">${pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
 }
+function serieGroups(f,ms){
+  const by={};for(const m of ms)(by[m.serie||'']??=[]).push(m);
+  const ord=[...S.series.filter(x=>by[x]),...Object.keys(by).filter(x=>!S.series.includes(x))];
+  const tm=(a,b)=>(a.time||'99').localeCompare(b.time||'99')||(a.venue||'').localeCompare(b.venue||'');
+  return `<div class="sgs">${ord.map(x=>`<div class="sg"><h3 class="sgh s${S.series.indexOf(x)}">${x?'Serie '+esc(x):'Otros partidos'}</h3>${by[x].sort(tm).map(m=>card(f,m)).join('')}</div>`).join('')}</div>`;
+}
 function fechaBlock(f,filter){
   const ms=f.matches.filter(m=>!filter||filter(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||(a.venue||'').localeCompare(b.venue||''));
   const done=f.matches.filter(played).length,ed=editing();
   let h=`<section class="fecha"><div class="fh"><div><h2>${esc(fN(f,serie==='Todas'?null:serie))}</h2><p class="sub">${esc(fdate(f.date))} · ${done} de ${f.matches.length} partidos jugados</p>${presented(f)}</div><div class="acts"><button class="btn" type="button" data-act="copy" data-f="${esc(f.id)}">Copiar para WhatsApp</button><button class="btn" type="button" data-act="shareimg" data-f="${esc(f.id)}">Imagen para redes</button>${ed?`<button class="btn" type="button" data-act="editfecha" data-f="${esc(f.id)}">Editar fecha</button>`:''}</div></div>`;
-  h+=ms.length?`<div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:`<p class="empty">Sin partidos${serie==='Todas'?'':' de serie '+esc(serie)} en esta fecha.</p>`;
+  h+=ms.length?serieGroups(f,ms):`<p class="empty">Sin partidos${serie==='Todas'?'':' de serie '+esc(serie)} en esta fecha.</p>`;
   if(ed)h+=`<button class="btn add" type="button" data-act="newmatch" data-f="${esc(f.id)}">+ Agregar partido a ${esc(f.name)}</button>`;
   return h+'</section>';
 }
@@ -194,7 +201,9 @@ function rFixture(){
   const up=fs.filter(pending).sort(byDateAsc),done=fs.filter(f=>!pending(f)).sort(sortFechasDesc);
   let h=ed?'<p><button class="btn pri" type="button" data-act="newfecha">+ Nueva fecha</button></p>':'';
   if(!fs.length)return h+`<p class="empty">Aún no hay fechas cargadas en ${esc(compName(comp))}.${ed?' Toca “Nueva fecha” para empezar.':''}</p>`;
+  if(up.length)h+='<p class="kick2">Próximos partidos</p>';
   for(const f of up)h+=fechaBlock(f,filt);
+  if(done.length)h+='<p class="kick2">Resultados</p>';
   for(const f of done)h+=fechaBlock(f,filt);
   return h;
 }
@@ -232,19 +241,19 @@ function qClub(q){const r=$('#qres');if(!r)return;q=fold(q.trim());if(!q){r.hidd
   const hits=searchTeams().filter(t=>fold(t).includes(q)).slice(0,8);
   r.innerHTML=hits.length?hits.map(t=>`<li><a href="#club/${encodeURIComponent(t)}">${crest(t)}<span>${esc(t)}</span></a></li>`).join(''):'<li class="qno">No encontramos ese club.</li>';r.hidden=false}
 function rHome(){
-  let h=clubSearch()+'<div class="lgsecs">';
+  let h=clubSearch();const soon=[];
   for(const l of S.leagues){
     const cid=compFor(l),fs=S.fechas.filter(f=>f.comp===cid);
     const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
     const next=fs.filter(f=>f.matches.some(m=>upM(f,m))).sort(byDateAsc)[0];
     const useLast=last&&(!next||(last.date&&(Date.parse(TODAY)-Date.parse(last.date))/864e5<=4));
     const f=useLast?last:next||last;
-    const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).slice(0,4):[];
-    h+=`<section class="lgsec"><div class="lgsh">${badge(l,'lgx')}<div><h2>${esc(l.short||l.name)}</h2><p class="sub">${cid?esc(compName(cid)):'Sin campeonatos cargados aún'}</p></div><a class="btn pri" href="${LH('resumen',l.id)}">Ver liga</a></div>
-<nav class="lgq">${Object.entries(LSUB).filter(([k])=>k!=='resumen'&&showTab(k,cid)).map(([k,t])=>`<a href="${LH(k,l.id)}">${k==='posiciones'&&isKO(cid)?'Llaves':t}</a>`).join('')}</nav>
-${f&&ms.length?`<p class="spt">${useLast?'Últimos resultados':'Próximos partidos'} · ${esc(fN(f,ms))}${f.date?' · '+esc(fdate(f.date,true)):''}</p><div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:'<p class="empty">Pronto publicaremos aquí sus partidos.</p>'}</section>`;
+    const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)):[];
+    if(!ms.length){soon.push(l);continue}
+    h+=`<section class="hsec"><div class="sh"><h2>${esc(l.short||l.name)} · ${useLast?'Resultados':'Próximos partidos'}</h2><a href="${LH('fixture',l.id)}">Ver liga →</a></div><p class="sub hsub">${esc(compName(cid))} · ${esc(fN(f,ms))}${f.date?' · '+esc(fdate(f.date)):''}</p>${serieGroups(f,ms)}</section>`;
   }
-  return h+'</div>'+rInicioExtra();
+  if(soon.length)h+=`<p class="soon">${soon.map(l=>`<a href="${LH('fixture',l.id)}">${esc(l.short||l.name)}</a>`).join(soon.length>1?', ':'').replace(/, ([^,]*)$/,' y $1')}: pronto publicaremos aquí sus partidos.</p>`;
+  return h+rInicioExtra();
 }
 function rInicioExtra(){
   const ns=newsSorted().slice(0,3),al=albumsSorted().slice(0,2);
