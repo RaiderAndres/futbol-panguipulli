@@ -635,5 +635,16 @@
    "url": "",
    "logo": "auspiciadores/me-ingenieros.webp"
   }
+ ],
+ "gallery": [
+  {
+   "id": "penarol-honor",
+   "title": "Peñarol · Serie Honor",
+   "date": "2026-12-18",
+   "club": "Peñarol",
+   "photos": [
+    "galeria/penarol-serie-honor-1.jpg"
+   ]
+  }
  ]
 }
