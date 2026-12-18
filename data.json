@@ -76,6 +76,20 @@
     "Naval",
     "Club Deportivo Panguipulli"
    ]
+  },
+  {
+   "id": "fenfur",
+   "name": "FENFUR",
+   "short": "FENFUR",
+   "full": "",
+   "series": [
+    "Honor",
+    "Reserva",
+    "Senior",
+    "Damas"
+   ],
+   "badge": "",
+   "teams": []
   }
  ],
  "comps": [

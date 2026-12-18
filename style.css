@@ -274,3 +274,4 @@ body.inner #chips .chip{min-height:40px;padding-block:6px}
 .qno{padding:10px;color:var(--mute)}
 .nviews{display:inline-block;margin-left:8px;font-size:.78rem;font-weight:600;opacity:.75}
 .nviews:empty{display:none}
+@media (max-width:520px){.lgl{display:none}.lgbar .wrap{gap:6px;overflow-x:auto;scrollbar-width:none}.lgb,.lgb:first-child{padding:4px 10px 4px 5px;font-size:14px;gap:6px}.lgi{width:26px;height:26px}}
