@@ -302,3 +302,7 @@ body.inner #chips .chip{min-height:40px;padding-block:6px}
 .flinks a{font-weight:600}
 .fh .acts .btn{min-height:38px;padding:6px 12px;font-size:14px}
 .sg .m:not(.ed) .pend:not(.pendr){display:none}
+.nshare .ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);border-color:#e1306c;color:#fff}
+.ststeps{margin:6px 0;padding-left:22px;font-size:.92rem;line-height:1.45}
+.ststeps li{margin:3px 0}
+.stlink code{display:block;padding:8px 10px;background:var(--soft,#f2f4f7);border-radius:8px;font-size:.85rem;word-break:break-all}

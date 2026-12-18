@@ -348,7 +348,7 @@ function newsUrl(n){
 }
 function newsShare(n){
   const u=newsUrl(n),tx=n.title,eu=encodeURIComponent(u);
-  return `<div class="nshare"><span>Compartir</span>${navigator.share?`<button class="btn pri" type="button" data-act="nshare" data-id="${esc(n.id)}">Compartir…</button>`:''}<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(tx+' '+u)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${eu}" target="_blank" rel="noopener">Facebook</a><button class="btn" type="button" data-act="ncopy" data-id="${esc(n.id)}">Copiar enlace</button></div>`;
+  return `<div class="nshare"><span>Compartir</span>${navigator.share?`<button class="btn pri" type="button" data-act="nshare" data-id="${esc(n.id)}">Compartir…</button>`:''}<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(tx+' '+u)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn fb" href="https://www.facebook.com/sharer/sharer.php?u=${eu}" target="_blank" rel="noopener">Facebook</a><button class="btn ig" type="button" data-act="nstory" data-id="${esc(n.id)}">Historia de Instagram</button><button class="btn" type="button" data-act="ncopy" data-id="${esc(n.id)}">Copiar enlace</button></div>`;
 }
 function rNoticia(id){
   const n=S.news.find(x=>x.id===id);
@@ -543,7 +543,7 @@ async function drawCrest(c,n,x,y,s){
   c.restore();
 }
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-const imgName=()=>{const o=cur.img,f=getF(o.fid);return slug(`${f.name}-${o.serie}-${o.fmt}`)+'.png'};
+const imgName=()=>{if(cur.story)return slug('historia-'+cur.story)+'.png';const o=cur.img,f=getF(o.fid);return slug(`${f.name}-${o.serie}-${o.fmt}`)+'.png'};
 function cvBlob(){return new Promise(r=>$('#cv').toBlob(r,'image/png'))}
 async function dlImg(){
   try{const b=await cvBlob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=imgName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#imgmsg').textContent='Si no se descargó, mantén presionada la imagen y elige “Guardar imagen”.'}
@@ -552,6 +552,53 @@ async function dlImg(){
 async function shareImg(){
   try{const b=await cvBlob();const file=new File([b],imgName(),{type:'image/png'});
     if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}
+    $('#imgmsg').textContent='Este navegador no permite compartir directo. Usa “Descargar” y súbela desde la galería.'}
+  catch(e){if(e?.name!=='AbortError')$('#imgmsg').textContent='No se pudo compartir. Usa “Descargar”.'}
+}
+
+/* ---------- historia de Instagram para noticias ---------- */
+function openStory(id){
+  const n=S.news.find(x=>x.id===id);if(!n)return;cur={story:id};
+  openOv(`<div class="sheet wide"><h2>Historia de Instagram</h2>
+<div class="imgbox"><canvas id="cv" hidden></canvas><img id="cvimg" alt="Vista previa de la historia"></div>
+<ol class="ststeps"><li>Toca <b>Compartir imagen</b> y elige <b>Instagram → Historia</b> (o descárgala y súbela desde la galería).</li><li>En la historia toca el ícono de stickers y elige <b>Enlace</b>.</li><li>Pega el enlace de la noticia (se copia solo al compartir) y ponlo sobre el recuadro “Toca aquí”.</li></ol>
+<p class="stlink"><code>${esc(newsUrl(n))}</code></p>
+<p class="hint" id="imgmsg" role="status"></p>
+<div class="foot"><span class="sp"></span><button type="button" class="btn" data-act="close">Cerrar</button><button type="button" class="btn" data-act="stcopy">Copiar enlace</button><button type="button" class="btn" data-act="stdl">Descargar</button><button type="button" class="btn pri" data-act="stshare">Compartir imagen</button></div></div>`);
+  drawStory(n);
+}
+function lines(c,t,w,max){const ws=String(t||'').split(/\s+/).filter(Boolean),L=[];let cur='';for(const x of ws){const tt=cur?cur+' '+x:x;if(c.measureText(tt).width<=w||!cur)cur=tt;else{L.push(cur);cur=x}}if(cur)L.push(cur);if(L.length>max){L.length=max;L[max-1]=fit(c,L[max-1]+'…',w)}return L}
+async function drawStory(n){
+  const cv=$('#cv');if(!cv)return;const W=1080,H=1920;cv.width=W;cv.height=H;
+  try{await Promise.all([document.fonts.load('600 60px Oswald'),document.fonts.load('700 30px Inter'),document.fonts.load('500 30px Inter')])}catch(_){}
+  const c=cv.getContext('2d'),OS='Oswald, Impact, sans-serif',IN='Inter, system-ui, sans-serif';
+  c.fillStyle='#07152b';c.fillRect(0,0,W,H);
+  const hh=260;c.fillStyle='#fff';c.fillRect(0,0,W,hh);c.fillStyle='#7cc242';c.fillRect(0,hh-8,W,8);
+  const lg=await loadImg('logo.webp');if(lg){const h=200,w=h*lg.width/lg.height;c.drawImage(lg,60,(hh-8-h)/2,w,h);
+    c.fillStyle='#0b1e3a';c.textBaseline='middle';c.font=`600 76px ${OS}`;c.fillText('NOTICIAS',60+w+40,(hh-8)/2-20);c.font=`500 34px ${IN}`;c.fillText(fit(c,S.site.name,W-w-160),60+w+40,(hh-8)/2+42)}
+  let y=hh+50;
+  if(n.img){const im=await loadImg(img(n.img));if(im){const bw=W-120,bh=640,r=Math.max(bw/im.width,bh/im.height),sw=bw/r,sh=bh/r;c.save();rr(c,60,y,bw,bh,28);c.clip();c.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,60,y,bw,bh);c.restore();y+=bh+60}}
+  else y+=60;
+  const l=n.league&&S.leagues.find(x=>x.id===n.league);c.textBaseline='alphabetic';
+  const meta=[l&&(l.short||l.name),fdate(n.date,true)].filter(Boolean).join(' · ').toUpperCase();
+  c.font=`700 34px ${IN}`;c.fillStyle='#7cc242';c.fillText(fit(c,meta,W-120),60,y+10);y+=40;
+  let fs=n.img?84:100,L;const maxY=H-520;
+  for(;fs>=52;fs-=4){c.font=`600 ${fs}px ${OS}`;L=lines(c,n.title.toUpperCase(),W-120,n.img?5:7);if(y+L.length*fs*1.12<=maxY)break}
+  c.fillStyle='#fff';for(const t of L){y+=fs*1.12;c.fillText(t,60,y)}
+  // recuadro para el sticker de enlace
+  const by=H-430,bx=140,bw=W-280,bh=150;
+  c.setLineDash([22,16]);c.lineWidth=5;c.strokeStyle='#7cc242';rr(c,bx,by,bw,bh,30);c.stroke();c.setLineDash([]);
+  c.fillStyle='#7cc242';c.textAlign='center';c.textBaseline='middle';c.font=`700 48px ${IN}`;c.fillText('Toca aquí para leer la noticia',W/2,by+bh/2);
+  c.fillStyle='#fff';c.font=`500 34px ${IN}`;c.fillText('Lee la noticia completa en',W/2,H-200);
+  c.fillStyle='#7cc242';c.font=`700 46px ${IN}`;c.fillText(fit(c,siteHost(),W-120),W/2,H-140);
+  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='#7cc242';c.fillRect(0,H-12,W,12);
+  const pv=$('#cvimg');if(pv)pv.src=cv.toDataURL('image/png');
+}
+async function shareStory(){
+  const n=S.news.find(x=>x.id===cur.story);if(!n)return;const u=newsUrl(n);
+  const cp=navigator.clipboard?.writeText(u).then(()=>1,()=>0);
+  try{const b=await cvBlob();const file=new File([b],imgName(),{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});$('#imgmsg').textContent=(await cp)?'Enlace copiado: pégalo en el sticker “Enlace” de la historia.':'';return}
     $('#imgmsg').textContent='Este navegador no permite compartir directo. Usa “Descargar” y súbela desde la galería.'}
   catch(e){if(e?.name!=='AbortError')$('#imgmsg').textContent='No se pudo compartir. Usa “Descargar”.'}
 }
@@ -792,6 +839,10 @@ document.addEventListener('click',async e=>{
     try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(_){prompt('Copia este enlace:',u)}}
   else if(a==='copy'){const txt=summary(getF(t.dataset.f));try{await navigator.clipboard.writeText(txt);toast('Resultados copiados')}catch(_){openOv(`<div class="sheet"><h2>Copiar resultados</h2><p class="hint">Mantén presionado el texto para copiarlo.</p><textarea readonly id="cpy">${esc(txt)}</textarea><div class="foot"><span class="sp"></span><button type="button" class="btn pri" data-act="close">Cerrar</button></div></div>`);$('#cpy').select()}}
   else if(a==='close'){closeOv()}
+  else if(a==='nstory'){openStory(t.dataset.id)}
+  else if(a==='stshare'){shareStory()}
+  else if(a==='stdl'){dlImg()}
+  else if(a==='stcopy'){const u=newsUrl(S.news.find(x=>x.id===cur.story));try{await navigator.clipboard.writeText(u);toast('Enlace copiado')}catch(_){prompt('Copia este enlace:',u)}}
   else if(a==='shareimg'){openImg(t.dataset.f)}
   else if(a==='imgopt'){t.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===t));cur.img[t.dataset.k]=t.dataset.v;drawShare()}
   else if(a==='dlimg'){dlImg()}
