@@ -478,40 +478,61 @@ async function drawShare(){
   const c=cv.getContext('2d'),OS='Oswald, Impact, sans-serif',IN='Inter, system-ui, sans-serif';
   const sp=f.sponsor&&S.sponsors.find(y=>y.id===f.sponsor);
   c.fillStyle='#07152b';c.fillRect(0,0,W,H);
-  const hh=o.fmt==='story'?330:230;
+  const hh=o.fmt==='story'?330:200;
   c.fillStyle='#fff';c.fillRect(0,0,W,hh);c.fillStyle='#7cc242';c.fillRect(0,hh-8,W,8);
   const lg=await loadImg('logo.webp'),lh=hh-(o.fmt==='story'?70:40),lw=lg?lh*lg.width/lg.height:0;if(lg)c.drawImage(lg,W-50-lw,(hh-8-lh)/2,lw,lh);
   const TW=W-120-(lg?lw+20:0);
   c.fillStyle='#0b1e3a';c.textBaseline='alphabetic';
-  c.font=`600 ${o.fmt==='story'?44:34}px ${IN}`;c.fillText(fit(c,S.site.name.toUpperCase(),TW),60,o.fmt==='story'?120:78);
+  c.font=`600 ${o.fmt==='story'?44:34}px ${IN}`;c.fillText(fit(c,S.site.name.toUpperCase(),TW),60,o.fmt==='story'?120:68);
   const anyP=ms.some(played);
-  c.font=`600 ${o.fmt==='story'?96:78}px ${OS}`;c.fillText(anyP?'Resultados':'Programación',60,o.fmt==='story'?250:180);
+  c.font=`600 ${o.fmt==='story'?96:78}px ${OS}`;c.fillText(anyP?'Resultados':'Programación',60,o.fmt==='story'?250:158);
   const ST=o.fmt==='story',ttl=fN(f,ms),ser=o.serie==='Todas'?'':'Serie '+o.serie,dt=f.date?fdate(f.date,true):'';
-  const many=ms.length>8,bh=many?(ST?200:130):(ST?250:190);c.fillStyle='#0f2a52';c.fillRect(0,hh,W,bh);c.fillStyle='#7cc242';c.fillRect(0,hh+bh-4,W,4);
+  const many=ms.length>8,bh=many?(ST?200:130):(ST?250:160);c.fillStyle='#0f2a52';c.fillRect(0,hh,W,bh);c.fillStyle='#7cc242';c.fillRect(0,hh+bh-4,W,4);
   c.textAlign='center';c.textBaseline='middle';const BW=W-80;
   let t1=many?(ST?60:46):(ST?72:60);c.font=`600 ${t1}px ${OS}`;while(c.measureText(ttl.toUpperCase()).width>BW&&t1>34){t1--;c.font=`600 ${t1}px ${OS}`}
   c.fillStyle='#7cc242';c.fillText(fit(c,ttl.toUpperCase(),BW),W/2,hh+bh*(many?.33:.36));
   const l2=[ser,dt].filter(Boolean).join('  ·  ');let t2=many?(ST?38:30):(ST?46:40);c.font=`700 ${t2}px ${IN}`;while(c.measureText(l2).width>BW&&t2>24){t2--;c.font=`700 ${t2}px ${IN}`}
   c.fillStyle='#fff';c.fillText(fit(c,l2,BW),W/2,hh+bh*(many?.72:.74));c.textAlign='left';c.textBaseline='alphabetic';
-  const top=hh+bh+24,foot=sp?150:90,avail=H-top-foot;
-  const rh=Math.max(34,Math.min(o.fmt==='story'?150:120,Math.floor(avail/Math.max(1,ms.length))));
-  const cr=Math.round(rh*.55),fs=Math.round(Math.min(rh*.34,o.fmt==='story'?30:40)),sc=Math.round(Math.min(rh*.5,56));
-  for(const [i,m] of ms.entries()){
-    const y=top+(o.fmt==='story'?Math.max(0,(avail-rh*ms.length)/2):0)+i*rh,mid=y+rh/2;
-    if(i%2===0){c.fillStyle='#0f2446';c.fillRect(30,y+3,W-60,rh-6)}
-    const tag=o.serie==='Todas';
-    let x0=50;
-    if(tag){const col=['#7cc242','#2b8fe0','#1f8a4c','#b3261e'][S.series.indexOf(m.serie)]||'#555';const tf=Math.round(Math.min(rh*.32,30));c.font=`700 ${tf}px ${IN}`;const tg=isKO(f.comp)&&(m.stage||f.stage)?m.serie+' · '+STG(m.stage||f.stage).replace(/ de final$/,''):m.serie;const tw=c.measureText(tg).width+tf;c.fillStyle=col;rr(c,x0,mid-tf*.8,tw,tf*1.6,6);c.fill();c.fillStyle=col==='#7cc242'?'#0b1e3a':'#fff';c.textBaseline='middle';c.fillText(tg,x0+tf/2,mid+1);c.textBaseline='alphabetic';x0+=tw+14}
-    const cx=W/2,sw=sc*2.6;
-    await drawCrest(c,m.home,cx-sw/2-cr-14,mid-cr/2,cr);
-    await drawCrest(c,m.away,cx+sw/2+14,mid-cr/2,cr);
-    c.font=`600 ${fs}px ${IN}`;c.fillStyle='#fff';c.textBaseline='middle';
-    c.textAlign='right';wrapName(c,m.home,cx-sw/2-cr-28-x0,cx-sw/2-cr-28,mid,fs,rh);
-    c.textAlign='left';wrapName(c,m.away,W-50-(cx+sw/2+cr+28),cx+sw/2+cr+28,mid,fs,rh);
-    c.textAlign='center';
-    if(played(m)){c.font=`600 ${sc}px ${OS}`;c.fillStyle='#7cc242';c.fillText(`${m.hg} - ${m.ag}`,cx,mid+2)}
-    else{c.font=`600 ${Math.round(sc*.6)}px ${OS}`;c.fillStyle='#bbb';c.fillText(m.time||'vs',cx,mid)}
-    c.textAlign='left';c.textBaseline='alphabetic';
+  const foot=sp?150:90,top=hh+bh+24,avail=H-top-foot-10;
+  // tarjetas por serie, como en el sitio
+  const SC=[['#0b1e3a','#7cc242'],['#1f5fbf','#fff'],['#23733a','#fff'],['#b3261e','#fff']];
+  const grp=[];for(const m of ms){let g=grp.find(x=>x.s===m.serie);if(!g)grp.push(g={s:m.serie,ms:[]});g.ms.push(m)}
+  const U={gh:64,mh:160,gap:22};const gH=g=>U.gh+g.ms.length*U.mh;
+  let cols=[grp],tot=grp.reduce((a,g)=>a+gH(g),0)+U.gap*(grp.length-1);
+  let sc=Math.min(ST?1.5:1.15,avail/Math.max(1,tot));
+  if(sc<.72&&grp.length>1){let best=null;for(let k=1;k<grp.length;k++){const a=grp.slice(0,k),b=grp.slice(k);const h=Math.max(...[a,b].map(c=>c.reduce((x,g)=>x+gH(g),0)+U.gap*(c.length-1)));if(!best||h<best[0])best=[h,a,b]}
+    const s2=Math.min(1.15,avail/best[0]);if(s2>sc*1.15){cols=[best[1],best[2]];sc=s2}}
+  const CW=(W-60-(cols.length-1)*24)/cols.length;
+  const stg=m=>isKO(f.comp)&&(m.stage||f.stage)?' · '+STG(m.stage||f.stage):'';
+  const colH=Math.max(...cols.map(col=>col.reduce((x,g)=>x+gH(g),0)*sc+U.gap*sc*(col.length-1)));
+  for(const [ci,col] of cols.entries()){
+    let y=top+Math.max(0,(avail-colH)/(ST?2:3));const x=30+ci*(CW+24);
+    for(const g of col){
+      const gh=U.gh*sc,h=gH(g)*sc,[bg,fg]=SC[S.series.indexOf(g.s)]||['#555','#fff'];
+      c.save();rr(c,x,y,CW,h,18*sc);c.clip();c.fillStyle='#1a1d1b';c.fillRect(x,y,CW,h);c.fillStyle=bg;c.fillRect(x,y,CW,gh);
+      c.fillStyle=fg;c.textBaseline='middle';c.font=`600 ${Math.round(36*sc)}px ${OS}`;c.fillText(fit(c,('Serie '+g.s+(o.serie==='Todas'?stg(g.ms[0]):'')).toUpperCase(),CW-40*sc),x+26*sc,y+gh/2+2);
+      let yy=y+gh;
+      for(const [k,m] of g.ms.entries()){
+        if(k){c.fillStyle='#2b2f2c';c.fillRect(x,yy,CW,2)}
+        const meta=[m.time,m.venue].filter(Boolean).join(' · ')||'Horario por confirmar';
+        c.fillStyle='#a4a8a1';c.font=`500 ${Math.round(26*sc)}px ${IN}`;c.fillText(fit(c,meta,CW-52*sc),x+26*sc,yy+32*sc);
+        const p=played(m),w=p?(m.hg>m.ag?'h':m.ag>m.hg?'a':isInt(m.hp)&&isInt(m.ap)&&m.hp!==m.ap?(m.hp>m.ap?'h':'a'):''):'';
+        for(const [r,[t,gv,pv]] of [[m.home,m.hg,m.hp],[m.away,m.ag,m.ap]].entries()){
+          const cy=yy+(62+r*52)*sc+22*sc,cs=44*sc;
+          await drawCrest(c,t,x+26*sc,cy-cs/2,cs);
+          const win=w===(r?'a':'h');
+          c.fillStyle=win||!p?'#f1f1ee':'#c9ccc6';c.font=`${win?700:500} ${Math.round(32*sc)}px ${IN}`;c.textAlign='left';
+          c.fillText(fit(c,t,CW-190*sc),x+(26+44+18)*sc,cy+1);
+          c.textAlign='right';
+          if(p){c.font=`600 ${Math.round(40*sc)}px ${OS}`;c.fillStyle=win?'#7cc242':'#f1f1ee';c.fillText(String(gv)+(isInt(pv)?` (${pv})`:''),x+CW-28*sc,cy+2)}
+          else{c.fillStyle='#f1f1ee';c.fillRect(x+CW-28*sc-26*sc,cy-2*sc,26*sc,5*sc)}
+          c.textAlign='left';
+        }
+        yy+=U.mh*sc;
+      }
+      c.restore();c.textBaseline='alphabetic';
+      y+=h+U.gap*sc;
+    }
   }
   if(!ms.length){c.fillStyle='#bbb';c.font=`500 36px ${IN}`;c.fillText('Sin partidos en esta serie.',60,top+60)}
   const fy=H-foot;
@@ -522,8 +543,8 @@ async function drawShare(){
     let lx=60;if(sp.logo){const li=await loadImg(img(sp.logo));if(li){const h=64,w=Math.min(200,li.width*h/li.height);c.fillStyle='#fff';c.fillRect(lx,fy+72,w+16,h+8);c.drawImage(li,lx+8,fy+76,w,h);lx+=w+32}}
     c.fillStyle='#fff';c.font=`600 34px ${IN}`;c.fillText(fit(c,sp.name,W-lx-60),lx,fy+108);
   }
-  c.font=`700 ${sp?30:40}px ${IN}`;c.fillStyle='#7cc242';c.textAlign=sp?'right':'center';
-  c.fillText(siteHost(),sp?W-60:W/2,sp?fy+48:fy+foot/2+2);c.textAlign='left';
+  if(sp){c.font=`700 30px ${IN}`;c.fillStyle='#7cc242';c.textAlign='right';c.fillText(siteHost(),W-60,fy+48);c.textAlign='left'}
+  else{const t1=S.site.name+'  ·  ',t2=siteHost();c.font=`600 34px ${IN}`;const w1=c.measureText(t1).width;c.font=`700 40px ${IN}`;const w2=c.measureText(t2).width;let x=(W-w1-w2)/2;c.font=`600 34px ${IN}`;c.fillStyle='#fff';c.fillText(t1,x,fy+foot/2+2);c.font=`700 40px ${IN}`;c.fillStyle='#7cc242';c.fillText(t2,x+w1,fy+foot/2+2)}
   const pv=$('#cvimg');if(pv)pv.src=cv.toDataURL('image/png');
 }
 function siteHost(){return S.site.url||'www.futbolpanguipulli.cl'}
