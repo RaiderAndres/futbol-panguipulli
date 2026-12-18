@@ -87,6 +87,16 @@ function ties(sv,cid=comp){
   const O=s=>/octav/i.test(s)?1:/cuart/i.test(s)?2:/semi/i.test(s)?3:/final/i.test(s)?4:0;
   return [...T.values()].sort((x,y)=>O(x.stage)-O(y.stage));
 }
+const STG=s=>/octav/i.test(s)?'8vos de final':/cuart/i.test(s)?'4tos de final':/semi/i.test(s)?'Semifinal':/final/i.test(s)?'Final':s;
+function fN(f,ms){
+  if(!f||!isKO(f.comp))return f?.name||'';
+  ms=typeof ms==='string'?f.matches.filter(m=>m.serie===ms):(ms||f.matches);
+  const G=new Map();
+  for(const m of ms){const st=m.stage||f.stage;if(!st)return f.name;const lg=m.leg??f.leg??'';(G.get(lg)||G.set(lg,new Set()).get(lg)).add(STG(st))}
+  if(!G.size)return f.name;
+  const O=s=>/8vos/.test(s)?1:/4tos/.test(s)?2:/Semi/.test(s)?3:4;
+  return [...G].map(([lg,ss])=>{const a=[...ss].sort((x,y)=>O(x)-O(y));const df=a.length>1&&a.every(x=>/ de final$/.test(x));const t=df?a.map(x=>x.replace(/ de final$/,'')).join(' y ')+' de final':a.join(' y ');return (lg==='ida'?'Partido Ida ':lg==='vuelta'?'Partido Vuelta ':'')+t}).join(' · ');
+}
 function goles(sv,cid=comp){
   const P={};
   for(const f of S.fechas)if(f.comp===cid)for(const m of f.matches)if(m.serie===sv)for(const x of m.goals){
@@ -170,7 +180,7 @@ ${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`
 function fechaBlock(f,filter){
   const ms=f.matches.filter(m=>!filter||filter(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||(a.venue||'').localeCompare(b.venue||''));
   const done=f.matches.filter(played).length,ed=editing();
-  let h=`<section class="fecha"><div class="fh"><div><h2>${esc(f.name)}</h2><p class="sub">${esc(fdate(f.date))} · ${done} de ${f.matches.length} partidos jugados</p>${presented(f)}</div><div class="acts"><button class="btn" type="button" data-act="copy" data-f="${esc(f.id)}">Copiar para WhatsApp</button><button class="btn" type="button" data-act="shareimg" data-f="${esc(f.id)}">Imagen para redes</button>${ed?`<button class="btn" type="button" data-act="editfecha" data-f="${esc(f.id)}">Editar fecha</button>`:''}</div></div>`;
+  let h=`<section class="fecha"><div class="fh"><div><h2>${esc(fN(f,serie==='Todas'?null:serie))}</h2><p class="sub">${esc(fdate(f.date))} · ${done} de ${f.matches.length} partidos jugados</p>${presented(f)}</div><div class="acts"><button class="btn" type="button" data-act="copy" data-f="${esc(f.id)}">Copiar para WhatsApp</button><button class="btn" type="button" data-act="shareimg" data-f="${esc(f.id)}">Imagen para redes</button>${ed?`<button class="btn" type="button" data-act="editfecha" data-f="${esc(f.id)}">Editar fecha</button>`:''}</div></div>`;
   h+=ms.length?`<div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:`<p class="empty">Sin partidos${serie==='Todas'?'':' de serie '+esc(serie)} en esta fecha.</p>`;
   if(ed)h+=`<button class="btn add" type="button" data-act="newmatch" data-f="${esc(f.id)}">+ Agregar partido a ${esc(f.name)}</button>`;
   return h+'</section>';
@@ -232,7 +242,7 @@ function rHome(){
     const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).slice(0,4):[];
     h+=`<section class="lgsec"><div class="lgsh">${badge(l,'lgx')}<div><h2>${esc(l.short||l.name)}</h2><p class="sub">${cid?esc(compName(cid)):'Sin campeonatos cargados aún'}</p></div><a class="btn pri" href="${LH('resumen',l.id)}">Ver liga</a></div>
 <nav class="lgq">${Object.entries(LSUB).filter(([k])=>k!=='resumen'&&showTab(k,cid)).map(([k,t])=>`<a href="${LH(k,l.id)}">${k==='posiciones'&&isKO(cid)?'Llaves':t}</a>`).join('')}</nav>
-${f&&ms.length?`<p class="spt">${useLast?'Últimos resultados':'Próximos partidos'} · ${esc(f.name)}${f.date?' · '+esc(fdate(f.date,true)):''}</p><div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:'<p class="empty">Pronto publicaremos aquí sus partidos.</p>'}</section>`;
+${f&&ms.length?`<p class="spt">${useLast?'Últimos resultados':'Próximos partidos'} · ${esc(fN(f,ms))}${f.date?' · '+esc(fdate(f.date,true)):''}</p><div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:'<p class="empty">Pronto publicaremos aquí sus partidos.</p>'}</section>`;
   }
   return h+'</div>'+rInicioExtra();
 }
@@ -245,7 +255,7 @@ function rInicio(){
   const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
   const next=fs.filter(f=>f.matches.some(m=>upM(f,m))&&f!==last).sort(byDateAsc)[0];
   const sf=m=>serie==='Todas'||m.serie===serie;
-  const blk=(f,filter)=>{const ms=f.matches.filter(m=>filter(m)&&sf(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));return `<p class="sub" style="margin:-4px 0 10px">${esc(f.name)} · ${esc(fdate(f.date))}</p>${presented(f)}${ms.length?`<div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:`<p class="empty">Sin partidos de serie ${esc(serie)} en esta fecha.</p>`}`};
+  const blk=(f,filter)=>{const ms=f.matches.filter(m=>filter(m)&&sf(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));return `<p class="sub" style="margin:-4px 0 10px">${esc(fN(f,ms))} · ${esc(fdate(f.date))}</p>${presented(f)}${ms.length?`<div class="grid">${ms.map(m=>card(f,m)).join('')}</div>`:`<p class="empty">Sin partidos de serie ${esc(serie)} en esta fecha.</p>`}`};
   let main=`<section><div class="sh"><h2>Últimos resultados</h2><a href="${LH('fixture')}">Ver todo</a></div>${last?blk(last,m=>doneM(last,m)):'<p class="empty">Aún no hay resultados cargados en esta competencia.</p>'}</section>`;
   main+=`<section><div class="sh"><h2>Próximos partidos</h2><a href="${LH('fixture')}">Fixture completo</a></div>${next?blk(next,m=>upM(next,m)):'<p class="empty">No hay partidos programados por ahora.</p>'}</section>`;
   const ns=newsSorted().filter(n=>!n.league||n.league===lg).slice(0,3);
@@ -313,7 +323,7 @@ function rClub(n){
   for(const c of S.comps.filter(c=>!isKO(c.id)))for(const s of SER(c.id)){const t=tabla(s,c.id);const i=t.findIndex(x=>names.has(x.n));if(i>=0&&t[i].pj)pos.push(`<span class="stat"><b>${i+1}º</b>Serie ${esc(s)} · ${esc(c.name)} (${t[i].pts} pts)</span>`)}
   const sc={};for(const {m} of pj)for(const g of m.goals){const team=g.team==='a'?m.away:m.home;if(names.has(team)&&g.player){const k=g.player.trim();sc[k]=(sc[k]||0)+(+g.n||1)}}
   const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  const grp=(list)=>`<div class="grid">${list.map(r=>card(r.f,r.m).replace('<div class="meta">',`<div class="meta"><span>${esc(r.f.name)} · ${esc(fdate(r.f.date,true))}</span></div><div class="meta">`)).join('')}</div>`;
+  const grp=(list)=>`<div class="grid">${list.map(r=>card(r.f,r.m).replace('<div class="meta">',`<div class="meta"><span>${esc(fN(r.f,[r.m]))} · ${esc(fdate(r.f.date,true))}</span></div><div class="meta">`)).join('')}</div>`;
   return `<a class="back" href="${LH('clubes',(S.leagues.find(l=>(l.teams||[]).includes(n))||{}).id)}">← Clubes de la liga</a><div class="clubh">${crest(n)}<div><h2>${esc(n)}</h2><p class="sub">${pj.length} partidos jugados · ${w} ganados, ${d} empatados, ${l} perdidos · ${gf} goles a favor</p></div></div>
 ${pos.length?`<div class="stats">${pos.join('')}</div>`:''}
 <section class="fecha"><div class="sh"><h2>Próximos partidos</h2></div>${up.length?grp(up):'<p class="empty">Sin partidos programados.</p>'}</section>
@@ -467,7 +477,7 @@ async function drawShare(){
   c.font=`600 ${o.fmt==='story'?44:34}px ${IN}`;c.fillText(fit(c,S.site.name.toUpperCase(),TW),60,o.fmt==='story'?120:78);
   const anyP=ms.some(played);
   c.font=`600 ${o.fmt==='story'?96:78}px ${OS}`;c.fillText(anyP?'Resultados':'Programación',60,o.fmt==='story'?225:160);
-  const sub=[f.name,o.serie==='Todas'?'':'Serie '+o.serie,f.date?fdate(f.date,true):''].filter(Boolean).join(' · ');
+  const sub=[fN(f,ms),o.serie==='Todas'?'':'Serie '+o.serie,f.date?fdate(f.date,true):''].filter(Boolean).join(' · ');
   let sfs=o.fmt==='story'?27:28;c.font=`500 ${sfs}px ${IN}`;
   while(c.measureText(sub).width>TW&&sfs>20){sfs--;c.font=`500 ${sfs}px ${IN}`}
   c.fillText(fit(c,sub,TW),60,o.fmt==='story'?285:205);
@@ -658,9 +668,9 @@ function drawSettings(){
 <div class="foot"><span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div></form>`);
 }
 function summary(f){
-  const L=[`${fullComp(f.comp)} · ${f.name}`,fdate(f.date).replace(/^./,c=>c.toUpperCase())];
+  const L=[`${fullComp(f.comp)} · ${fN(f)}`,fdate(f.date).replace(/^./,c=>c.toUpperCase())];
   const sp=f.sponsor&&S.sponsors.find(y=>y.id===f.sponsor);if(sp)L.push(`Presentada por ${sp.name}`);
-  for(const s of SER(f.comp)){const ms=f.matches.filter(m=>m.serie===s);if(!ms.length)continue;L.push('',`Serie ${s}`);
+  for(const s of SER(f.comp)){const ms=f.matches.filter(m=>m.serie===s);if(!ms.length)continue;L.push('',`Serie ${s}${isKO(f.comp)?' · '+fN(f,ms):''}`);
     for(const m of ms){L.push(played(m)?`${m.home} ${m.hg}-${m.ag} ${m.away}${isInt(m.hp)&&isInt(m.ap)?` (penales ${m.hp}-${m.ap})`:''}`:`${m.home} vs ${m.away}${m.time?' '+m.time:''}`);
       const g=m.goals.map(x=>`${x.player}${x.n>1?` (${x.n})`:''}, ${x.team==='a'?m.away:m.home}`);if(g.length)L.push('   Goles: '+g.join(' · '))}}
   if(!ADMIN||location.protocol==='https:')L.push('',location.href.replace(/admin\.html.*$/,'').replace(/#.*$/,'')+LH('fixture',leagueOf(f.comp)?.id));
