@@ -333,3 +333,8 @@ a.lvl:hover{text-decoration:underline}
 @media (min-width:900px){.live{display:grid;grid-template-columns:1.4fr 1fr;grid-template-areas:"h h" "v m" "v f"}.lvh{grid-area:h}.lvv{grid-area:v}.lvm{grid-area:m;align-content:start;padding-top:16px}.lvf{grid-area:f;align-content:end}}
 .lvbar>span:nth-child(2){flex:1 1 200px}
 @media (min-width:900px){.lvo{flex-wrap:wrap;overflow:visible}}
+.lvbig{display:grid;place-content:center;justify-items:center;gap:6px;text-decoration:none;color:#fff;background:radial-gradient(circle at 50% 40%,#1f5fbf,#0b1e3a);min-height:200px;text-align:center;padding:20px}
+.lvplay{width:72px;height:72px;border-radius:50%;background:#e53935;display:grid;place-items:center;font-size:30px;padding-left:5px;box-shadow:0 6px 20px rgb(0 0 0/.35)}
+.lvbt{font:600 24px Oswald,Impact,sans-serif;letter-spacing:.3px}
+.lvbs{font-size:14px;opacity:.85}
+a.lvbig:hover .lvplay{transform:scale(1.06)}

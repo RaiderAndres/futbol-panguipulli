@@ -242,6 +242,7 @@ function qClub(q){const r=$('#qres');if(!r)return;q=fold(q.trim());if(!q){r.hidd
   r.innerHTML=hits.length?hits.map(t=>`<li><a href="#club/${encodeURIComponent(t)}">${crest(t)}<span>${esc(t)}</span></a></li>`).join(''):'<li class="qno">No encontramos ese club.</li>';r.hidden=false}
 const liveName=()=>S.site.liveName||'Todo el deporte';
 const fbEmbed=u=>`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=560&height=315&t=0`;
+const canEmbed=u=>/facebook\.com\/(?!share\/)/i.test(u||'')&&/(\/videos\/|watch\/?\?v=|video\.php|\/reel\/)/i.test(u||'');
 function liveLink(f,m){const u=safeUrl(m.live);if(!u)return '';const t=played(m)?'Ver repetición':f.date===TODAY?'Ver en vivo':'Ver transmisión';return editing()?`<div class="lvl">📺 Con transmisión</div>`:`<a class="lvl" href="${esc(u)}" target="_blank" rel="noopener">📺 ${t}</a>`}
 function liveToday(){const r=[];for(const f of S.fechas)if(f.date===TODAY)for(const m of f.matches)if(safeUrl(m.live))r.push({f,m});return r.sort((a,b)=>(a.m.time||'99').localeCompare(b.m.time||'99'))}
 let liveSel=null;
@@ -252,8 +253,8 @@ function rLive(){
   const lbl=x=>`${esc(x.m.home)} vs ${esc(x.m.away)}`;
   return `<section class="live"><div class="lvh"><span class="lvdot"></span><h2>En vivo</h2><span class="lvby">Transmite <b>${nm}</b></span></div>
 <div class="lvm"><span class="tag s${S.series.indexOf(m.serie)}">${esc(m.serie)}</span><span class="lvw">${esc(m.time||'')}${m.time&&m.venue?' · ':''}${esc(m.venue||'')}</span><div class="lvt">${['home','away'].map(k=>`<div class="tr"><span class="tn">${tlink(m[k],crest(m[k])+esc(m[k]))}</span><b class="sc">${played(m)?m[k==='home'?'hg':'ag']:''}</b></div>`).join('')}</div></div>
-<div class="lvv"><iframe src="${esc(fbEmbed(m.live))}" title="Transmisión ${lbl(ls[i])}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
-<div class="lvf">${ls.length>1?`<div class="lvo">${ls.map((x,j)=>`<button type="button" class="chip" data-act="livesel" data-i="${j}" aria-pressed="${j===i}">${esc(x.m.serie)} · ${lbl(x)}</button>`).join('')}</div>`:''}<a class="lvfb" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener">¿No carga el video? Ábrelo en Facebook →</a></div></section>`;
+${canEmbed(m.live)?`<div class="lvv"><iframe src="${esc(fbEmbed(m.live))}" title="Transmisión ${lbl(ls[i])}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`:`<a class="lvv lvbig" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener"><span class="lvplay">▶</span><span class="lvbt">${played(m)?'Ver la repetición':'Ver el partido en vivo'}</span><span class="lvbs">en Facebook · ${nm}</span></a>`}
+<div class="lvf">${ls.length>1?`<div class="lvo">${ls.map((x,j)=>`<button type="button" class="chip" data-act="livesel" data-i="${j}" aria-pressed="${j===i}">${esc(x.m.serie)} · ${lbl(x)}</button>`).join('')}</div>`:''}${canEmbed(m.live)?`<a class="lvfb" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener">¿No carga el video? Ábrelo en Facebook →</a>`:''}</div></section>`;
 }
 function rHome(){
   let h=clubSearch()+rLive();const soon=[];
