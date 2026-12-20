@@ -464,8 +464,8 @@
      "away": "Suyai",
      "venue": "Estadio Municipal Los Lagos",
      "time": "12:00",
-     "hg": null,
-     "ag": null,
+     "hg": 0,
+     "ag": 1,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "vuelta"
