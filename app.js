@@ -176,7 +176,7 @@ function card(f,m){
 <div class="meta"><span class="tag s${S.series.indexOf(m.serie)}">${esc(m.serie)}</span><span>${esc(m.time||'')}${m.time&&m.venue?' · ':''}${m.venue&&!ed?`<a class="vl" href="#canchas" data-act="venue" data-v="${esc(m.venue)}">${esc(m.venue)}</a>`:esc(m.venue||'')}</span></div>
 <div class="tr${w==='h'?' win':''}"><span class="tn">${tlink(m.home,crest(m.home)+esc(m.home))}</span><b class="sc">${p?m.hg:'–'}</b></div>${gh?`<div class="gl">${gh}</div>`:''}
 <div class="tr${w==='a'?' win':''}"><span class="tn">${tlink(m.away,crest(m.away)+esc(m.away))}</span><b class="sc">${p?m.ag:'–'}</b></div>${ga?`<div class="gl">${ga}</div>`:''}
-${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`:''}${p?'':`<div class="pend${pendM(f,m)?' pendr':''}">${pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
+${liveLink(f,m)}${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`:''}${p?'':`<div class="pend${pendM(f,m)?' pendr':''}">${pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
 }
 function serieGroups(f,ms){
   const by={};for(const m of ms)(by[m.serie||'']??=[]).push(m);
@@ -240,8 +240,23 @@ function searchTeams(){const s=new Set(allTeams());for(const l of S.leagues)for(
 function qClub(q){const r=$('#qres');if(!r)return;q=fold(q.trim());if(!q){r.hidden=true;r.innerHTML='';return}
   const hits=searchTeams().filter(t=>fold(t).includes(q)).slice(0,8);
   r.innerHTML=hits.length?hits.map(t=>`<li><a href="#club/${encodeURIComponent(t)}">${crest(t)}<span>${esc(t)}</span></a></li>`).join(''):'<li class="qno">No encontramos ese club.</li>';r.hidden=false}
+const liveName=()=>S.site.liveName||'Todo el deporte';
+const fbEmbed=u=>`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false&width=560&height=315&t=0`;
+function liveLink(f,m){const u=safeUrl(m.live);if(!u)return '';const t=played(m)?'Ver repetición':f.date===TODAY?'Ver en vivo':'Ver transmisión';return editing()?`<div class="lvl">📺 Con transmisión</div>`:`<a class="lvl" href="${esc(u)}" target="_blank" rel="noopener">📺 ${t}</a>`}
+function liveToday(){const r=[];for(const f of S.fechas)if(f.date===TODAY)for(const m of f.matches)if(safeUrl(m.live))r.push({f,m});return r.sort((a,b)=>(a.m.time||'99').localeCompare(b.m.time||'99'))}
+let liveSel=null;
+function rLive(){
+  const ls=liveToday(),pg=safeUrl(S.site.liveUrl),nm=esc(liveName());
+  if(!ls.length){if(!S.fechas.some(f=>f.date===TODAY)||!pg)return '';return `<a class="lvbar" href="${esc(pg)}" target="_blank" rel="noopener"><span class="lvi">📺</span><span>Hoy algunos partidos se transmiten en vivo por <b>${nm}</b></span><span class="lvgo">Ver en Facebook →</span></a>`}
+  const i=liveSel!=null&&ls[liveSel]?liveSel:Math.max(0,ls.findIndex(x=>!played(x.m))),{m}=ls[i];
+  const lbl=x=>`${esc(x.m.home)} vs ${esc(x.m.away)}`;
+  return `<section class="live"><div class="lvh"><span class="lvdot"></span><h2>En vivo</h2><span class="lvby">Transmite <b>${nm}</b></span></div>
+<div class="lvm"><span class="tag s${S.series.indexOf(m.serie)}">${esc(m.serie)}</span><span class="lvw">${esc(m.time||'')}${m.time&&m.venue?' · ':''}${esc(m.venue||'')}</span><div class="lvt">${['home','away'].map(k=>`<div class="tr"><span class="tn">${tlink(m[k],crest(m[k])+esc(m[k]))}</span><b class="sc">${played(m)?m[k==='home'?'hg':'ag']:''}</b></div>`).join('')}</div></div>
+<div class="lvv"><iframe src="${esc(fbEmbed(m.live))}" title="Transmisión ${lbl(ls[i])}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+<div class="lvf">${ls.length>1?`<div class="lvo">${ls.map((x,j)=>`<button type="button" class="chip" data-act="livesel" data-i="${j}" aria-pressed="${j===i}">${esc(x.m.serie)} · ${lbl(x)}</button>`).join('')}</div>`:''}<a class="lvfb" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener">¿No carga el video? Ábrelo en Facebook →</a></div></section>`;
+}
 function rHome(){
-  let h=clubSearch();const soon=[];
+  let h=clubSearch()+rLive();const soon=[];
   for(const l of S.leagues){
     const cid=compFor(l),fs=S.fechas.filter(f=>f.comp===cid);
     const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
@@ -652,6 +667,8 @@ function drawMatch(){
 ${['hg','ag'].map(k=>`<div class="sr"><span data-n="${k}">${esc((k==='hg'?m.home:m.away)||(k==='hg'?'Local':'Visita'))}</span><button type="button" class="stp" data-act="dec" data-k="${k}" aria-label="Restar gol">−</button><input name="${k}" inputmode="numeric" value="${m[k]??''}" aria-label="Goles"><button type="button" class="stp" data-act="inc" data-k="${k}" aria-label="Sumar gol">+</button></div>`).join('')}
 <p class="hint">Déjalo vacío si el partido aún no se juega.</p>
 ${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Fase<input name="mst" value="${esc(m.stage||'')}" placeholder="${esc(getF(cur.fid)?.stage||'Cuartos de final')}"></label><label>Partido<select name="mlg"><option value="">Según la fecha</option><option value="unico"${m.leg==='unico'?' selected':''}>Único</option><option value="ida"${m.leg==='ida'?' selected':''}>Ida</option><option value="vuelta"${m.leg==='vuelta'?' selected':''}>Vuelta</option></select></label></div><div class="g2"><label>Penales local<input name="hp" inputmode="numeric" value="${m.hp??''}"></label><label>Penales visita<input name="ap" inputmode="numeric" value="${m.ap??''}"></label></div><p class="hint">Solo si la llave se definió a penales (en la vuelta o en partido único).</p>`:''}</fieldset>
+<label>📺 Transmisión en vivo (link del video de Facebook, opcional)<input name="live" type="url" inputmode="url" value="${esc(m.live||'')}" placeholder="https://www.facebook.com/…/videos/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p class="hint">Pega el link del video o del en vivo de ${esc(liveName())}. Aparece arriba en Inicio el día del partido y con el ícono 📺 en el partido.</p>
 <fieldset><legend>Goleadores</legend><div id="gls">${goalRows()}</div><button type="button" class="btn" data-act="addgoal">+ Agregar goleador</button></fieldset>
 <p class="hint" id="err" role="alert"></p>
 <div class="foot">${cur.isNew?'':'<button type="button" class="btn danger" data-act="delmatch">Eliminar partido</button>'}<span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div>
@@ -659,7 +676,7 @@ ${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Fase<input name="mst" value=
 }
 function syncMatch(){
   const F=$('#mf');if(!F||!cur)return;const E=F.elements,m=cur.m;
-  m.serie=E.serie.value;m.time=E.time.value;m.home=E.home.value.trim();m.away=E.away.value.trim();m.venue=E.venue.value.trim();
+  m.serie=E.serie.value;m.time=E.time.value;m.home=E.home.value.trim();m.away=E.away.value.trim();m.venue=E.venue.value.trim();m.live=safeUrl(E.live.value.trim())||undefined;
   m.hg=num(E.hg.value);m.ag=num(E.ag.value);if(E.mst){m.stage=E.mst.value.trim()||undefined;m.leg=E.mlg.value||undefined}if(E.hp){m.hp=num(E.hp.value);m.ap=num(E.ap.value);if(m.hp===null||m.ap===null){delete m.hp;delete m.ap}}
   m.goals=[...F.querySelectorAll('.gr')].map(r=>({player:r.querySelector('[name=gp]').value,team:r.querySelector('[name=gt]').value,n:num(r.querySelector('[name=gn]').value)||1}));
 }
@@ -744,6 +761,8 @@ function drawSettings(){
 <label>Nombre<input name="name" value="${esc(S.site.name)}" autocomplete="off"></label>
 <label>Frase bajo el nombre<input name="tagline" value="${esc(S.site.tagline)}" autocomplete="off"></label>
 <label>Aviso al pie de página<input name="note" value="${esc(S.site.note)}" autocomplete="off"></label>
+<label>Página que transmite en vivo (nombre)<input name="liveName" value="${esc(S.site.liveName||'Todo el deporte')}" autocomplete="off"></label>
+<label>Link de esa página de Facebook<input name="liveUrl" type="url" value="${esc(S.site.liveUrl||'')}" placeholder="https://www.facebook.com/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <label>Código de Cloudflare Web Analytics (contador de visitas, opcional)<input name="analytics" value="${esc(S.site.analytics)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <div class="foot"><span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div></form>`);
 }
@@ -853,6 +872,7 @@ async function publish(){
 document.addEventListener('click',async e=>{
   const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act;
   if(a==='venue'){e.preventDefault();location.hash='#canchas';setTimeout(()=>document.getElementById('v-'+slug(t.dataset.v))?.scrollIntoView(),60);return}
+  if(a==='livesel'){liveSel=+t.dataset.i;render();return}
   if(a==='lg'){setLg(t.dataset.l);return}
   if(a==='serie'){serie=t.dataset.s;savePref();if(t.tagName!=='A')render()}
   else if(a==='nshare'||a==='ncopy'){const n=S.news.find(x=>x.id===t.dataset.id);if(!n)return;const u=newsUrl(n);
@@ -954,7 +974,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
-  else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,'')};closeOv();markDirty()}
+  else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,'')};closeOv();markDirty()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='qclub'){qClub(e.target.value);return}
   const F=e.target.form;if(!F||F.id!=='mf'||!['home','away'].includes(e.target.name))return;
