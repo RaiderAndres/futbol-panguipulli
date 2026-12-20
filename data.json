@@ -9,7 +9,8 @@
   "email": "futbolpanguipulli@gmail.com",
   "contact": "Escríbenos a futbolpanguipulli@gmail.com para publicitar tu marca en el sitio. También puedes escribirnos para enviarnos resultados, fotos o noticias de tu club.",
   "analytics": "e809fb9ecc884f41aa3e0d1c1b12ca69",
-  "title": "Fútbol en la Comuna de Panguipulli"
+  "title": "Fútbol en la Comuna de Panguipulli",
+  "liveName": "Todo el deporte"
  },
  "leagues": [
   {
@@ -481,7 +482,8 @@
      "ag": null,
      "goals": [],
      "stage": "Octavos de final",
-     "leg": "vuelta"
+     "leg": "vuelta",
+     "live": "https://www.facebook.com/share/v/1FLh4Fp3Cc/"
     },
     {
      "id": "v8",
