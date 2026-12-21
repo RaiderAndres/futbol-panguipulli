@@ -544,8 +544,8 @@
      "away": "América del Salto",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "11:00",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 1,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "vuelta"
