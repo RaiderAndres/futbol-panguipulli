@@ -440,8 +440,8 @@
      "away": "Peñarol",
      "venue": "Estadio ANFA San José de Mariquina",
      "time": "17:00",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 1,
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
