@@ -351,9 +351,28 @@ function rClub(n){
   const grp=(list)=>`<div class="grid">${list.map(r=>card(r.f,r.m).replace('<div class="meta">',`<div class="meta"><span>${esc(fN(r.f,[r.m]))} · ${esc(fdate(r.f.date,true))}</span></div><div class="meta">`)).join('')}</div>`;
   return `<a class="back" href="${LH('clubes',(S.leagues.find(l=>(l.teams||[]).includes(n))||{}).id)}">← Clubes de la liga</a><div class="clubh">${crest(n)}<div><h2>${esc(n)}</h2><p class="sub">${pj.length} partidos jugados · ${w} ganados, ${d} empatados, ${l} perdidos · ${gf} goles a favor</p></div></div>
 ${pos.length?`<div class="stats">${pos.join('')}</div>`:''}
-<section class="fecha"><div class="sh"><h2>Próximos partidos</h2></div>${up.length?grp(up):'<p class="empty">Sin partidos programados.</p>'}</section>
+${clubFicha(n)}<section class="fecha"><div class="sh"><h2>Próximos partidos</h2></div>${up.length?grp(up):'<p class="empty">Sin partidos programados.</p>'}</section>
 <section class="fecha"><div class="sh"><h2>Últimos resultados</h2></div>${last.length?grp(last.slice(0,12)):'<p class="empty">Aún no hay resultados de este club.</p>'}</section>
 ${(()=>{const a=albumsSorted().filter(x=>names.has(x.club));return a.length?`<section class="fecha"><div class="sh"><h2>Fotos</h2></div><div class="albs">${a.map(albumCard).join('')}</div></section>`:''})()}${top.length?`<section class="fecha"><div class="sh"><h2>Goleadores del club</h2></div><div class="gs">${top.map(([p,g],i)=>`<div class="gsr"><span class="rk">${i+1}</span><div class="pl"><b>${esc(p)}</b></div><span class="gn">${g}</span></div>`).join('')}</div></section>`:''}`;
+}
+function clubFicha(n){
+  const c=S.clubs[n]||{},ed=editing();
+  const lgs=S.leagues.filter(l=>(l.teams||[]).includes(n)).map(l=>l.short||l.name).join(', ');
+  const R=[['Fundación',c.founded],['Sector',c.place],['Cancha de local',c.venue],['Liga',c.league||lgs],['Series',c.series]].filter(x=>x[1]);
+  const tt=String(c.titles||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!R.length&&!tt.length&&!ed)return '';
+  return `<section class="fecha ficha"><div class="sh"><h2>Ficha del club</h2>${ed?`<button class="btn" type="button" data-act="editclub" data-n="${esc(n)}">Editar ficha</button>`:''}</div>${R.length?`<dl>${R.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}${tt.length?`<h3>Títulos</h3><ul>${tt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${!R.length&&!tt.length?'<p class="empty">Sin datos aún.</p>':''}</section>`;
+}
+function drawClub(n){
+  const c=S.clubs[n]||{};cur={club:n};
+  openOv(`<form class="sheet" id="cif"><h2>Ficha de ${esc(n)}</h2>
+<label>Fundación<input name="founded" value="${esc(c.founded||'')}" placeholder="21 de noviembre de 1983"></label>
+<label>Sector (localidad)<input name="place" value="${esc(c.place||'')}"></label>
+<label>Cancha de local<input name="venue" value="${esc(c.venue||'')}"></label>
+<label>Liga (vacío = la del sitio)<input name="league" value="${esc(c.league||'')}"></label>
+<label>Series<input name="series" value="${esc(c.series||'')}" placeholder="Honor y Reserva"></label>
+<label>Títulos (uno por línea)<textarea name="titles">${esc(c.titles||'')}</textarea></label>
+<div class="foot"><span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div></form>`);
 }
 function rNoticias(){
   const ns=newsSorted();
@@ -915,6 +934,7 @@ document.addEventListener('click',async e=>{
   else if(a==='editcontact'){drawContact()}
   else if(a==='editvenue'){drawVenue(t.dataset.v)}
   else if(a==='editlg'){drawLg(curLg())}
+  else if(a==='editclub'){drawClub(t.dataset.n)}
   else if(a==='newalbum'){drawAlbum({id:uid('g'),title:'',date:TODAY,club:'',fecha:'',photos:[]},true)}
   else if(a==='editalbum'){drawAlbum(S.gallery.find(x=>x.id===t.dataset.id),false)}
   else if(a==='delalbum'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='¿Seguro? Toca otra vez';return}S.gallery=S.gallery.filter(x=>x.id!==cur.album.id);closeOv();location.hash='#fotos';markDirty()}
@@ -973,6 +993,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();x.info=E.info.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
   else if(F.id==='gf'){const E=F.elements,x=cur.album;x.title=E.title.value.trim();x.date=E.date.value||TODAY;x.club=E.club.value;x.fecha=E.fecha.value;if(!x.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.gallery.findIndex(y=>y.id===x.id);if(i<0)S.gallery.push(x);else S.gallery[i]={...S.gallery[i],...x,photos:S.gallery[i].photos};closeOv();location.hash='#album/'+x.id;markDirty()}
   else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
+  else if(F.id==='cif'){const E=F.elements,o={};for(const k of ['founded','place','venue','league','series','titles']){const v=E[k].value.trim();if(v)o[k]=v}if(Object.keys(o).length)S.clubs[cur.club]=o;else delete S.clubs[cur.club];closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
   else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,'')};closeOv();markDirty()}
@@ -989,7 +1010,7 @@ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='
 
 /* ---------- arranque ---------- */
 function boot(data){
-  S=data;S.news??=[];S.sponsors??=[];S.leagues??=[];S.gallery??=[];S.venues??={};S.site.contact??='';S.crests??={};S.site??={name:'Resultados'};
+  S=data;S.news??=[];S.sponsors??=[];S.leagues??=[];S.gallery??=[];S.venues??={};S.clubs??={};S.site.contact??='';S.crests??={};S.site??={name:'Resultados'};
   ORIG=structuredClone(S);BASE=hash(JSON.stringify(ORIG));
   lg=S.leagues.some(l=>l.id===pref.lg)?pref.lg:(S.leagues[0]?.id||'');
   comp=defaultComp(true);

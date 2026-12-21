@@ -684,5 +684,14 @@
     "galeria/rinimapu-serie-damas-1.jpg"
    ]
   }
- ]
+ ],
+ "clubs": {
+  "Deportes Ñancul": {
+   "founded": "21 de noviembre de 1983",
+   "place": "Ñancul",
+   "venue": "Cancha Juan Muñoz",
+   "series": "Honor y Reserva",
+   "titles": "FENFUR: 1 campeonato regional y 4 campeonatos comunales\nLiga Campesina (AFUCAMP): primer lugar de grupo\nLiga Campesina (AFUCAMP): segundo lugar de grupo"
+  }
+ }
 }
