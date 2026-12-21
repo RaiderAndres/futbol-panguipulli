@@ -531,8 +531,8 @@
      "away": "Unión Juvenil Pellinada",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "17:00",
-     "hg": null,
-     "ag": null,
+     "hg": 4,
+     "ag": 1,
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
