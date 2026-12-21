@@ -656,6 +656,15 @@
    "photos": [
     "galeria/penarol-serie-reserva-1.jpg"
    ]
+  },
+  {
+   "id": "nancul-honor",
+   "title": "Deportes Ñancul · Serie Honor",
+   "date": "2026-12-21",
+   "club": "Deportes Ñancul",
+   "photos": [
+    "galeria/deportes-nancul-serie-honor-1.jpg"
+   ]
   }
  ]
 }
