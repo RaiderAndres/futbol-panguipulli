@@ -225,7 +225,7 @@ async function loadViews(){
 }
 function newsCard(n){
   const ex=String(n.body||'').replace(/\s+/g,' ').slice(0,140);
-  return `<a class="nc" href="${NH(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy">`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time>${nvSpan(n.id)}<h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
+  return `<a class="nc" href="${NH(n.id)}">${n.img?`<img src="${img(n.img)}" alt="" loading="lazy"${n.pos?` style="object-position:${esc(n.pos)}"`:''}>`:''}<div>${nlg(n)}<time>${esc(fdate(n.date,true))}</time>${nvSpan(n.id)}<h3>${esc(n.title)}</h3><p>${esc(ex)}${String(n.body||'').length>140?'…':''}</p></div></a>`;
 }
 const newsSorted=()=>[...S.news].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function compFor(l){
@@ -828,7 +828,7 @@ async function upload(file,dir,base,max,type){
 function ghErr(e){return e.status===401?'La clave no es válida o venció. Desconecta y vuelve a conectar.':e.status===403||e.status===404?'La clave no tiene permiso sobre este sitio.':e.status===409||e.status===422?'conflict':'No se pudo guardar. Revisa tu conexión e intenta de nuevo.'}
 function newsPage(n){
   const u='https://'+siteHost(),ex=String(n.body||'').replace(/\s+/g,' ').slice(0,180);
-  const im=n.img?u+'/'+n.img:u+'/og.jpg';
+  const im=(n.og||n.img)?u+'/'+(n.og||n.img):u+'/og.jpg';
   const v=(document.querySelector('script[src*="app.js"]')?.getAttribute('src')||'').split('?')[1]||'';
   return `<!DOCTYPE html>
 <html lang="es">
