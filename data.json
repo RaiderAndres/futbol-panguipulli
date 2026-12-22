@@ -479,8 +479,8 @@
      "away": "Juventud Pitrén",
      "venue": "Cancha Antilhue, Los Lagos",
      "time": "17:30",
-     "hg": null,
-     "ag": null,
+     "hg": 4,
+     "ag": 2,
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
@@ -492,11 +492,13 @@
      "away": "Union Bellavista",
      "venue": "Cancha Antilhue, Los Lagos",
      "time": "19:00",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 4,
      "goals": [],
      "stage": "Octavos de final",
-     "leg": "vuelta"
+     "leg": "vuelta",
+     "hp": 1,
+     "ap": 3
     },
     {
      "id": "v9",
@@ -505,8 +507,8 @@
      "away": "Equil",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "14:00",
-     "hg": null,
-     "ag": null,
+     "hg": 5,
+     "ag": 1,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "vuelta"
@@ -518,8 +520,8 @@
      "away": "Pedro Montt",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "12:30",
-     "hg": null,
-     "ag": null,
+     "hg": 4,
+     "ag": 1,
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
@@ -570,8 +572,8 @@
      "away": "Mehuín",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "18:30",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 8,
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
