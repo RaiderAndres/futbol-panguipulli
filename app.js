@@ -389,7 +389,7 @@ function rNoticia(id){
   const n=S.news.find(x=>x.id===id);
   if(!n)return '<p class="empty">Esta noticia no existe o fue eliminada.</p><a class="back" href="#noticias">← Noticias</a>';
   const paras=String(n.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');
-  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<img src="${img(n.img)}" alt="">`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
+  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<figure class="nfig"><img src="${img(n.img)}" alt="${esc(n.cap||'')}">${n.cap?`<figcaption>${esc(n.cap)}</figcaption>`:''}</figure>`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
 }
 
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
@@ -728,6 +728,7 @@ function drawNews(n,isNew){
 <label>Liga<select name="league"><option value="">General (todas)</option>${S.leagues.map(l=>`<option value="${esc(l.id)}"${l.id===n.league?' selected':''}>${esc(l.short||l.name)}</option>`).join('')}</select></label>
 <label>Foto (opcional)<input name="file" type="file" accept="image/*"></label>
 <div id="nimg">${n.img?`<img class="imgp" src="${img(n.img)}" alt=""><button type="button" class="btn" data-act="noimg">Quitar foto</button>`:''}</div>
+<label>Pie de foto (opcional)<input name="cap" value="${esc(n.cap||'')}" autocomplete="off"></label>
 <label>Texto<textarea name="body" placeholder="Escribe la noticia. Deja una línea en blanco entre párrafos.">${esc(n.body)}</textarea></label>
 <p class="hint" id="err" role="alert"></p>
 <div class="foot">${isNew?'':'<button type="button" class="btn danger" data-act="delnews">Eliminar</button>'}<span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri" id="nsave">Listo</button></div></form>`);
@@ -989,7 +990,7 @@ document.addEventListener('submit',async e=>{
     if(lg==='__new'){const ln=E.ln.value.trim(),ser=E.lser.value.split(',').map(x=>x.trim()).filter(Boolean);if(!ln||!ser.length){F.querySelector('#err').textContent='Falta el nombre de la liga o sus series.';return}lg=uid('l');S.leagues.push({id:lg,name:ln,short:E.ls.value.trim(),series:ser});for(const x of ser)if(!S.series.includes(x))S.series.push(x)}
     const c={id:uid('c'),name:n,...(lg?{league:lg}:{}),...(E.fmt.value?{format:E.fmt.value}:{})};S.comps.push(c);comp=c.id;savePref();closeOv();markDirty()}
   else if(F.id==='tf'){const n=F.elements.t.value.trim();if(n&&!S.teams.includes(n)){S.teams.push(n);markDirty()}}
-  else if(F.id==='nf'){const E=F.elements,n=cur.news;n.title=E.title.value.trim();n.date=E.date.value||TODAY;n.body=E.body.value.trim();n.league=E.league.value;if(!n.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.news.findIndex(x=>x.id===n.id);if(i<0)S.news.push(n);else S.news[i]=n;closeOv();location.hash='#noticia/'+n.id;markDirty()}
+  else if(F.id==='nf'){const E=F.elements,n=cur.news;n.title=E.title.value.trim();n.date=E.date.value||TODAY;n.body=E.body.value.trim();n.league=E.league.value;n.cap=E.cap.value.trim()||undefined;if(!n.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.news.findIndex(x=>x.id===n.id);if(i<0)S.news.push(n);else S.news[i]=n;closeOv();location.hash='#noticia/'+n.id;markDirty()}
   else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();x.info=E.info.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
   else if(F.id==='gf'){const E=F.elements,x=cur.album;x.title=E.title.value.trim();x.date=E.date.value||TODAY;x.club=E.club.value;x.fecha=E.fecha.value;if(!x.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.gallery.findIndex(y=>y.id===x.id);if(i<0)S.gallery.push(x);else S.gallery[i]={...S.gallery[i],...x,photos:S.gallery[i].photos};closeOv();location.hash='#album/'+x.id;markDirty()}
   else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}

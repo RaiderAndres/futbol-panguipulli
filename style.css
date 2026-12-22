@@ -344,3 +344,5 @@ a.lvbig:hover .lvplay{transform:scale(1.06)}
 .ficha dd{margin:2px 0 0;font-weight:600}
 .ficha h3{margin:12px 0 6px;font:600 17px Oswald,sans-serif;text-transform:uppercase}
 .ficha ul{margin:0;padding-left:20px}.ficha li{margin:3px 0}
+.nfig{margin:12px 0}.nfig img{margin:0!important}.nfig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.nfig img{width:auto;max-width:100%;max-height:75vh;display:block;margin:0 auto!important}.nfig figcaption{text-align:center}
