@@ -716,6 +716,15 @@
    "photos": [
     "galeria/independiente-antilhue-serie-reserva-1.jpg"
    ]
+  },
+  {
+   "id": "pitren-reserva",
+   "title": "Juventud Pitrén · Serie Reserva",
+   "date": "2026-12-23",
+   "club": "Juventud Pitrén",
+   "photos": [
+    "galeria/juventud-pitren-serie-reserva-1.jpg"
+   ]
   }
  ],
  "clubs": {
