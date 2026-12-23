@@ -388,7 +388,7 @@ function newsShare(n){
 function rNoticia(id){
   const n=S.news.find(x=>x.id===id);
   if(!n)return '<p class="empty">Esta noticia no existe o fue eliminada.</p><a class="back" href="#noticias">← Noticias</a>';
-  const paras=String(n.body||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');
+  const paras=String(n.body||'').split(/\n\s*\n/).map(p=>{p=p.trim();return p.startsWith('## ')?`<h3>${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`}).join('');
   return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<figure class="nfig"><img src="${img(n.img)}" alt="${esc(n.cap||'')}">${n.cap?`<figcaption>${esc(n.cap)}</figcaption>`:''}</figure>`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
 }
 
@@ -729,7 +729,7 @@ function drawNews(n,isNew){
 <label>Foto (opcional)<input name="file" type="file" accept="image/*"></label>
 <div id="nimg">${n.img?`<img class="imgp" src="${img(n.img)}" alt=""><button type="button" class="btn" data-act="noimg">Quitar foto</button>`:''}</div>
 <label>Pie de foto (opcional)<input name="cap" value="${esc(n.cap||'')}" autocomplete="off"></label>
-<label>Texto<textarea name="body" placeholder="Escribe la noticia. Deja una línea en blanco entre párrafos.">${esc(n.body)}</textarea></label>
+<label>Texto<textarea name="body" placeholder="Escribe la noticia. Deja una línea en blanco entre párrafos. Para un subtítulo, empieza la línea con ## y un espacio.">${esc(n.body)}</textarea></label>
 <p class="hint" id="err" role="alert"></p>
 <div class="foot">${isNew?'':'<button type="button" class="btn danger" data-act="delnews">Eliminar</button>'}<span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri" id="nsave">Listo</button></div></form>`);
 }
