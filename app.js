@@ -164,7 +164,7 @@ function render(){
   if(!comp&&['lresumen','fixture','posiciones','goleadores'].includes(v)){$('#main').innerHTML=noComp()}else
   $('#main').innerHTML=v==='posiciones'?rTabla(sv):v==='goleadores'?rGoles(sv):v==='clubes'?rClubes():v==='club'?rClub(arg):v==='noticias'?rNoticias():v==='canchas'?rCanchas():v==='fotos'?rFotos():v==='album'?rAlbum(arg):v==='auspicia'?rAuspicia():v==='noticia'?rNoticia(arg):v==='fixture'?rFixture():v==='lresumen'?rInicio():rHome();
   loadViews();
-  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<nav class="flinks" aria-label="Más secciones"><a href="#canchas">Canchas</a>${albumsSorted().length||editing()?'<a href="#fotos">Fotos</a>':''}<a href="#auspicia">Auspiciadores · Auspicia aquí</a></nav>`;
+  $('#foot').innerHTML=`${sponsorStrip('Auspician este sitio')}${S.site.facebook?`<p class="fsoc"><a class="btn fbf" href="${esc(S.site.facebook)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.2V8H7.5v3.5H10V22h4V11.5h2.8l.5-3.5z"/></svg>Síguenos en Facebook</a></p>`:''}<p class="disc">${esc(S.site.note||'')}</p>${S.site.email?`<p class="fmail">¿Tienes resultados, fotos o noticias? ¿Quieres publicitar tu marca? Escríbenos a <a href="mailto:${esc(S.site.email)}">${esc(S.site.email)}</a></p>`:''}<nav class="flinks" aria-label="Más secciones"><a href="#canchas">Canchas</a>${albumsSorted().length||editing()?'<a href="#fotos">Fotos</a>':''}<a href="#auspicia">Auspiciadores · Auspicia aquí</a></nav>`;
   renderBar();
 }
 function card(f,m){
@@ -784,6 +784,7 @@ function drawSettings(){
 <label>Aviso al pie de página<input name="note" value="${esc(S.site.note)}" autocomplete="off"></label>
 <label>Página que transmite en vivo (nombre)<input name="liveName" value="${esc(S.site.liveName||'Todo el deporte')}" autocomplete="off"></label>
 <label>Link de esa página de Facebook<input name="liveUrl" type="url" value="${esc(S.site.liveUrl||'')}" placeholder="https://www.facebook.com/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Página de Facebook del sitio<input name="facebook" type="url" value="${esc(S.site.facebook||'')}" autocomplete="off" autocapitalize="off"></label>
 <label>Código de Cloudflare Web Analytics (contador de visitas, opcional)<input name="analytics" value="${esc(S.site.analytics)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <div class="foot"><span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div></form>`);
 }
@@ -997,7 +998,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='cif'){const E=F.elements,o={};for(const k of ['founded','place','venue','league','series','titles']){const v=E[k].value.trim();if(v)o[k]=v}if(Object.keys(o).length)S.clubs[cur.club]=o;else delete S.clubs[cur.club];closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
-  else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,'')};closeOv();markDirty()}
+  else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,''),facebook:E.facebook.value.trim()};closeOv();markDirty()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='qclub'){qClub(e.target.value);return}
   const F=e.target.form;if(!F||F.id!=='mf'||!['home','away'].includes(e.target.name))return;
