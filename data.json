@@ -226,7 +226,7 @@
      "hg": 1,
      "ag": 0,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -239,7 +239,7 @@
      "hg": 2,
      "ag": 2,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -291,7 +291,7 @@
      "hg": 1,
      "ag": 0,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -330,7 +330,7 @@
      "hg": 5,
      "ag": 2,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -369,7 +369,7 @@
      "hg": 6,
      "ag": 0,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -382,7 +382,7 @@
      "hg": 0,
      "ag": 0,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "ida"
     },
     {
@@ -416,7 +416,7 @@
      "hg": 4,
      "ag": 1,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -429,7 +429,7 @@
      "hg": 0,
      "ag": 3,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -481,7 +481,7 @@
      "hg": 0,
      "ag": 1,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -522,7 +522,7 @@
      "hg": 5,
      "ag": 1,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -561,7 +561,7 @@
      "hg": 2,
      "ag": 1,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -574,7 +574,7 @@
      "hg": 2,
      "ag": 1,
      "goals": [],
-     "stage": "Cuartos de final",
+     "stage": "Octavos de final",
      "leg": "vuelta"
     },
     {
@@ -719,6 +719,170 @@
      "goals": []
     }
    ]
+  },
+  {
+   "id": "f3",
+   "comp": "regional2627",
+   "name": "Fecha 3",
+   "date": "2026-12-27",
+   "matches": [
+    {
+     "id": "c1",
+     "serie": "Damas",
+     "home": "Suyai",
+     "away": "El Trébol",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "14:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c2",
+     "serie": "Damas",
+     "home": "Chanco",
+     "away": "Riñimapu",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "14:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c3",
+     "serie": "Damas",
+     "home": "Union Colo-Colo",
+     "away": "Villarreal",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "15:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c4",
+     "serie": "Reserva",
+     "home": "Juventud Pitrén",
+     "away": "Independiente de Pancul",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "15:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c5",
+     "serie": "Reserva",
+     "home": "Riñimapu",
+     "away": "Equil",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "18:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c6",
+     "serie": "Reserva",
+     "home": "Chanco",
+     "away": "Tábano",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "17:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c7",
+     "serie": "Senior",
+     "home": "Juventud Chauquen",
+     "away": "Sausalito",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "17:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c8",
+     "serie": "Senior",
+     "home": "Los Porsiacaso",
+     "away": "Unión Juvenil Pellinada",
+     "venue": "Estadio ANFA San José de Mariquina",
+     "time": "15:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c9",
+     "serie": "Senior",
+     "home": "Mehuín",
+     "away": "Puyehue",
+     "venue": "Estadio ANFA San José de Mariquina",
+     "time": "17:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c10",
+     "serie": "Honor",
+     "home": "Naval Mississippi",
+     "away": "Mehuín",
+     "venue": "Estadio ANFA San José de Mariquina",
+     "time": "14:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c11",
+     "serie": "Honor",
+     "home": "Riñihue",
+     "away": "Juventud America",
+     "venue": "Cancha Popular Folilco",
+     "time": "17:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c12",
+     "serie": "Honor",
+     "home": "Pufudí",
+     "away": "Union Bellavista",
+     "venue": "Estadio ANFA San José de Mariquina",
+     "time": "18:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    }
+   ]
   }
  ],
  "news": [
@@ -753,7 +917,7 @@
    "id": "n-regional-vuelta-20-diciembre",
    "title": "Nueve de las 14 series de Panguipulli siguen en carrera en el Regional ANFUR",
    "date": "2026-12-23",
-   "body": "El domingo 20 de diciembre se jugaron los partidos de vuelta del Regional ANFUR Los Ríos 2026-2027, y nueve de las 14 series que representan a la comuna de Panguipulli avanzaron de ronda. En Damas y Senior los ganadores ya están en semifinales; en Honor y Reserva pasaron a cuartos de final.\n\n## Damas: tres de tres\n\nLos tres equipos de la comuna clasificaron a semifinales. Suyai le ganó 1-0 a Renca en Los Lagos y cerró la llave 2-0 en el global. Riñimapu venció 2-1 a Villarreal en Panguilelfún, después del 0-0 de la ida. Unión Colo-Colo derrotó 2-1 a América del Salto y avanzó con un global de 8-1.\n\n## Senior: Puyehue y Juventud Chauquén, semifinalistas\n\nPuyehue ganó 5-1 a Equil y pasó con un global de 10-3. Juventud Chauquén, que había empatado 2-2 en la ida, venció 3-0 a Independiente de Pancul en Los Lagos y se quedó con la llave 5-2. Alianza había ganado 1-0 el primer partido, pero cayó 4-1 ante Unión Juvenil Pellinada y quedó eliminado por 4-2 en el global.\n\n## Honor: Unión Bellavista clasificó en los penales\n\nLa llave más estrecha fue la de Unión Bellavista. Había perdido 4-3 la ida con Sausalito, ganó 4-3 la vuelta en Antilhue y, con el global igualado 7-7, se impuso 3-1 en los penales. Juventud América también está en cuartos de final: venció 4-1 a Unión Juvenil Pellinada y ganó la llave 6-2. Peñarol perdió 2-1 con Pufudí tras el 0-0 de la ida, y Atlético de Coz Coz cayó 8-2 ante Mehuín, que avanzó con un global de 11-2.\n\n## Reserva: avanzan Riñimapu y Juventud Pitrén\n\nRiñimapu le ganó 4-1 a Pedro Montt y pasó con un 7-3 en el global, así que tiene dos series clasificadas: Damas y Reserva. Juventud Pitrén perdió 4-2 con Independiente Antilhue, pero hizo valer el 3-0 de la ida y avanzó por 5-4. Peñarol cayó 5-1 ante Tábano (7-2 en el global) y Alianza perdió 4-1 con Independiente de Pancul (8-2 en el global).\n\n## Lo que viene\n\nLos cuartos de final de Honor y Reserva se juegan en partidos de ida y vuelta. Las semifinales se definen a partido único.\n\nTodos los resultados y las llaves de cada serie están en la sección AFUCAMP de Fútbol Panguipulli. ¡Felicitaciones a los clasificados y a todos los clubes que representaron a la comuna!",
+   "body": "El domingo 20 de diciembre se jugaron los partidos de vuelta del Regional ANFUR Los Ríos 2026-2027, y nueve de las 14 series que representan a la comuna de Panguipulli avanzaron de ronda. Todas pasaron a cuartos de final.\n\n## Damas: tres de tres\n\nLos tres equipos de la comuna clasificaron a cuartos de final. Suyai le ganó 1-0 a Renca en Los Lagos y cerró la llave 2-0 en el global. Riñimapu venció 2-1 a Villarreal en Panguilelfún, después del 0-0 de la ida. Unión Colo-Colo derrotó 2-1 a América del Salto y avanzó con un global de 8-1.\n\n## Senior: Puyehue y Juventud Chauquén, a cuartos de final\n\nPuyehue ganó 5-1 a Equil y pasó con un global de 10-3. Juventud Chauquén, que había empatado 2-2 en la ida, venció 3-0 a Independiente de Pancul en Los Lagos y se quedó con la llave 5-2. Alianza había ganado 1-0 el primer partido, pero cayó 4-1 ante Unión Juvenil Pellinada y quedó eliminado por 4-2 en el global.\n\n## Honor: Unión Bellavista clasificó en los penales\n\nLa llave más estrecha fue la de Unión Bellavista. Había perdido 4-3 la ida con Sausalito, ganó 4-3 la vuelta en Antilhue y, con el global igualado 7-7, se impuso 3-1 en los penales. Juventud América también está en cuartos de final: venció 4-1 a Unión Juvenil Pellinada y ganó la llave 6-2. Peñarol perdió 2-1 con Pufudí tras el 0-0 de la ida, y Atlético de Coz Coz cayó 8-2 ante Mehuín, que avanzó con un global de 11-2.\n\n## Reserva: avanzan Riñimapu y Juventud Pitrén\n\nRiñimapu le ganó 4-1 a Pedro Montt y pasó con un 7-3 en el global, así que tiene dos series clasificadas: Damas y Reserva. Juventud Pitrén perdió 4-2 con Independiente Antilhue, pero hizo valer el 3-0 de la ida y avanzó por 5-4. Peñarol cayó 5-1 ante Tábano (7-2 en el global) y Alianza perdió 4-1 con Independiente de Pancul (8-2 en el global).\n\n## Lo que viene\n\nLos cuartos de final se juegan en partidos de ida y vuelta. Las semifinales se definen a partido único.\n\nTodos los resultados y las llaves de cada serie están en la sección AFUCAMP de Fútbol Panguipulli. ¡Felicitaciones a los clasificados y a todos los clubes que representaron a la comuna!",
    "img": "galeria/juventud-pitren-serie-reserva-1.jpg",
    "cap": "Juventud Pitrén, serie Reserva. Foto: página Todo el Deporte.",
    "league": "afucamp"
