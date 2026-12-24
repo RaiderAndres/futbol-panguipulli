@@ -755,6 +755,19 @@
      "leg": "ida"
     },
     {
+     "id": "c3",
+     "serie": "Damas",
+     "home": "Colo-Colo Lipingüe",
+     "away": "Villarreal",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "15:30",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
      "id": "c4",
      "serie": "Reserva",
      "home": "Juventud Pitrén",
