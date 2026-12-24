@@ -161,7 +161,8 @@
   "Colo-Colo Lipingüe",
   "Flecha Dollinco",
   "Naval Mississippi",
-  "Los Porsiacaso"
+  "Los Porsiacaso",
+  "El Trébol"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -212,7 +213,8 @@
   "Colo-Colo Lipingüe": "escudos/colo-colo-lipingue.webp",
   "Flecha Dollinco": "escudos/flecha-dollinco.webp",
   "Naval Mississippi": "escudos/naval-mississippi.webp",
-  "Los Porsiacaso": "escudos/los-porsiacaso.webp"
+  "Los Porsiacaso": "escudos/los-porsiacaso.webp",
+  "El Trébol": "escudos/el-trebol.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
