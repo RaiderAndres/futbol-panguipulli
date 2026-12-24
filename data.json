@@ -158,7 +158,8 @@
   "Cóndor",
   "Naval",
   "Club Deportivo Panguipulli",
-  "Colo-Colo Lipingüe"
+  "Colo-Colo Lipingüe",
+  "Flecha Dollinco"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -206,7 +207,8 @@
   "Mehuín": "escudos/mehuin.webp",
   "Pedro Montt": "escudos/pedro-montt.webp",
   "Independiente Antilhue": "escudos/independiente-antilhue.webp",
-  "Colo-Colo Lipingüe": "escudos/colo-colo-lipingue.webp"
+  "Colo-Colo Lipingüe": "escudos/colo-colo-lipingue.webp",
+  "Flecha Dollinco": "escudos/flecha-dollinco.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
