@@ -520,7 +520,11 @@ async function drawShare(){
   c.fillStyle='#0b1e3a';c.textBaseline='alphabetic';
   c.font=`600 ${o.fmt==='story'?44:34}px ${IN}`;c.fillText(fit(c,S.site.name.toUpperCase(),TW),60,o.fmt==='story'?120:68);
   const anyP=ms.some(played);
-  c.font=`600 ${o.fmt==='story'?96:78}px ${OS}`;c.fillText(anyP?'Resultados':'Programación',60,o.fmt==='story'?250:158);
+  {const L=leagueOf(f.comp),ln=L?(L.short||L.name):'',t=anyP?'Resultados':'Programación',by=o.fmt==='story'?250:158;let fs=o.fmt==='story'?96:78;
+  const pf=()=>Math.round(fs*.62),pw=()=>{c.font=`600 ${pf()}px ${OS}`;return ln?c.measureText(ln).width+pf()*1.1:0};
+  c.font=`600 ${fs}px ${OS}`;while(fs>40&&c.measureText(t).width+(ln?pw()+24:0)>TW){fs-=2;c.font=`600 ${fs}px ${OS}`}
+  c.fillStyle='#0b1e3a';c.fillText(t,60,by);
+  if(ln){const tw=c.measureText(t).width,w=pw(),h=pf()*1.45,x=60+tw+24,y=by-fs*.72/2-h/2;c.fillStyle='#7cc242';rr(c,x,y,w,h,h*.28);c.fill();c.fillStyle='#0b1e3a';c.font=`600 ${pf()}px ${OS}`;c.textBaseline='middle';c.fillText(ln,x+pf()*.55,y+h/2+2);c.textBaseline='alphabetic'}}
   const ST=o.fmt==='story',ttl=fN(f,ms),ser=o.serie==='Todas'?'':'Serie '+o.serie,dt=f.date?fdate(f.date,true):'';
   const many=ms.length>8,bh=many?(ST?200:130):(ST?250:160);c.fillStyle='#0f2a52';c.fillRect(0,hh,W,bh);c.fillStyle='#7cc242';c.fillRect(0,hh+bh-4,W,4);
   c.textAlign='center';c.textBaseline='middle';const BW=W-80;
