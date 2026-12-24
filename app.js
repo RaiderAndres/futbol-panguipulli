@@ -187,7 +187,7 @@ function serieGroups(f,ms){
 function fechaBlock(f,filter){
   const ms=f.matches.filter(m=>!filter||filter(m)).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')||(a.venue||'').localeCompare(b.venue||''));
   const done=f.matches.filter(played).length,ed=editing();
-  let h=`<section class="fecha"><div class="fh"><div><h2>${esc(fN(f,serie==='Todas'?null:serie))}</h2><p class="sub">${esc(fdate(f.date))} · ${done} de ${f.matches.length} partidos jugados</p>${presented(f)}</div><div class="acts"><button class="btn" type="button" data-act="copy" data-f="${esc(f.id)}">Copiar para WhatsApp</button><button class="btn" type="button" data-act="shareimg" data-f="${esc(f.id)}">Imagen para redes</button>${ed?`<button class="btn" type="button" data-act="editfecha" data-f="${esc(f.id)}">Editar fecha</button>`:''}</div></div>`;
+  let h=`<section class="fecha"><div class="fh"><div><h2>${esc(fN(f,serie==='Todas'?null:serie))}</h2><p class="sub">${esc(fdate(f.date))}${f.note?' · '+esc(f.note):''} · ${done} de ${f.matches.length} partidos jugados</p>${presented(f)}</div><div class="acts"><button class="btn" type="button" data-act="copy" data-f="${esc(f.id)}">Copiar para WhatsApp</button><button class="btn" type="button" data-act="shareimg" data-f="${esc(f.id)}">Imagen para redes</button>${ed?`<button class="btn" type="button" data-act="editfecha" data-f="${esc(f.id)}">Editar fecha</button>`:''}</div></div>`;
   h+=ms.length?serieGroups(f,ms):`<p class="empty">Sin partidos${serie==='Todas'?'':' de serie '+esc(serie)} en esta fecha.</p>`;
   if(ed)h+=`<button class="btn add" type="button" data-act="newmatch" data-f="${esc(f.id)}">+ Agregar partido a ${esc(f.name)}</button>`;
   return h+'</section>';
@@ -454,7 +454,7 @@ function renderHero(){
 
 /* ---------- galería ---------- */
 const hasGoals=cid=>!!cid&&S.fechas.some(f=>f.comp===cid&&f.matches.some(m=>(m.goals||[]).some(g=>g.player)));
-const showTab=(k,cid)=>editing()||k!=='goleadores'||hasGoals(cid);
+const showTab=(k,cid)=>editing()||(k==='goleadores'?hasGoals(cid):k==='posiciones'?!S.comps.find(c=>c.id===cid)?.noTable:true);
 const albumsSorted=()=>[...S.gallery].filter(a=>a.photos.length||editing()).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 function albumCard(a){
   const meta=[fdate(a.date,true),a.club,a.fecha&&getF(a.fecha)?.name].filter(Boolean).map(esc).join(' · ');
@@ -530,7 +530,7 @@ async function drawShare(){
   c.fillStyle='#fff';c.fillText(fit(c,l2,BW),W/2,hh+bh*(many?.72:.74));c.textAlign='left';c.textBaseline='alphabetic';
   const foot=sp?150:90,top=hh+bh+24,avail=H-top-foot-10;
   // tarjetas por serie, como en el sitio
-  const SC=[['#0b1e3a','#7cc242'],['#1f5fbf','#fff'],['#23733a','#fff'],['#b3261e','#fff']];
+  const SC=[['#0b1e3a','#7cc242'],['#1f5fbf','#fff'],['#23733a','#fff'],['#b3261e','#fff'],['#6b3fa0','#fff'],['#c2410c','#fff']];
   const grp=[];for(const m of ms){let g=grp.find(x=>x.s===m.serie);if(!g)grp.push(g={s:m.serie,ms:[]});g.ms.push(m)}
   const U={gh:64,mh:160,gap:22};const gH=g=>U.gh+g.ms.length*U.mh;
   let cols=[grp],tot=grp.reduce((a,g)=>a+gH(g),0)+U.gap*(grp.length-1);

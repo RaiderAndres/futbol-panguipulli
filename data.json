@@ -64,9 +64,10 @@
    "full": "Asociación de Fútbol Amateur Panguipulli",
    "series": [
     "Honor",
-    "Reserva",
     "Senior",
-    "Damas"
+    "Damas",
+    "Juvenil",
+    "Infantil"
    ],
    "badge": "ligas/anfa.webp",
    "teams": [
@@ -77,7 +78,8 @@
     "Cóndor",
     "Naval",
     "Club Deportivo Panguipulli"
-   ]
+   ],
+   "current": "anfa2026"
   },
   {
    "id": "fenfur",
@@ -105,13 +107,21 @@
    "id": "regular2026",
    "name": "Campeonato Regular 2026 (comunal)",
    "league": "afucamp"
+  },
+  {
+   "id": "anfa2026",
+   "name": "Campeonato ANFA 2026",
+   "league": "anfa",
+   "noTable": true
   }
  ],
  "series": [
   "Honor",
   "Reserva",
   "Senior",
-  "Damas"
+  "Damas",
+  "Juvenil",
+  "Infantil"
  ],
  "teams": [
   "Alianza",
@@ -579,6 +589,134 @@
      "goals": [],
      "stage": "Octavos de final",
      "leg": "vuelta"
+    }
+   ]
+  },
+  {
+   "id": "anfa-f8a",
+   "comp": "anfa2026",
+   "name": "Fecha 8 · sábado",
+   "date": "2026-12-26",
+   "note": "Libre: Naval",
+   "matches": [
+    {
+     "id": "a8s1",
+     "serie": "Senior",
+     "home": "Club Deportivo Panguipulli",
+     "away": "Cóndor",
+     "venue": "",
+     "time": "10:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s2",
+     "serie": "Honor",
+     "home": "Club Deportivo Panguipulli",
+     "away": "Cóndor",
+     "venue": "",
+     "time": "11:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s3",
+     "serie": "Senior",
+     "home": "Talentos Panguipulli",
+     "away": "Lolquellen",
+     "venue": "",
+     "time": "13:15",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s4",
+     "serie": "Honor",
+     "home": "Talentos Panguipulli",
+     "away": "Lolquellen",
+     "venue": "",
+     "time": "14:45",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s5",
+     "serie": "Honor",
+     "home": "Campero",
+     "away": "ASODEN",
+     "venue": "",
+     "time": "16:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s6",
+     "serie": "Damas",
+     "home": "Cóndor",
+     "away": "Naval",
+     "venue": "",
+     "time": "18:15",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8s7",
+     "serie": "Damas",
+     "home": "Campero",
+     "away": "Club Deportivo Panguipulli",
+     "venue": "",
+     "time": "19:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ]
+  },
+  {
+   "id": "anfa-f8b",
+   "comp": "anfa2026",
+   "name": "Fecha 8 · domingo",
+   "date": "2026-12-27",
+   "note": "Libre: Naval",
+   "matches": [
+    {
+     "id": "a8d1",
+     "serie": "Infantil",
+     "home": "ASODEN",
+     "away": "Campero",
+     "venue": "",
+     "time": "10:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8d2",
+     "serie": "Senior",
+     "home": "ASODEN",
+     "away": "Campero",
+     "venue": "",
+     "time": "12:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a8d3",
+     "serie": "Juvenil",
+     "home": "ASODEN",
+     "away": "Campero",
+     "venue": "",
+     "time": "13:45",
+     "hg": null,
+     "ag": null,
+     "goals": []
     }
    ]
   }
