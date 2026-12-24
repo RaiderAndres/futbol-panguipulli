@@ -157,7 +157,8 @@
   "Campero",
   "Cóndor",
   "Naval",
-  "Club Deportivo Panguipulli"
+  "Club Deportivo Panguipulli",
+  "Colo-Colo Lipingüe"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -204,7 +205,8 @@
   "Equil": "escudos/equil.webp",
   "Mehuín": "escudos/mehuin.webp",
   "Pedro Montt": "escudos/pedro-montt.webp",
-  "Independiente Antilhue": "escudos/independiente-antilhue.webp"
+  "Independiente Antilhue": "escudos/independiente-antilhue.webp",
+  "Colo-Colo Lipingüe": "escudos/colo-colo-lipingue.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
@@ -362,7 +364,7 @@
     {
      "id": "m12",
      "serie": "Damas",
-     "home": "Union Colo-Colo",
+     "home": "Colo-Colo Lipingüe",
      "away": "América del Salto",
      "venue": "Cancha El Salito, Los Lagos",
      "time": "16:30",
@@ -554,7 +556,7 @@
     {
      "id": "v12",
      "serie": "Damas",
-     "home": "Union Colo-Colo",
+     "home": "Colo-Colo Lipingüe",
      "away": "América del Salto",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "11:00",
@@ -755,7 +757,7 @@
     {
      "id": "c3",
      "serie": "Damas",
-     "home": "Union Colo-Colo",
+     "home": "Colo-Colo Lipingüe",
      "away": "Villarreal",
      "venue": "Cancha Antilhue, Los Lagos",
      "time": "15:30",
