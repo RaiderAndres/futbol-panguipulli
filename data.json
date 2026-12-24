@@ -55,7 +55,11 @@
     "Union Bellavista",
     "Union Colo-Colo"
    ],
-   "current": "regional2627"
+   "current": "regional2627",
+   "intro": {
+    "title": "El fútbol campesino de Panguipulli, en el Regional ANFUR",
+    "text": "AFUCAMP reúne a 27 clubes de la comuna, en las series Honor, Reserva, Senior y Damas. Tras el Campeonato Comunal 2026, 11 de ellos salieron a representar a Panguipulli en el Regional ANFUR Los Ríos, un torneo de eliminación directa.\nEntra a ver los partidos, las llaves de cada serie y los clubes."
+   }
   },
   {
    "id": "anfa",
@@ -79,7 +83,11 @@
     "Naval",
     "Club Deportivo Panguipulli"
    ],
-   "current": "anfa2026"
+   "current": "anfa2026",
+   "intro": {
+    "title": "Siete clubes y fútbol para todas las edades",
+    "text": "La asociación reúne a siete clubes, con partidos en las series Honor, Senior, Damas, Juvenil e Infantil. Uno de ellos, el Club Deportivo Panguipulli, representará a Los Ríos en el Interregional Zona Sur de Clubes Campeones, en enero de 2027 en Aysén.\nEntra a ver los partidos de cada fecha y los clubes."
+   }
   },
   {
    "id": "fenfur",

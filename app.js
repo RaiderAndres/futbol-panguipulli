@@ -256,21 +256,17 @@ function rLive(){
 ${canEmbed(m.live)?`<div class="lvv"><iframe src="${esc(fbEmbed(m.live))}" title="Transmisión ${lbl(ls[i])}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`:`<a class="lvv lvbig" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener"><span class="lvplay">▶</span><span class="lvbt">${played(m)?'Ver la repetición':'Ver el partido en vivo'}</span><span class="lvbs">en Facebook · ${nm}</span></a>`}
 <div class="lvf">${ls.length>1?`<div class="lvo">${ls.map((x,j)=>`<button type="button" class="chip" data-act="livesel" data-i="${j}" aria-pressed="${j===i}">${esc(x.m.serie)} · ${lbl(x)}</button>`).join('')}</div>`:''}${canEmbed(m.live)?`<a class="lvfb" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener">¿No carga el video? Ábrelo en Facebook →</a>`:''}</div></section>`;
 }
-function rHome(){
-  let h=clubSearch()+rLive();const soon=[];
-  for(const l of S.leagues){
-    const cid=compFor(l),fs=S.fechas.filter(f=>f.comp===cid);
-    const last=fs.filter(f=>f.matches.some(m=>doneM(f,m))).sort(sortFechasDesc)[0];
-    const next=fs.filter(f=>f.matches.some(m=>upM(f,m))).sort(byDateAsc)[0];
-    const useLast=last&&(!next||(last.date&&(Date.parse(TODAY)-Date.parse(last.date))/864e5<=4));
-    const f=useLast?last:next||last;
-    const ms=f?f.matches.filter(m=>useLast?doneM(f,m):upM(f,m)):[];
-    if(!ms.length){soon.push(l);continue}
-    h+=`<section class="hsec"><div class="sh"><h2>${esc(l.short||l.name)} · ${useLast?'Resultados':'Próximos partidos'}</h2><a href="${LH('fixture',l.id)}">Ver liga →</a></div><p class="sub hsub">${esc(compName(cid))} · ${esc(fN(f,ms))}${f.date?' · '+esc(fdate(f.date)):''}</p>${serieGroups(f,ms)}</section>`;
-  }
-  if(soon.length)h+=`<p class="soon">${soon.map(l=>`<a href="${LH('fixture',l.id)}">${esc(l.short||l.name)}</a>`).join(soon.length>1?', ':'').replace(/, ([^,]*)$/,' y $1')}: pronto publicaremos aquí sus partidos.</p>`;
-  return h+rInicioExtra();
+/* inicio: una reseña por liga (l.intro={title,text}, se edita en "Editar liga"); los partidos van en la pestaña de cada liga */
+function leagueCard(l){
+  const nm=l.short||l.name,it=l.intro||{},ts=l.teams||[],cid=compFor(l);
+  const f=S.fechas.filter(f=>f.comp===cid&&f.date&&f.matches.some(m=>upM(f,m))).sort(byDateAsc)[0];
+  const cr=ts.filter(crestSrc).slice(0,7);
+  return `<section class="lc"><a class="lch" href="${LH('fixture',l.id)}">${badge(l,'lcb')}<span><b>${esc(nm)}</b>${l.full&&l.full!==nm?`<small>${esc(l.full)}</small>`:''}</span></a>
+<div class="lct">${it.title?`<h2>${esc(it.title)}</h2>`:''}${String(it.text||'Pronto publicaremos aquí la información de esta liga.').split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('')}
+${cr.length?`<div class="lcc" aria-hidden="true">${cr.map(crest).join('')}${ts.length>cr.length?`<span>+${ts.length-cr.length}</span>`:''}</div>`:''}${f?`<p class="lcn">📅 Próxima fecha: <b>${esc(fdate(f.date).replace(/ de \d{4}$/,''))}</b></p>`:''}
+${cid||ts.length?`<a class="btn pri lcgo" href="${LH('fixture',l.id)}">Entrar a ${esc(nm)} →</a>`:''}</div></section>`;
 }
+function rHome(){return clubSearch()+rLive()+`<div class="lcs">${S.leagues.map(leagueCard).join('')}</div>`+rInicioExtra()}
 function rInicioExtra(){
   const ns=newsSorted().slice(0,3),al=albumsSorted().slice(0,2);
   return `<section style="margin-top:24px"><div class="sh"><h2>Noticias</h2><a href="#noticias">Todas</a></div>${ns.length?`<div class="news">${ns.map(newsCard).join('')}</div>`:'<p class="empty">Todavía no hay noticias publicadas.</p>'}</section>${al.length?`<section style="margin-top:24px"><div class="sh"><h2>Fotos</h2><a href="#fotos">Galería</a></div><div class="albs">${al.map(albumCard).join('')}</div></section>`:''}`;
@@ -775,6 +771,8 @@ function drawLg(l){
   openOv(`<form class="sheet" id="lgf"><h2>Editar liga</h2>
 <div class="g2"><label>Nombre corto<input name="short" value="${esc(l.short||l.name)}" autocomplete="off"></label><div id="lgimg" style="display:grid;place-items:center">${badge(l,'lgx')}</div></div>
 <label>Nombre completo<input name="full" value="${esc(l.full)}" autocomplete="off"></label>
+<label>Título de la reseña (inicio)<input name="ititle" value="${esc(l.intro?.title)}" autocomplete="off"></label>
+<label>Reseña (inicio)<textarea name="itext">${esc(l.intro?.text)}</textarea></label>
 <label>Insignia<input name="file" type="file" accept="image/*"></label>
 <label>Series, separadas por coma<input name="series" value="${esc((l.series||S.series).join(', '))}" autocomplete="off"></label>
 <label>Clubes de la liga, uno por línea<textarea name="teams">${esc((l.teams||[]).join('\n'))}</textarea></label>
@@ -998,7 +996,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='nf'){const E=F.elements,n=cur.news;n.title=E.title.value.trim();n.date=E.date.value||TODAY;n.body=E.body.value.trim();n.league=E.league.value;n.cap=E.cap.value.trim()||undefined;if(!n.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.news.findIndex(x=>x.id===n.id);if(i<0)S.news.push(n);else S.news[i]=n;closeOv();location.hash='#noticia/'+n.id;markDirty()}
   else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();x.info=E.info.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
   else if(F.id==='gf'){const E=F.elements,x=cur.album;x.title=E.title.value.trim();x.date=E.date.value||TODAY;x.club=E.club.value;x.fecha=E.fecha.value;if(!x.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.gallery.findIndex(y=>y.id===x.id);if(i<0)S.gallery.push(x);else S.gallery[i]={...S.gallery[i],...x,photos:S.gallery[i].photos};closeOv();location.hash='#album/'+x.id;markDirty()}
-  else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
+  else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();l.intro={title:E.ititle.value.trim(),text:E.itext.value.trim()};const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
   else if(F.id==='cif'){const E=F.elements,o={};for(const k of ['founded','place','venue','league','series','titles']){const v=E[k].value.trim();if(v)o[k]=v}if(Object.keys(o).length)S.clubs[cur.club]=o;else delete S.clubs[cur.club];closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
