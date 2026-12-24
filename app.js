@@ -256,20 +256,35 @@ function rLive(){
 ${canEmbed(m.live)?`<div class="lvv"><iframe src="${esc(fbEmbed(m.live))}" title="Transmisión ${lbl(ls[i])}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>`:`<a class="lvv lvbig" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener"><span class="lvplay">▶</span><span class="lvbt">${played(m)?'Ver la repetición':'Ver el partido en vivo'}</span><span class="lvbs">en Facebook · ${nm}</span></a>`}
 <div class="lvf">${ls.length>1?`<div class="lvo">${ls.map((x,j)=>`<button type="button" class="chip" data-act="livesel" data-i="${j}" aria-pressed="${j===i}">${esc(x.m.serie)} · ${lbl(x)}</button>`).join('')}</div>`:''}${canEmbed(m.live)?`<a class="lvfb" href="${esc(safeUrl(m.live))}" target="_blank" rel="noopener">¿No carga el video? Ábrelo en Facebook →</a>`:''}</div></section>`;
 }
-/* inicio: una reseña por liga (l.intro={title,text}, se edita en "Editar liga"); los partidos van en la pestaña de cada liga */
-function leagueCard(l){
-  const nm=l.short||l.name,it=l.intro||{},ts=l.teams||[],cid=compFor(l);
-  const f=S.fechas.filter(f=>f.comp===cid&&f.date&&f.matches.some(m=>upM(f,m))).sort(byDateAsc)[0];
-  const cr=ts.filter(crestSrc).slice(0,7);
-  return `<section class="lc"><a class="lch" href="${LH('fixture',l.id)}">${badge(l,'lcb')}<span><b>${esc(nm)}</b>${l.full&&l.full!==nm?`<small>${esc(l.full)}</small>`:''}</span></a>
-<div class="lct">${it.title?`<h2>${esc(it.title)}</h2>`:''}${String(it.text||'Pronto publicaremos aquí la información de esta liga.').split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('')}
-${cr.length?`<div class="lcc" aria-hidden="true">${cr.map(crest).join('')}${ts.length>cr.length?`<span>+${ts.length-cr.length}</span>`:''}</div>`:''}${f?`<p class="lcn">📅 Próxima fecha: <b>${esc(fdate(f.date).replace(/ de \d{4}$/,''))}</b></p>`:''}
-${cid||ts.length?`<a class="btn pri lcgo" href="${LH('fixture',l.id)}">Entrar a ${esc(nm)} →</a>`:''}</div></section>`;
+/* inicio: noticias + afiche de los próximos partidos de cada liga, sin resultados.
+   l.poster={img,until}: imagen subida desde "Editar liga", se muestra hasta el día "until"; sin imagen vigente se arma un afiche con los partidos cargados */
+function nextMatches(l){
+  const cid=compFor(l),fs=S.fechas.filter(f=>f.comp===cid&&f.matches.some(m=>upM(f,m))).sort(byDateAsc),d0=fs[0]?.date;
+  return fs.filter(f=>f===fs[0]||(d0&&f.date&&(Date.parse(f.date)-Date.parse(d0))/864e5<=2)).map(f=>({f,ms:f.matches.filter(m=>upM(f,m))}));
 }
-function rHome(){return clubSearch()+rLive()+`<div class="lcs">${S.leagues.map(leagueCard).join('')}</div>`+rInicioExtra()}
-function rInicioExtra(){
-  const ns=newsSorted().slice(0,3),al=albumsSorted().slice(0,2);
-  return `<section style="margin-top:24px"><div class="sh"><h2>Noticias</h2><a href="#noticias">Todas</a></div>${ns.length?`<div class="news">${ns.map(newsCard).join('')}</div>`:'<p class="empty">Todavía no hay noticias publicadas.</p>'}</section>${al.length?`<section style="margin-top:24px"><div class="sh"><h2>Fotos</h2><a href="#fotos">Galería</a></div><div class="albs">${al.map(albumCard).join('')}</div></section>`:''}`;
+const posterOK=l=>!!l.poster?.img&&(!l.poster.until||l.poster.until>=TODAY);
+function autoPoster(l,nx){
+  const G=new Map(),days=new Set(nx.map(x=>x.f.date));
+  for(const {f,ms} of nx)for(const m of ms){const k=f.date+'|'+(m.venue||'');(G.get(k)||G.set(k,{f,v:m.venue,ms:[]}).get(k)).ms.push(m)}
+  const day=d=>d?fdate(d).replace(/ de \d{4}$/,''):'';
+  return `<div class="ap"><div class="aph">${badge(l,'apb')}<div><b>${esc(fN(nx[0].f,nx[0].ms).split(' · ')[0])}</b><small>${esc(compName(nx[0].f.comp))}</small><small>${esc([...days].filter(Boolean).map(day).join(' y '))}</small></div></div>${[...G.values()].map(g=>`<div class="apv"><b>${esc(g.v||'Cancha por confirmar')}</b>${days.size>1?`<span>${esc(day(g.f.date).split(',')[0])}</span>`:''}</div>${g.ms.sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')).map(m=>`<div class="apr"><div><time>${esc(m.time||'')}</time><em class="s${S.series.indexOf(m.serie)}">${esc(m.serie)}</em></div><span class="aph1">${esc(m.home)}${crest(m.home)}</span><i>vs</i><span>${crest(m.away)}${esc(m.away)}</span></div>`).join('')}`).join('')}</div>`;
+}
+function rPosters(){
+  const soon=[];let h='';
+  for(const l of S.leagues){
+    const nm=esc(l.short||l.name),nx=nextMatches(l),ok=posterOK(l);
+    if(!ok&&!nx.length){soon.push(l);continue}
+    h+=`<div class="po"><a href="${LH('fixture',l.id)}">${ok?`<img src="${img(l.poster.img)}" alt="Próximos partidos de ${nm}" width="1080" height="1350" loading="lazy">`:autoPoster(l,nx)}<span class="pogo">Ver partidos de ${nm} →</span></a></div>`;
+  }
+  return `<section class="hsec"><div class="sh"><h2>Próximos partidos</h2></div>${h?`<div class="pos">${h}</div>`:''}${soon.length?`<p class="soon">${soon.map(l=>`<a href="${LH('fixture',l.id)}">${esc(l.short||l.name)}</a>`).join(soon.length>1?', ':'').replace(/, ([^,]*)$/,' y $1')}: pronto publicaremos aquí sus próximos partidos.</p>`:''}</section>`;
+}
+function rHomeNews(){
+  const ns=newsSorted().slice(0,3);
+  return ns.length?`<section class="hsec hnews"><div class="sh"><h2>Noticias</h2><a href="#noticias">Todas</a></div><div class="news">${ns.map(newsCard).join('')}</div></section>`:'';
+}
+function rHome(){
+  const al=albumsSorted().slice(0,2),n=rHomeNews(),p=rPosters();
+  return clubSearch()+rLive()+(S.site.home==='partidos'?p+n:n+p)+(al.length?`<section class="hsec"><div class="sh"><h2>Fotos</h2><a href="#fotos">Galería</a></div><div class="albs">${al.map(albumCard).join('')}</div></section>`:'');
 }
 function rInicio(){
   const fs=S.fechas.filter(f=>f.comp===comp);
@@ -771,9 +786,8 @@ function drawLg(l){
   openOv(`<form class="sheet" id="lgf"><h2>Editar liga</h2>
 <div class="g2"><label>Nombre corto<input name="short" value="${esc(l.short||l.name)}" autocomplete="off"></label><div id="lgimg" style="display:grid;place-items:center">${badge(l,'lgx')}</div></div>
 <label>Nombre completo<input name="full" value="${esc(l.full)}" autocomplete="off"></label>
-<label>Título de la reseña (inicio)<input name="ititle" value="${esc(l.intro?.title)}" autocomplete="off"></label>
-<label>Reseña (inicio)<textarea name="itext">${esc(l.intro?.text)}</textarea></label>
 <label>Insignia<input name="file" type="file" accept="image/*"></label>
+<fieldset><legend>Imagen de los próximos partidos (inicio)</legend><div id="lgpo">${l.poster?.img?`<img class="imgp" src="${img(l.poster.img)}" alt="">`:''}</div><label>Cambiar imagen<input name="pfile" type="file" accept="image/*"></label><label>Mostrar hasta el día<input name="puntil" type="date" value="${esc(l.poster?.until||'')}"></label><p class="hint">Después de ese día, o si no subes imagen, el inicio arma el afiche solo con los partidos cargados.</p></fieldset>
 <label>Series, separadas por coma<input name="series" value="${esc((l.series||S.series).join(', '))}" autocomplete="off"></label>
 <label>Clubes de la liga, uno por línea<textarea name="teams">${esc((l.teams||[]).join('\n'))}</textarea></label>
 <p class="hint" id="err" role="alert"></p>
@@ -977,6 +991,7 @@ document.addEventListener('change',async e=>{
     try{
       if(F.id==='nf'){const p=await upload(el.files[0],'fotos',slug(F.elements.title.value||'noticia').slice(0,40),1400,'image/jpeg');cur.news.img=p;$('#nimg').innerHTML=`<img class="imgp" src="${img(p)}" alt=""><button type="button" class="btn" data-act="noimg">Quitar foto</button>`;err.textContent=''}
       else if(F.id==='spf'){const p=await upload(el.files[0],'auspiciadores',slug(F.elements.name.value||'logo').slice(0,40),600,'image/webp');cur.sp.logo=p;$('#slogo').innerHTML=`<img class="imgp sl" src="${img(p)}" alt=""><button type="button" class="btn" data-act="nologo">Quitar logo</button>`;err.textContent=''}
+      else if(F.id==='lgf'&&el.name==='pfile'){const p=await upload(el.files[0],'afiches',slug(cur.lg.short||'liga'),1080,'image/webp');cur.lg.poster=p;const u=nextMatches(S.leagues.find(x=>x.id===cur.lg.id)).at(-1)?.f.date;if(u)F.elements.puntil.value=u;$('#lgpo').innerHTML=`<img class="imgp" src="${img(p)}" alt="">`;err.textContent=''}
       else if(F.id==='lgf'){const p=await upload(el.files[0],'ligas',slug(cur.lg.short||'liga'),256,'image/webp');cur.lg.badge=p;$('#lgimg').innerHTML=`<img class="lgx" src="${img(p)}" alt="">`;err.textContent=''}
       else if(F.id==='clf'){const t=cur.club;const p=await upload(el.files[0],'escudos',slug(t),256,'image/webp');S.crests[t]=p;closeOv();markDirty();toast('Escudo cargado. Toca “Publicar” para guardarlo.')}
     }catch(x){err.textContent=x.status?ghErr(x):'No se pudo leer la imagen. Prueba con otra foto.'}
@@ -996,7 +1011,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='nf'){const E=F.elements,n=cur.news;n.title=E.title.value.trim();n.date=E.date.value||TODAY;n.body=E.body.value.trim();n.league=E.league.value;n.cap=E.cap.value.trim()||undefined;if(!n.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.news.findIndex(x=>x.id===n.id);if(i<0)S.news.push(n);else S.news[i]=n;closeOv();location.hash='#noticia/'+n.id;markDirty()}
   else if(F.id==='spf'){const E=F.elements,x=cur.sp;x.name=E.name.value.trim();x.url=E.url.value.trim();x.info=E.info.value.trim();if(x.url&&!/^https?:\/\//i.test(x.url))x.url='https://'+x.url;if(!x.name){F.querySelector('#err').textContent='Falta el nombre.';return}const i=S.sponsors.findIndex(y=>y.id===x.id);if(i<0)S.sponsors.push(x);else S.sponsors[i]=x;closeOv();markDirty()}
   else if(F.id==='gf'){const E=F.elements,x=cur.album;x.title=E.title.value.trim();x.date=E.date.value||TODAY;x.club=E.club.value;x.fecha=E.fecha.value;if(!x.title){F.querySelector('#err').textContent='Falta el título.';return}const i=S.gallery.findIndex(y=>y.id===x.id);if(i<0)S.gallery.push(x);else S.gallery[i]={...S.gallery[i],...x,photos:S.gallery[i].photos};closeOv();location.hash='#album/'+x.id;markDirty()}
-  else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();l.intro={title:E.ititle.value.trim(),text:E.itext.value.trim()};const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;closeOv();markDirty()}
+  else if(F.id==='lgf'){const E=F.elements,l=S.leagues.find(x=>x.id===cur.lg.id);l.short=E.short.value.trim()||l.short;l.name=l.short;l.full=E.full.value.trim();const ser=E.series.value.split(',').map(x=>x.trim()).filter(Boolean);if(ser.length){l.series=ser;for(const x of ser)if(!S.series.includes(x))S.series.push(x)}l.teams=[...new Set(E.teams.value.split('\n').map(x=>x.trim()).filter(Boolean))];for(const t of l.teams)if(!S.teams.includes(t))S.teams.push(t);if(cur.lg.badge!==undefined)l.badge=cur.lg.badge;{const pi=cur.lg.poster||l.poster?.img;if(pi)l.poster={img:pi,until:E.puntil.value}}closeOv();markDirty()}
   else if(F.id==='cif'){const E=F.elements,o={};for(const k of ['founded','place','venue','league','series','titles']){const v=E[k].value.trim();if(v)o[k]=v}if(Object.keys(o).length)S.clubs[cur.club]=o;else delete S.clubs[cur.club];closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
