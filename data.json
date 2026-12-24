@@ -768,6 +768,19 @@
      "leg": "ida"
     },
     {
+     "id": "c13",
+     "serie": "Damas",
+     "home": "Flecha Dollinco",
+     "away": "Union Colo-Colo",
+     "venue": "Estadio ANFA San José de Mariquina",
+     "time": "11:00",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
      "id": "c4",
      "serie": "Reserva",
      "home": "Juventud Pitrén",
