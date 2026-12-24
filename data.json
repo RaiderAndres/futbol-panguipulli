@@ -364,7 +364,7 @@
     {
      "id": "m12",
      "serie": "Damas",
-     "home": "Colo-Colo Lipingüe",
+     "home": "Union Colo-Colo",
      "away": "América del Salto",
      "venue": "Cancha El Salito, Los Lagos",
      "time": "16:30",
@@ -556,7 +556,7 @@
     {
      "id": "v12",
      "serie": "Damas",
-     "home": "Colo-Colo Lipingüe",
+     "home": "Union Colo-Colo",
      "away": "América del Salto",
      "venue": "Cancha Panguilelfún de Panguipulli",
      "time": "11:00",
@@ -748,19 +748,6 @@
      "away": "Riñimapu",
      "venue": "Cancha Antilhue, Los Lagos",
      "time": "14:00",
-     "hg": null,
-     "ag": null,
-     "goals": [],
-     "stage": "Cuartos de final",
-     "leg": "ida"
-    },
-    {
-     "id": "c3",
-     "serie": "Damas",
-     "home": "Colo-Colo Lipingüe",
-     "away": "Villarreal",
-     "venue": "Cancha Antilhue, Los Lagos",
-     "time": "15:30",
      "hg": null,
      "ag": null,
      "goals": [],
