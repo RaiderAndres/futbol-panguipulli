@@ -11,7 +11,11 @@
   "analytics": "e809fb9ecc884f41aa3e0d1c1b12ca69",
   "title": "Fútbol en la Comuna de Panguipulli",
   "liveName": "Todo el deporte",
-  "facebook": "https://www.facebook.com/61597814135852/"
+  "facebook": "https://www.facebook.com/61597814135852/",
+  "welcome": {
+   "title": "Bienvenido al fútbol de Panguipulli",
+   "text": "Este es un sitio independiente que reúne en un solo lugar el fútbol de la comuna: los partidos de cada fecha, los resultados, los clubes, las noticias, las fotos y las canchas.\nEntra a la pestaña de tu liga para ver quién juega, a qué hora y en qué cancha."
+  }
  },
  "leagues": [
   {

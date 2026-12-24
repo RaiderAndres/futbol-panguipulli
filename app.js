@@ -282,7 +282,20 @@ function rHomeNews(){
   const ns=newsSorted().slice(0,3);
   return ns.length?`<section class="hsec hnews"><div class="sh"><h2>Noticias</h2><a href="#noticias">Todas</a></div><div class="news">${ns.map(newsCard).join('')}</div></section>`:'';
 }
+/* bienvenida: texto en site.welcome={title,text} (panel, "Nombre del sitio"); los accesos salen de las secciones que tienen contenido */
+function rWelcome(){
+  const w=S.site.welcome||{},join=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):a[0]||'';
+  const lgs=S.leagues.map(l=>{
+    const cid=compFor(l),ms=S.fechas.filter(f=>f.comp===cid).flatMap(f=>f.matches),n=(l.teams||[]).length;
+    const has=[ms.length&&'partidos',ms.some(played)&&'resultados',ms.length&&isKO(cid)&&'llaves',n&&'clubes'].filter(Boolean),t=join(has);
+    return `<a class="wl${has.length?'':' off'}" href="${LH('fixture',l.id)}">${badge(l,'wlb')}<span><b>${esc(l.short||l.name)}</b>${l.full&&l.full!==(l.short||l.name)?`<small class="wlf">${esc(l.full)}</small>`:''}<small>${has.length?`${esc(t[0].toUpperCase()+t.slice(1))}`+(n?` · ${n} equipos`:''):'Pronto publicaremos su información'}</small></span><i aria-hidden="true">→</i></a>`}).join('');
+  const secs=[S.news.length&&['#noticias','📰','Noticias','Lo que pasa en el fútbol de la comuna'],venueList().length&&['#canchas','📍','Canchas','Cómo llegar y qué partidos hay'],albumsSorted().length&&['#fotos','📷','Fotos','Los equipos de la comuna'],['#auspicia','🤝','Auspicia aquí','Publicita tu marca en el sitio']].filter(Boolean);
+  return `<section class="wel"><h2>${esc(w.title||S.site.title||S.site.name)}</h2>${String(w.text||'').split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join('')}</section>
+<section class="hsec"><div class="sh"><h2>Elige tu liga</h2></div><div class="wls">${lgs}</div></section>
+<section class="hsec"><div class="sh"><h2>También puedes ver</h2></div><div class="wss">${secs.map(([h,i,t,d])=>`<a class="ws" href="${h}"><span aria-hidden="true">${i}</span><b>${t}</b><small>${d}</small></a>`).join('')}</div></section>`;
+}
 function rHome(){
+  if(S.site.home==='bienvenida')return rLive()+rWelcome()+`<section class="hsec"><div class="sh"><h2>Busca tu club</h2></div>${clubSearch()}</section>`;
   const al=albumsSorted().slice(0,2),n=rHomeNews(),p=rPosters();
   return clubSearch()+rLive()+(S.site.home==='partidos'?p+n:n+p)+(al.length?`<section class="hsec"><div class="sh"><h2>Fotos</h2><a href="#fotos">Galería</a></div><div class="albs">${al.map(albumCard).join('')}</div></section>`:'');
 }
@@ -797,6 +810,8 @@ function drawSettings(){
   openOv(`<form class="sheet" id="sf"><h2>Nombre del sitio</h2>
 <label>Nombre<input name="name" value="${esc(S.site.name)}" autocomplete="off"></label>
 <label>Frase bajo el nombre<input name="tagline" value="${esc(S.site.tagline)}" autocomplete="off"></label>
+<label>Título de bienvenida (inicio)<input name="wtitle" value="${esc(S.site.welcome?.title)}" autocomplete="off"></label>
+<label>Texto de bienvenida (inicio)<textarea name="wtext">${esc(S.site.welcome?.text)}</textarea></label>
 <label>Aviso al pie de página<input name="note" value="${esc(S.site.note)}" autocomplete="off"></label>
 <label>Página que transmite en vivo (nombre)<input name="liveName" value="${esc(S.site.liveName||'Todo el deporte')}" autocomplete="off"></label>
 <label>Link de esa página de Facebook<input name="liveUrl" type="url" value="${esc(S.site.liveUrl||'')}" placeholder="https://www.facebook.com/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -1015,7 +1030,7 @@ document.addEventListener('submit',async e=>{
   else if(F.id==='cif'){const E=F.elements,o={};for(const k of ['founded','place','venue','league','series','titles']){const v=E[k].value.trim();if(v)o[k]=v}if(Object.keys(o).length)S.clubs[cur.club]=o;else delete S.clubs[cur.club];closeOv();markDirty()}
   else if(F.id==='ctf'){S.site.contact=F.elements.contact.value.trim();closeOv();markDirty()}
   else if(F.id==='vf'){const E=F.elements,v={address:E.address.value.trim(),maps:E.maps.value.trim(),notes:E.notes.value.trim()};if(v.maps&&!/^https?:\/\//i.test(v.maps))v.maps='https://'+v.maps;if(v.address||v.maps||v.notes)S.venues[cur.venue]=v;else delete S.venues[cur.venue];closeOv();markDirty()}
-  else if(F.id==='sf'){const E=F.elements;S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,''),facebook:E.facebook.value.trim()};closeOv();markDirty()}
+  else if(F.id==='sf'){const E=F.elements;S.site.welcome={title:E.wtitle.value.trim(),text:E.wtext.value.trim()};S.site={...S.site,name:E.name.value.trim()||S.site.name,tagline:E.tagline.value.trim(),note:E.note.value.trim(),liveName:E.liveName.value.trim(),liveUrl:safeUrl(E.liveUrl.value.trim()),analytics:E.analytics.value.trim().replace(/[^a-f0-9]/gi,''),facebook:E.facebook.value.trim()};closeOv();markDirty()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='qclub'){qClub(e.target.value);return}
   const F=e.target.form;if(!F||F.id!=='mf'||!['home','away'].includes(e.target.name))return;
