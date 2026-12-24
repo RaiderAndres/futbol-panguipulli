@@ -162,7 +162,8 @@
   "Flecha Dollinco",
   "Naval Mississippi",
   "Los Porsiacaso",
-  "El Trébol"
+  "El Trébol",
+  "Chanco"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -214,7 +215,8 @@
   "Flecha Dollinco": "escudos/flecha-dollinco.webp",
   "Naval Mississippi": "escudos/naval-mississippi.webp",
   "Los Porsiacaso": "escudos/los-porsiacaso.webp",
-  "El Trébol": "escudos/el-trebol.webp"
+  "El Trébol": "escudos/el-trebol.webp",
+  "Chanco": "escudos/chanco.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
