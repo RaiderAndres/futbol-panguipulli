@@ -59,11 +59,7 @@
     "Union Bellavista",
     "Union Colo-Colo"
    ],
-   "current": "regional2627",
-   "poster": {
-    "img": "afiches/afucamp-2026-12-27.webp",
-    "until": "2026-12-27"
-   }
+   "current": "regional2627"
   },
   {
    "id": "anfa",
@@ -87,11 +83,7 @@
     "Naval",
     "Club Deportivo Panguipulli"
    ],
-   "current": "anfa2026",
-   "poster": {
-    "img": "afiches/anfa-2026-12-26.webp",
-    "until": "2026-12-27"
-   }
+   "current": "anfa2026"
   },
   {
    "id": "fenfur",

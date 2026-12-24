@@ -350,29 +350,6 @@ a.lvbig:hover .lvplay{transform:scale(1.06)}
 .fsoc{margin:14px 0 6px}.fsoc .fbf{display:inline-flex;align-items:center;gap:8px;background:#1877f2;border-color:#1877f2;color:#fff;text-decoration:none;font-weight:700}
 .s4{background:#6b3fa0}.s5{background:#c2410c}
 
-/* Inicio: noticias y afiches de próximos partidos (2026-12-24) */
-.pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
-.po{border-radius:16px;overflow:hidden;border:1px solid var(--line);max-width:620px;background:#0b1e3a}
-.po a{display:block;color:inherit;text-decoration:none}
-.po img:not(.cr,.apb){display:block;width:100%;height:auto}
-.pogo{display:block;text-align:center;background:#7cc242;color:#0b1e3a;font-weight:700;font-size:17px;padding:13px}
-.ap{background:linear-gradient(170deg,#0b1e3a,#14528f);padding:14px 10px 12px;color:#0b1e3a}
-.aph{display:flex;gap:12px;align-items:center;color:#fff;padding:0 4px 10px}
-.aph b{display:block;font:600 26px/1.1 Oswald,Impact,sans-serif;color:#7cc242}
-.aph small{display:block;font-size:14px;line-height:1.35}
-.apb{width:62px;height:62px;object-fit:contain;flex:none}
-.apv{display:flex;justify-content:space-between;gap:8px;background:#7cc242;font-size:14px;font-weight:700;padding:5px 10px;margin-top:8px;border-radius:8px 8px 0 0}
-.apv span{text-transform:capitalize}
-.apr{display:grid;grid-template-columns:56px minmax(0,1fr) 16px minmax(0,1fr);gap:5px;align-items:center;background:#fff;padding:5px 8px;font-size:13px;font-weight:600;line-height:1.15}
-.apr+.apr{border-top:1px solid #e3e8ef}
-.apr>span{display:flex;gap:5px;align-items:center}
-.apr .aph1{justify-content:flex-end;text-align:right}
-.apr .cr{width:24px;height:24px}
-.apr i{font-style:normal;font-size:11px;color:#5a6880;text-align:center}
-.apr time{display:block;text-align:center;font-size:14px;margin-bottom:2px}
-.apr em{display:block;font-style:normal;font-size:11.5px;color:#fff;border-radius:6px;text-align:center;padding:3px 0}
-@media(max-width:640px){.hnews .nc:nth-child(n+2){flex-direction:row}.hnews .nc:nth-child(n+2) img{width:118px;flex:none;aspect-ratio:auto;height:auto;min-height:118px}.hnews .nc:nth-child(n+2) p{display:none}.hnews .nc:nth-child(n+2) h3{font-size:16px}.hnews .news{gap:10px}}
-
 /* Inicio de bienvenida (2026-12-24) */
 .wel{margin-top:18px;max-width:760px}
 .wel h2{margin-bottom:8px}
