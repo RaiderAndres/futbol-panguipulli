@@ -159,7 +159,8 @@
   "Naval",
   "Club Deportivo Panguipulli",
   "Colo-Colo Lipingüe",
-  "Flecha Dollinco"
+  "Flecha Dollinco",
+  "Naval Mississippi"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -208,7 +209,8 @@
   "Pedro Montt": "escudos/pedro-montt.webp",
   "Independiente Antilhue": "escudos/independiente-antilhue.webp",
   "Colo-Colo Lipingüe": "escudos/colo-colo-lipingue.webp",
-  "Flecha Dollinco": "escudos/flecha-dollinco.webp"
+  "Flecha Dollinco": "escudos/flecha-dollinco.webp",
+  "Naval Mississippi": "escudos/naval-mississippi.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
