@@ -918,9 +918,20 @@
   {
    "id": "anfa-pend1",
    "comp": "anfa2026",
-   "name": "Partido pendiente · lunes",
+   "name": "Partidos pendientes · lunes",
    "date": "2026-12-28",
    "matches": [
+    {
+     "id": "ap2",
+     "serie": "Infantil",
+     "home": "Talentos Panguipulli",
+     "away": "Lolquellen",
+     "venue": "",
+     "time": "19:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
     {
      "id": "ap1",
      "serie": "Honor",
@@ -934,6 +945,26 @@
     }
    ],
    "note": "Cancha por confirmar"
+  },
+  {
+   "id": "anfa-pend2",
+   "comp": "anfa2026",
+   "name": "Partido pendiente · martes",
+   "date": "2026-12-29",
+   "note": "Cancha por confirmar",
+   "matches": [
+    {
+     "id": "ap3",
+     "serie": "Infantil",
+     "home": "Club Deportivo Panguipulli",
+     "away": "Cóndor",
+     "venue": "",
+     "time": "19:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ]
   }
  ],
  "news": [
