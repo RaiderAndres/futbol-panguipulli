@@ -914,6 +914,26 @@
      "leg": "ida"
     }
    ]
+  },
+  {
+   "id": "anfa-pend1",
+   "comp": "anfa2026",
+   "name": "Partido pendiente · lunes",
+   "date": "2026-12-28",
+   "matches": [
+    {
+     "id": "ap1",
+     "serie": "Honor",
+     "home": "Club Deportivo Panguipulli",
+     "away": "Naval",
+     "venue": "",
+     "time": "20:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ],
+   "note": "Cancha por confirmar"
   }
  ],
  "news": [
