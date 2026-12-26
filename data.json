@@ -657,8 +657,8 @@
      "away": "Lolquellen",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "14:45",
-     "hg": null,
-     "ag": null,
+     "hg": 1,
+     "ag": 6,
      "goals": []
     },
     {
@@ -1120,12 +1120,12 @@
    ]
   },
   {
-   "id": "lolquellen",
-   "title": "Lolquellen",
+   "id": "lolquellen-honor",
+   "title": "Lolquellen · Serie Honor",
    "date": "2026-12-26",
    "club": "Lolquellen",
    "photos": [
-    "galeria/lolquellen-1.jpg"
+    "galeria/lolquellen-serie-honor-1.jpg"
    ]
   }
  ],
