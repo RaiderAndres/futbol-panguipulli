@@ -1118,6 +1118,15 @@
    "photos": [
     "galeria/juventud-pitren-serie-reserva-1.jpg"
    ]
+  },
+  {
+   "id": "lolquellen",
+   "title": "Lolquellen",
+   "date": "2026-12-26",
+   "club": "Lolquellen",
+   "photos": [
+    "galeria/lolquellen-1.jpg"
+   ]
   }
  ],
  "clubs": {
