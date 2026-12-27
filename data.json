@@ -1003,6 +1003,38 @@
    "img": "galeria/juventud-pitren-serie-reserva-1.jpg",
    "cap": "Juventud Pitrén, serie Reserva. Foto: página Todo el Deporte.",
    "league": "afucamp"
+  },
+  {
+   "id": "n-damas-anfa-2026",
+   "title": "Campero es el campeón de Damas de ANFA Panguipulli",
+   "date": "2026-12-27",
+   "body": "Campero se quedó con el primer lugar de la serie Damas del Campeonato Oficial ANFA Panguipulli 2026, organizado por la Asociación de Fútbol Amateur, que terminó este sábado 26 de diciembre. Talentos Panguipulli fue segundo, Naval terminó tercero y Club Deportivo Panguipulli ocupó el cuarto lugar.\n\n## Los últimos partidos\n\nEn la última jornada, programada en el Estadio Municipal de Panguipulli, Campero venció 3-0 a Club Deportivo Panguipulli y Cóndor le ganó 2-0 a Naval.\n\n## Las premiadas\n\nEvelyn Antiñir recibió el premio a la goleadora del campeonato. El premio a la valla menos batida fue para Angela Catrian, de Talentos Panguipulli.\n\n## Así terminó el campeonato\n\n1.º Campero\n\n2.º Talentos Panguipulli\n\n3.º Naval\n\n4.º Club Deportivo Panguipulli\n\nHubo copas para los cuatro primeros lugares y trofeos especiales para la goleadora y la valla menos batida.\n\n¡Felicitaciones a las campeonas, a las premiadas y a todas las jugadoras que fueron parte del campeonato!\n\nLos resultados de la serie Damas están en la sección ANFA de Fútbol Panguipulli.",
+   "img": "fotos/damas-anfa-2026-campero-campeonas.jpg",
+   "cap": "Campero, campeón de la serie Damas.",
+   "league": "anfa",
+   "og": "fotos/damas-anfa-2026-og.jpg",
+   "photos": [
+    {
+     "img": "fotos/damas-anfa-2026-talentos-segundo-lugar.jpg",
+     "cap": "Talentos Panguipulli, segundo lugar."
+    },
+    {
+     "img": "fotos/damas-anfa-2026-naval-tercer-lugar.jpg",
+     "cap": "Naval, tercer lugar."
+    },
+    {
+     "img": "fotos/damas-anfa-2026-panguipulli-cuarto-lugar.jpg",
+     "cap": "Club Deportivo Panguipulli, cuarto lugar."
+    },
+    {
+     "img": "fotos/damas-anfa-2026-valla-menos-batida.jpg",
+     "cap": "Angela Catrian (Talentos Panguipulli), valla menos batida."
+    },
+    {
+     "img": "fotos/damas-anfa-2026-premios-damas.jpg",
+     "cap": "Copas, medallas y trofeos de la serie Damas."
+    }
+   ]
   }
  ],
  "venues": {

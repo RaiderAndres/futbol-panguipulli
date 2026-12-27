@@ -383,7 +383,7 @@ function rNoticia(id){
   const n=S.news.find(x=>x.id===id);
   if(!n)return '<p class="empty">Esta noticia no existe o fue eliminada.</p><a class="back" href="#noticias">← Noticias</a>';
   const paras=String(n.body||'').split(/\n\s*\n/).map(p=>{p=p.trim();return p.startsWith('## ')?`<h3>${esc(p.slice(3))}</h3>`:`<p>${esc(p)}</p>`}).join('');
-  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<figure class="nfig"><img src="${img(n.img)}" alt="${esc(n.cap||'')}">${n.cap?`<figcaption>${esc(n.cap)}</figcaption>`:''}</figure>`:''}${paras}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
+  return `<article class="art"><a class="back" href="#noticias">← Noticias</a><br>${nlg(n)}<time>${esc(fdate(n.date))}</time>${nvSpan(n.id,1)}<h2>${esc(n.title)}</h2>${n.img?`<figure class="nfig"><img src="${img(n.img)}" alt="${esc(n.cap||'')}">${n.cap?`<figcaption>${esc(n.cap)}</figcaption>`:''}</figure>`:''}${paras}${(n.photos||[]).map(p=>`<figure class="nfig"><img src="${img(p.img)}" alt="${esc(p.cap||'')}" loading="lazy">${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('')}${newsShare(n)}${editing()?`<p><button class="btn" type="button" data-act="editnews" data-id="${esc(n.id)}">Editar noticia</button></p>`:''}</article>`;
 }
 
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
