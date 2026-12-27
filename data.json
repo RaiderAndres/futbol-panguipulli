@@ -679,8 +679,8 @@
      "away": "Naval",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "18:15",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 0,
      "goals": []
     },
     {
@@ -690,8 +690,8 @@
      "away": "Club Deportivo Panguipulli",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "19:30",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 0,
      "goals": []
     }
    ]
