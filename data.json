@@ -803,8 +803,8 @@
      "away": "Independiente de Pancul",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "15:30",
-     "hg": null,
-     "ag": null,
+     "hg": 4,
+     "ag": 3,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "ida"
