@@ -777,8 +777,8 @@
      "away": "Villarreal",
      "venue": "Cancha Antilhue, Los Lagos",
      "time": "15:30",
-     "hg": null,
-     "ag": null,
+     "hg": 4,
+     "ag": 3,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "ida"
