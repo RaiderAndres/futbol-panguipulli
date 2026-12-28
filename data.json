@@ -751,8 +751,8 @@
      "away": "El Trébol",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "14:00",
-     "hg": null,
-     "ag": null,
+     "hg": 0,
+     "ag": 4,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "ida"
