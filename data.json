@@ -637,7 +637,8 @@
      "time": "11:30",
      "hg": null,
      "ag": null,
-     "goals": []
+     "goals": [],
+     "nj": true
     },
     {
      "id": "a8s3",

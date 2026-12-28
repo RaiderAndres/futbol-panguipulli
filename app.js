@@ -176,7 +176,7 @@ function card(f,m){
 <div class="meta"><span class="tag s${S.series.indexOf(m.serie)}">${esc(m.serie)}</span><span>${esc(m.time||'')}${m.time&&m.venue?' · ':''}${m.venue&&!ed?`<a class="vl" href="#canchas" data-act="venue" data-v="${esc(m.venue)}">${esc(m.venue)}</a>`:esc(m.venue||'')}</span></div>
 <div class="tr${w==='h'?' win':''}"><span class="tn">${tlink(m.home,crest(m.home)+esc(m.home))}</span><b class="sc">${p?m.hg:'–'}</b></div>${gh?`<div class="gl">${gh}</div>`:''}
 <div class="tr${w==='a'?' win':''}"><span class="tn">${tlink(m.away,crest(m.away)+esc(m.away))}</span><b class="sc">${p?m.ag:'–'}</b></div>${ga?`<div class="gl">${ga}</div>`:''}
-${liveLink(f,m)}${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`:''}${p?'':`<div class="pend${pendM(f,m)?' pendr':''}">${pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
+${liveLink(f,m)}${p&&isInt(m.hp)&&isInt(m.ap)?`<div class="pens">Penales: ${m.hp}-${m.ap}</div>`:''}${p?'':`<div class="pend${pendM(f,m)&&!m.nj?' pendr':''}">${m.nj?'No se jugó':pendM(f,m)?'Resultado pendiente':'Por jugar'}${ed?' · toca para cargar el marcador':''}</div>`}</div>`;
 }
 function serieGroups(f,ms){
   const by={};for(const m of ms)(by[m.serie||'']??=[]).push(m);
@@ -687,6 +687,7 @@ ${['hg','ag'].map(k=>`<div class="sr"><span data-n="${k}">${esc((k==='hg'?m.home
 ${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Fase<input name="mst" value="${esc(m.stage||'')}" placeholder="${esc(getF(cur.fid)?.stage||'Cuartos de final')}"></label><label>Partido<select name="mlg"><option value="">Según la fecha</option><option value="unico"${m.leg==='unico'?' selected':''}>Único</option><option value="ida"${m.leg==='ida'?' selected':''}>Ida</option><option value="vuelta"${m.leg==='vuelta'?' selected':''}>Vuelta</option></select></label></div><div class="g2"><label>Penales local<input name="hp" inputmode="numeric" value="${m.hp??''}"></label><label>Penales visita<input name="ap" inputmode="numeric" value="${m.ap??''}"></label></div><p class="hint">Solo si la llave se definió a penales (en la vuelta o en partido único).</p>`:''}</fieldset>
 <label>📺 Transmisión en vivo (link del video de Facebook, opcional)<input name="live" type="url" inputmode="url" value="${esc(m.live||'')}" placeholder="https://www.facebook.com/…/videos/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <p class="hint">Pega el link del video o del en vivo de ${esc(liveName())}. Aparece arriba en Inicio el día del partido y con el ícono 📺 en el partido.</p>
+<label class="chk"><input type="checkbox" name="mnj"${cur.m.nj?' checked':''}> No se jugó (sin marcador)</label>
 <fieldset><legend>Goleadores</legend><div id="gls">${goalRows()}</div><button type="button" class="btn" data-act="addgoal">+ Agregar goleador</button></fieldset>
 <p class="hint" id="err" role="alert"></p>
 <div class="foot">${cur.isNew?'':'<button type="button" class="btn danger" data-act="delmatch">Eliminar partido</button>'}<span class="sp"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn pri">Listo</button></div>
@@ -695,7 +696,7 @@ ${isKO(getF(cur.fid)?.comp)?`<div class="g2"><label>Fase<input name="mst" value=
 function syncMatch(){
   const F=$('#mf');if(!F||!cur)return;const E=F.elements,m=cur.m;
   m.serie=E.serie.value;m.time=E.time.value;m.home=E.home.value.trim();m.away=E.away.value.trim();m.venue=E.venue.value.trim();m.live=safeUrl(E.live.value.trim())||undefined;
-  m.hg=num(E.hg.value);m.ag=num(E.ag.value);if(E.mst){m.stage=E.mst.value.trim()||undefined;m.leg=E.mlg.value||undefined}if(E.hp){m.hp=num(E.hp.value);m.ap=num(E.ap.value);if(m.hp===null||m.ap===null){delete m.hp;delete m.ap}}
+  m.hg=num(E.hg.value);m.ag=num(E.ag.value);m.nj=E.mnj?.checked||undefined;if(E.mst){m.stage=E.mst.value.trim()||undefined;m.leg=E.mlg.value||undefined}if(E.hp){m.hp=num(E.hp.value);m.ap=num(E.ap.value);if(m.hp===null||m.ap===null){delete m.hp;delete m.ap}}
   m.goals=[...F.querySelectorAll('.gr')].map(r=>({player:r.querySelector('[name=gp]').value,team:r.querySelector('[name=gt]').value,n:num(r.querySelector('[name=gn]').value)||1}));
 }
 function saveMatch(){
