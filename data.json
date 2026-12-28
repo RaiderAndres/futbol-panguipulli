@@ -670,18 +670,7 @@
      "time": "16:30",
      "hg": 2,
      "ag": 1,
-     "goals": [
-      {
-       "player": "Brayan Roa",
-       "team": "h",
-       "n": 2
-      },
-      {
-       "player": "Sebastián Leal",
-       "team": "a",
-       "n": 1
-      }
-     ]
+     "goals": []
     },
     {
      "id": "a8s6",
