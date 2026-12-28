@@ -894,8 +894,8 @@
      "away": "Juventud America",
      "venue": "Cancha Popular Folilco",
      "time": "17:00",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 3,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "ida"
