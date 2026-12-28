@@ -624,8 +624,8 @@
      "away": "Cóndor",
      "venue": "Estadio Municipal de Panguipulli",
      "time": "10:00",
-     "hg": null,
-     "ag": null,
+     "hg": 3,
+     "ag": 1,
      "goals": []
     },
     {
