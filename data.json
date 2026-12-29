@@ -15,7 +15,8 @@
   "welcome": {
    "title": "Todo el fútbol de Panguipulli en un solo lugar",
    "text": "Partidos, resultados y noticias de nuestras ligas. Elige la tuya y revisa cuándo juega tu club."
-  }
+  },
+  "instagram": "https://www.instagram.com/futbol.panguipulli/"
  },
  "leagues": [
   {
