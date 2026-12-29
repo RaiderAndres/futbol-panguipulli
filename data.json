@@ -173,7 +173,8 @@
   "Chanco",
   "Riñihue",
   "Popular Folilco",
-  "Estrella de Linguento"
+  "Estrella de Linguento",
+  "Sausalito"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -227,7 +228,10 @@
   "Los Porsiacaso": "escudos/los-porsiacaso.webp",
   "El Trébol": "escudos/el-trebol.webp",
   "Chanco": "escudos/chanco.webp",
-  "Riñihue": "escudos/rinihue.webp"
+  "Riñihue": "escudos/rinihue.webp",
+  "Popular Folilco": "escudos/popular-folilco.webp",
+  "Sausalito": "escudos/sausalito.webp",
+  "Estrella de Linguento": "escudos/estrella-de-linguento.webp"
  },
  "aliases": {
   "Atlético de Coz Coz": "Atlético"
