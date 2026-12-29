@@ -28,7 +28,8 @@
     "Honor",
     "Reserva",
     "Senior",
-    "Damas"
+    "Damas",
+    "Super Senior"
    ],
    "badge": "ligas/liga-campesina.webp",
    "teams": [
@@ -126,7 +127,8 @@
   "Senior",
   "Damas",
   "Juvenil",
-  "Infantil"
+  "Infantil",
+  "Super Senior"
  ],
  "teams": [
   "Alianza",
@@ -169,7 +171,9 @@
   "Los Porsiacaso",
   "El Trébol",
   "Chanco",
-  "Riñihue"
+  "Riñihue",
+  "Popular Folilco",
+  "Estrella de Linguento"
  ],
  "crests": {
   "Renacer": "escudos/renacer.webp",
@@ -911,6 +915,97 @@
      "time": "18:30",
      "hg": 4,
      "ag": 0,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c14",
+     "serie": "Honor",
+     "home": "Popular Folilco",
+     "away": "Estrella de Linguento",
+     "venue": "Cancha Popular Folilco",
+     "time": "18:30",
+     "hg": 2,
+     "ag": 4,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c15",
+     "serie": "Reserva",
+     "home": "Riñihue",
+     "away": "Naval Mississippi",
+     "venue": "Cancha Popular Folilco",
+     "time": "11:00",
+     "hg": 2,
+     "ag": 4,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c16",
+     "serie": "Senior",
+     "home": "Popular Folilco",
+     "away": "América del Salto",
+     "venue": "Cancha Popular Folilco",
+     "time": "15:30",
+     "hg": 1,
+     "ag": 11,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c17",
+     "serie": "Super Senior",
+     "home": "América del Salto",
+     "away": "Pufudí",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "12:30",
+     "hg": 0,
+     "ag": 2,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c18",
+     "serie": "Super Senior",
+     "home": "Independiente Antilhue",
+     "away": "Villarreal",
+     "venue": "Cancha Antilhue, Los Lagos",
+     "time": "18:30",
+     "hg": 1,
+     "ag": 1,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c19",
+     "serie": "Super Senior",
+     "home": "Riñihue",
+     "away": "Estrella de Linguento",
+     "venue": "Cancha Popular Folilco",
+     "time": "12:30",
+     "hg": 1,
+     "ag": 1,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "ida"
+    },
+    {
+     "id": "c20",
+     "serie": "Super Senior",
+     "home": "Popular Folilco",
+     "away": "Naval Mississippi",
+     "venue": "Cancha Popular Folilco",
+     "time": "14:00",
+     "hg": 1,
+     "ag": 3,
      "goals": [],
      "stage": "Cuartos de final",
      "leg": "ida"

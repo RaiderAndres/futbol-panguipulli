@@ -528,7 +528,7 @@ async function drawShare(){
   c.fillStyle='#fff';c.fillText(fit(c,l2,BW),W/2,hh+bh*(many?.72:.74));c.textAlign='left';c.textBaseline='alphabetic';
   const foot=sp?150:90,top=hh+bh+24,avail=H-top-foot-10;
   // tarjetas por serie, como en el sitio
-  const SC=[['#0b1e3a','#7cc242'],['#1f5fbf','#fff'],['#23733a','#fff'],['#b3261e','#fff'],['#6b3fa0','#fff'],['#c2410c','#fff']];
+  const SC=[['#0b1e3a','#7cc242'],['#1f5fbf','#fff'],['#23733a','#fff'],['#b3261e','#fff'],['#6b3fa0','#fff'],['#c2410c','#fff'],['#0e7490','#fff']];
   const grp=[];for(const m of ms){let g=grp.find(x=>x.s===m.serie);if(!g)grp.push(g={s:m.serie,ms:[]});g.ms.push(m)}
   const U={gh:64,mh:160,gap:22};const gH=g=>U.gh+g.ms.length*U.mh;
   let cols=[grp],tot=grp.reduce((a,g)=>a+gH(g),0)+U.gap*(grp.length-1);
