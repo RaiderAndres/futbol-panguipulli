@@ -1040,8 +1040,8 @@
      "away": "Naval",
      "venue": "",
      "time": "20:00",
-     "hg": null,
-     "ag": null,
+     "hg": 5,
+     "ag": 0,
      "goals": []
     }
    ],
