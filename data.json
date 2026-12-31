@@ -1321,6 +1321,28 @@
      "leg": "vuelta"
     }
    ]
+  },
+  {
+   "id": "f4b",
+   "comp": "regional2627",
+   "name": "Vuelta por programar",
+   "date": "",
+   "note": "Hora y cancha por confirmar",
+   "matches": [
+    {
+     "id": "q20",
+     "serie": "Senior",
+     "home": "América del Salto",
+     "away": "Popular Folilco",
+     "venue": "",
+     "time": "",
+     "hg": null,
+     "ag": null,
+     "goals": [],
+     "stage": "Cuartos de final",
+     "leg": "vuelta"
+    }
+   ]
   }
  ],
  "news": [
