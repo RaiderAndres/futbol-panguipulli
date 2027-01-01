@@ -1343,6 +1343,123 @@
      "leg": "vuelta"
     }
    ]
+  },
+  {
+   "id": "anfa-f10a",
+   "comp": "anfa2026",
+   "name": "Fecha 10 · sábado",
+   "date": "2027-01-02",
+   "note": "Libre: Campero",
+   "matches": [
+    {
+     "id": "a10s1",
+     "serie": "Senior",
+     "home": "Naval",
+     "away": "Talentos Panguipulli",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "13:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10s2",
+     "serie": "Honor",
+     "home": "Naval",
+     "away": "Talentos Panguipulli",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "15:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10s3",
+     "serie": "Infantil",
+     "home": "Lolquellen",
+     "away": "Cóndor",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "16:45",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10s4",
+     "serie": "Senior",
+     "home": "Lolquellen",
+     "away": "Cóndor",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "18:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10s5",
+     "serie": "Honor",
+     "home": "Lolquellen",
+     "away": "Cóndor",
+     "venue": "Estadio Municipal de Panguipulli",
+     "time": "19:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ]
+  },
+  {
+   "id": "anfa-f10b",
+   "comp": "anfa2026",
+   "name": "Fecha 10 · domingo",
+   "date": "2027-01-03",
+   "note": "Libre: Campero",
+   "matches": [
+    {
+     "id": "a10d1",
+     "serie": "Infantil",
+     "home": "ASODEN",
+     "away": "Club Deportivo Panguipulli",
+     "venue": "Estadio ASODEN, Neltume",
+     "time": "10:00",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10d2",
+     "serie": "Senior",
+     "home": "ASODEN",
+     "away": "Club Deportivo Panguipulli",
+     "venue": "Estadio ASODEN, Neltume",
+     "time": "11:15",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10d3",
+     "serie": "Juvenil",
+     "home": "ASODEN",
+     "away": "Club Deportivo Panguipulli",
+     "venue": "Estadio ASODEN, Neltume",
+     "time": "12:45",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    },
+    {
+     "id": "a10d4",
+     "serie": "Honor",
+     "home": "ASODEN",
+     "away": "Club Deportivo Panguipulli",
+     "venue": "Estadio ASODEN, Neltume",
+     "time": "14:30",
+     "hg": null,
+     "ag": null,
+     "goals": []
+    }
+   ]
   }
  ],
  "news": [
