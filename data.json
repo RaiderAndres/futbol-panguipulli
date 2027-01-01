@@ -1061,8 +1061,8 @@
      "away": "Cóndor",
      "venue": "",
      "time": "19:00",
-     "hg": null,
-     "ag": null,
+     "hg": 2,
+     "ag": 1,
      "goals": []
     }
    ]
