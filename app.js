@@ -198,7 +198,8 @@ const byDateAsc=(a,b)=>!a.date&&!b.date?0:!a.date?1:!b.date?-1:a.date.localeComp
 function rFixture(){
   const fs=S.fechas.filter(f=>f.comp===comp),ed=editing();
   const filt=serie==='Todas'?null:m=>m.serie===serie;
-  const up=fs.filter(pending).sort(byDateAsc),done=fs.filter(f=>!pending(f)).sort(sortFechasDesc);
+  const isUp=f=>!f.matches.length||f.matches.some(m=>!played(m)&&!m.nj&&!pastF(f));
+  const up=fs.filter(isUp).sort(byDateAsc),done=fs.filter(f=>!isUp(f)).sort(sortFechasDesc);
   let h=ed?'<p><button class="btn pri" type="button" data-act="newfecha">+ Nueva fecha</button></p>':'';
   if(!fs.length)return h+`<p class="empty">Aún no hay fechas cargadas en ${esc(compName(comp))}.${ed?' Toca “Nueva fecha” para empezar.':''}</p>`;
   if(up.length)h+='<p class="kick2">Próximos partidos</p>';
